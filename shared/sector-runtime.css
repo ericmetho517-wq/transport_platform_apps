@@ -95,6 +95,19 @@ body.evidence-modal-open { overflow:hidden; }
 .empty-evidence { grid-column: 1/-1; padding: 60px; text-align: center; background: #fff; }
 .story-runtime { background: #fff; color: #173c32; scroll-behavior: smooth; }
 .story-runtime .story-data-note { display:none !important; }
+/* English follows physical left-to-right reading order, including pages
+   translated in place from an Arabic project configuration. */
+html[lang="en"] .story-runtime { direction:ltr; }
+html[lang="en"] .story-runtime .story-place-banner { justify-content:flex-start; }
+html[lang="en"] .story-runtime .story-place-banner > div,
+html[lang="en"] .story-runtime .story-place-copy,
+html[lang="en"] .story-runtime .story-compare-section .section-heading,
+html[lang="en"] .story-runtime .story-details > .section-heading { text-align:left; }
+html[lang="en"] .story-runtime .story-place-copy { margin-inline-start:0; margin-inline-end:auto; }
+html[lang="en"] .story-runtime .story-media-category h4 { direction:ltr; text-align:left; margin:0 auto 18px 0; }
+.story-runtime .story-media-category:is([data-media-kind="map"],[data-media-kind="satellite"]) .story-media-grid figure { min-height:0; }
+.story-runtime .story-media-category:is([data-media-kind="map"],[data-media-kind="satellite"]) .story-media-grid a { height:auto; }
+.story-runtime .story-media-category:is([data-media-kind="map"],[data-media-kind="satellite"]) .story-media-grid img { height:auto; max-height:none; }
 .story-runtime .map-scale { display:none; }
 .story-app-header { position: sticky; top: 0; z-index: 40; background: #fff; box-shadow: 0 2px 14px #002c2222; }
 .story-identity { min-height: 58px; padding: 8px clamp(16px, 4vw, 68px); display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 1px solid #dbe4e0; }
@@ -469,6 +482,30 @@ details.story-map-layer-panel:not([open]){overflow:hidden!important}
 }
 
 /* Sector navigation reads as a set of destinations, not small utility links. */
+.story-runtime #story-development[hidden],
+.story-runtime #story-details[hidden],
+.story-runtime .story-chapter-tabs a[hidden] {
+  display: none !important;
+}
+.story-runtime .story-media-category[data-media-kind="road-photo"] .story-media-grid,
+.story-runtime .story-media-category[data-media-kind="field-photo"] .story-media-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)) !important;
+  gap: 22px !important;
+}
+.story-runtime .story-media-category[data-media-kind="road-photo"] .story-media-grid figure,
+.story-runtime .story-media-category[data-media-kind="field-photo"] .story-media-grid figure {
+  min-height: 0 !important;
+  margin: 0 !important;
+  background: #e8eeeb !important;
+}
+.story-runtime .story-media-category[data-media-kind="road-photo"] .story-media-grid img,
+.story-runtime .story-media-category[data-media-kind="field-photo"] .story-media-grid img {
+  width: 100% !important;
+  height: auto !important;
+  max-height: 440px !important;
+  object-fit: contain !important;
+}
 .story-runtime .story-kpis {
   gap: 14px;
   margin-top: 26px;

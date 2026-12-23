@@ -49,6 +49,7 @@ interface StoryMediaReference {
   inSwipe?: boolean;
   comparisonGroup?: string;
   comparisonYear?: string;
+  contentType?: "map" | "satellite" | "field-photo" | "road-photo" | "document" | "dashboard" | "exclude";
 }
 
 type StoryComparisonPair = { before: string; after: string; label?: string };
@@ -93,6 +94,7 @@ const reportStoryMedia = (group: string, key = "project"): StoryMediaReference[]
 };
 
 function storyComparisonPairs(media: StoryMediaReference[], group: string, chapter = "project"): StoryComparisonPair[] {
+  media = media.filter((reference) => !["exclude", "road-photo", "field-photo", "document", "dashboard"].includes(reference.contentType || ""));
   const localGroups = new Map<string, StoryMediaReference[]>();
   const changeOnlySwipe = ["ismailia", "international-coastal-road", "metro-third-line", "kafr-dawood-sadat"].includes(group);
   media.filter((reference) => reference.kind === "comparison" && reference.comparisonGroup && reference.comparisonYear && (!changeOnlySwipe || reference.comparisonGroup.endsWith("-change")))
@@ -314,18 +316,32 @@ function storyGalleryMarkup(app: TransportApp, label: string, rawMedia: StoryMed
     seenImages.add(reference.imagePath);
     return true;
   });
-  if (!media.length) return `<div class="story-place-no-media">${app.language === "en" ? "No separate report images are available for this section." : "لا توجد صور تقرير منفصلة لهذا الجزء."}</div>`;
-  const mediaOrder: StoryMediaReference["kind"][] = ["axis-photo", "map", "comparison", "dashboard", "evidence"];
+  if (!media.length) return "";
+  type MediaCategory = Exclude<NonNullable<StoryMediaReference["contentType"]>, "exclude">;
+  const categoryOf = (reference: StoryMediaReference): MediaCategory | "exclude" => {
+    // Per-image source review takes precedence over the legacy extraction kind.
+    // In particular a photographed field must never remain in Maps merely
+    // because its PDF page was previously tagged as a map.
+    if (reference.contentType) return reference.contentType;
+    if (reference.comparisonGroup === "satellite") return "satellite";
+    if (reference.kind === "axis-photo") return "road-photo";
+    if (reference.kind === "map" || reference.kind === "comparison") return "map";
+    if (reference.kind === "dashboard") return "dashboard";
+    return "document";
+  };
+  const mediaOrder: MediaCategory[] = ["map", "satellite", "road-photo", "field-photo", "dashboard", "document"];
   const categoryLabels = app.language === "en"
-    ? { "axis-photo": "Road photos", map: "Maps", comparison: "Comparison plates", dashboard: "Indicator dashboards", evidence: "Project evidence" }
-    : { "axis-photo": "صور الطريق", map: "الخرائط", comparison: "لوحات المقارنة", dashboard: "لوحات المؤشرات", evidence: "مرفقات المشروع" };
-  return `<div class="story-media-categories">${mediaOrder.map((kind) => {
-    const items = media.filter((reference) => reference.kind === kind);
+    ? { "road-photo": "Road photography", "field-photo": "Field photography", map: "Maps and layouts", satellite: "Satellite imagery", dashboard: "Indicator dashboards", document: "Project documents" }
+    : { "road-photo": "صور الطريق", "field-photo": "الصور الميدانية", map: "الخرائط واللوحات", satellite: "صور الأقمار الصناعية", dashboard: "لوحات المؤشرات", document: "وثائق المشروع" };
+  const sections = mediaOrder.map((kind) => {
+    const items = media.filter((reference) => categoryOf(reference) === kind)
+      .sort((a, b) => a.reportName === b.reportName && a.page > 0 && b.page > 0 ? a.page - b.page : 0);
     if (!items.length) return "";
     // Keep StoryMap media clean: report/page provenance stays in the data
     // catalog, while the narrative presents the image itself without a label.
     return `<section class="story-media-category" data-media-kind="${kind}"><h4>${categoryLabels[kind]}<span>${items.length}</span></h4><div class="story-media-grid ${items.length === 1 ? "single" : ""}">${items.map((reference) => `<figure class="story-scroll-frame"><a class="evidence-image-link" href="${esc(reference.imagePath)}" aria-label="${app.language === "en" ? "Open full-size report image" : "فتح صورة التقرير بالحجم الأصلي"}"><img src="${esc(reference.imagePath)}" alt="${esc(label)} · ${esc(categoryLabels[kind])}" loading="lazy"/></a></figure>`).join("")}</div></section>`;
-  }).join("")}</div>`;
+  }).join("");
+  return sections ? `<div class="story-media-categories">${sections}</div>` : "";
 }
 
 function storyMediaChapters(app: TransportApp, entries: StoryEntry[]): string {
@@ -355,11 +371,12 @@ function storyMediaChapters(app: TransportApp, entries: StoryEntry[]): string {
       return { ...reference, kind: referenceKind.includes("dashboard") ? "dashboard" : referenceKind.includes("comparison") ? "comparison" : referenceKind.includes("map") || referenceKind === "webviewer" ? "map" : "evidence" };
     });
     const gallery = storyGalleryMarkup(app, label, rawMedia, entry.hero, entry.comparisons);
+    if (!gallery) return "";
     return `<article class="story-place${index === 0 ? " active" : ""}" id="story-place-${entry.key}" data-story-detail="${entry.key}"><div class="story-place-banner"><span>${String(index + 1).padStart(2, "0")}</span><div><h2>${esc(label)}</h2></div></div><div class="story-place-body"><div class="story-place-copy"><h3>${app.language === "en" ? "Maps and images" : "الصور والخرائط"}</h3></div>${gallery}</div></article>`;
   }).join("");
   // A sector page must never append the corridor-wide report: it contains
   // maps of other sectors and remains visible regardless of the selected tab.
-  return `<section id="story-details" class="story-details"><div class="section-heading"><span>03</span><h2>${app.language === "en" ? "Project media" : "صور المشروع"}</h2></div>${chapters}</section>`;
+  return chapters ? `<section id="story-details" class="story-details"><div class="section-heading"><span>03</span><h2>${app.language === "en" ? "Project media" : "صور المشروع"}</h2></div>${chapters}</section>` : "";
 }
 
 function experienceMarkup(app: TransportApp): string {
@@ -889,12 +906,28 @@ export async function initSectorApplication(app: TransportApp): Promise<void> {
   if (root.matches(".gallery-runtime")) return;
   // The atlas selection is usable before optional GIS data finishes loading.
   let storyControlsReady = false;
+  const storyVisibilityEntries = root.matches(".story-runtime") ? storyEntries(app) : [];
+  const syncStoryChapterVisibility = (key: string) => {
+    if (!root.matches(".story-runtime")) return;
+    const entry = storyVisibilityEntries.find(item => item.key === key);
+    const hasComparison = Boolean(entry?.comparisons.some(pair => pair.before && pair.after));
+    const hasGallery = Array.from(root.querySelectorAll<HTMLElement>("[data-story-detail]")).some(chapter => chapter.dataset.storyDetail === key && Boolean(chapter.querySelector(".story-media-category")));
+    root.querySelector<HTMLElement>("#story-development")?.toggleAttribute("hidden", !hasComparison);
+    root.querySelector<HTMLElement>("#story-details")?.toggleAttribute("hidden", !hasGallery);
+    for (const [target, present] of [["#story-development", hasComparison], ["#story-details", hasGallery]] as const) {
+      root.querySelectorAll<HTMLAnchorElement>(`.story-chapter-tabs a[href="${target}"]`).forEach(link => {
+        link.hidden = !present;
+        if (!present) link.classList.remove("active");
+      });
+    }
+  };
   const openAtlasSector = (key: string) => {
     const button = root.querySelector<HTMLButtonElement>(`[data-story-key="${key}"]`);
     if (!button) return;
     root.classList.remove("coastal-at-opening");
     if (storyControlsReady) { button.click(); return; }
     root.dataset.activeStory = key;
+    syncStoryChapterVisibility(key);
     root.querySelectorAll<HTMLButtonElement>("[data-story-key]").forEach(item => item.classList.toggle("active", item === button));
     const title = root.querySelector<HTMLElement>("#story-active-title");
     if (title) title.textContent = button.dataset.storyTitle || "";
@@ -916,6 +949,7 @@ export async function initSectorApplication(app: TransportApp): Promise<void> {
   root.querySelectorAll<HTMLButtonElement>("[data-coastal-open]").forEach(card => card.addEventListener("click", () => openAtlasSector(card.dataset.coastalOpen || "")));
   root.querySelectorAll<HTMLButtonElement>("[data-story-key]").forEach(button => button.addEventListener("click", () => { if (!storyControlsReady) openAtlasSector(button.dataset.storyKey || ""); }));
   const earlySector = new URLSearchParams(window.location.search).get("sector");
+  syncStoryChapterVisibility(earlySector || root.querySelector<HTMLButtonElement>("[data-story-key].active")?.dataset.storyKey || "project");
   if (root.matches(".coastal-story") && earlySector) openAtlasSector(earlySector);
   const group = root.dataset.sectorGroup || dashboardGroup(app);
   const response = await fetch(`../../data/dashboard/${group}/summary.json`);
@@ -955,6 +989,7 @@ export async function initSectorApplication(app: TransportApp): Promise<void> {
     const compareAfter = button.dataset.storyCompareAfter || compareBefore;
     const sector = button.dataset.storySector || "all";
     const key = button.dataset.storyKey || "all";
+    syncStoryChapterVisibility(key);
     const heroSection = document.querySelector<HTMLElement>(".story-sector-hero");
     const activeTitle = document.querySelector<HTMLElement>("#story-active-title");
     const activeSubtitle = document.querySelector<HTMLElement>("#story-active-subtitle");
