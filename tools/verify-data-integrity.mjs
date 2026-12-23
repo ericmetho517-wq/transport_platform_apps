@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, readdirSync, statSync, renameSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -75,6 +75,9 @@ for (const app of apps) {
 
 const totals = Object.values(groups).reduce((sum, group) => ({ features: sum.features + group.totals.features, sourceFeatures: sum.sourceFeatures + group.totals.sourceFeatures, renderableFeatures: sum.renderableFeatures + group.totals.renderableFeatures, coordinatePairs: sum.coordinatePairs + group.totals.coordinatePairs }), { features: 0, sourceFeatures: 0, renderableFeatures: 0, coordinatePairs: 0 });
 const report = { generatedAt: new Date().toISOString(), applications: apps.length, totals, applicationCoverage, groups, errors, warnings, result: errors.length ? "FAILED" : "PASSED" };
-writeFileSync(join(root, "registry", "data-integrity-audit.json"), JSON.stringify(report, null, 2) + "\n", "utf8");
+const auditPath = join(root, "registry", "data-integrity-audit.json");
+const pendingAuditPath = `${auditPath}.pending`;
+writeFileSync(pendingAuditPath, JSON.stringify(report, null, 2) + "\n", "utf8");
+renameSync(pendingAuditPath, auditPath);
 console.log(JSON.stringify({ applications: report.applications, dataGroups: Object.keys(groups).length, errors: errors.length, warnings: warnings.length, result: report.result }, null, 2));
 if (errors.length) { console.error(errors.join("\n")); process.exitCode = 1; }

@@ -158,7 +158,7 @@
     "industrial": 18,
     "water": 8,
     "landcover-start": 722,
-    "landcover-end": 1038
+    "landcover-end": 20852
   },
   "sourceLayerCounts": {
     "axis": 7,
@@ -168,7 +168,7 @@
     "industrial": 216,
     "water": 468,
     "landcover-start": 78208,
-    "landcover-end": 108193
+    "landcover-end": 108192
   },
   "authoritativeSource": "وزارة النقل/Data"
 }

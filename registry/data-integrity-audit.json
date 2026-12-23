@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-23T11:02:01.351Z",
+  "generatedAt": "2026-12-23T11:11:36.525Z",
   "applications": 88,
   "totals": {
-    "features": 97753,
-    "sourceFeatures": 438899,
-    "renderableFeatures": 97748,
-    "coordinatePairs": 5452917
+    "features": 117567,
+    "sourceFeatures": 438898,
+    "renderableFeatures": 117562,
+    "coordinatePairs": 5830951
   },
   "applicationCoverage": {
     "western-upper-egypt": {
@@ -64,7 +64,7 @@
     },
     "international-coastal-road": {
       "applications": 7,
-      "activeFeatures": 2032,
+      "activeFeatures": 21846,
       "activeLayers": 8,
       "verifiedLocalData": true
     },
@@ -344,10 +344,10 @@
           "invalidCoordinates": 0
         },
         "landcover-end": {
-          "features": 1038,
-          "representedSourceFeatures": 108193,
-          "renderableFeatures": 1038,
-          "coordinatePairs": 973559,
+          "features": 20852,
+          "representedSourceFeatures": 108192,
+          "renderableFeatures": 20852,
+          "coordinatePairs": 1351593,
           "invalidCoordinates": 0
         }
       },
@@ -355,10 +355,10 @@
       "source": "C:\\Geoinformatics for Information Systems\\وزارة النقل\\Data\\الطريق الساحلي الدولي\\الطريق الساحلي الدولي",
       "undeclaredLayerFiles": [],
       "totals": {
-        "features": 2032,
-        "sourceFeatures": 212123,
-        "coordinatePairs": 1853997,
-        "renderableFeatures": 2032
+        "features": 21846,
+        "sourceFeatures": 212122,
+        "coordinatePairs": 2232031,
+        "renderableFeatures": 21846
       }
     },
     "ismailia": {
