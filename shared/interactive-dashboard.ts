@@ -468,7 +468,7 @@ function westernAgricultureMarkup(app: TransportApp, group: string): string {
   const { start, end } = corridorYears(group);
   return `<main class="interactive-dashboard agriculture-dashboard western-agriculture-dashboard" dir="${app.direction}" data-dashboard-group="${group}" data-mode="agriculture">
     ${dashboardHeader(app, group)}
-    <div class="dashboard-kpis western-agriculture-kpis"><article class="lime"><span>إجمالي مساحة الأراضي الزراعية (فدان)</span><strong data-metric="agriculturalAreaFeddan">—</strong></article><article class="lime"><span>عدد العمالة الزراعية</span><strong data-metric="agriculturalWorkers">—</strong></article><article class="blue"><span>طول محور الدراسة (كم)</span><strong data-metric="axisLengthKm">—</strong></article><article class="white"><span>مساحة منطقة الدراسة (كم²)</span><strong data-metric="studyAreaKm2">—</strong></article><article class="grey"><span>عدد العمالة الصناعية</span><strong data-metric="industrialWorkers">—</strong></article><article class="grey"><span>إجمالي مساحة الأراضي الصناعية (كم²)</span><strong data-metric="industrialChangeKm2">—</strong></article></div>
+    <div class="dashboard-kpis western-agriculture-kpis"><article class="lime"><span>إجمالي مساحة الأراضي الزراعية (فدان)</span><strong data-metric="agriculturalAreaFeddan">—</strong></article><article class="lime"><span>عدد العمالة الزراعية</span><strong data-metric="agriculturalWorkers">—</strong></article><article class="blue"><span>طول محور الدراسة (كم)</span><strong data-metric="axisLengthKm">—</strong></article><article class="white"><span>مساحة منطقة الدراسة (كم²)</span><strong data-metric="studyAreaKm2">—</strong></article><article class="grey"><span>عدد العمالة الصناعية</span><strong data-metric="industrialWorkers">—</strong></article><article class="grey"><span>إجمالي مساحة الأراضي الصناعية (كم²)</span><strong data-metric="${group === "international-coastal-road" ? "industrialTotalKm2" : "industrialChangeKm2"}">—</strong></article></div>
     <div class="agriculture-layout"><aside class="agriculture-side western-agriculture-side"><section class="dark-card crop-card"><span>نسب أنواع محاصيل الأراضي الزراعية</span><div class="crop-donut" id="crop-donut"><strong>المحاصيل</strong></div><div id="crop-legend"></div></section><section class="dark-card ownership-card"><span>نسب ملكية الأراضي الزراعية</span><div class="ownership-donut" id="ownership-donut"><strong>الملكية</strong></div><div id="ownership-legend"></div></section></aside><section class="agriculture-center western-agriculture-center">${corridorTemporalMapPair("agriculture", group)}<section class="dark-card comparison-card"><div class="card-title"><span>مقارنة مساحات استخدامات الأراضي: <bdi class="map-year-start">${start}</bdi> / <bdi class="map-year-end">${end}</bdi></span><button type="button" id="reset-landuse-filter" class="reset-landuse-btn">إعادة ضبط التصنيفات</button></div><div id="comparison-chart" class="loading-panel">جارٍ إنشاء المقارنة…</div></section></section><aside class="agriculture-right western-agriculture-right"><section class="dark-card gauge-card"><span>نسبة مساحة التغير الزراعي بمنطقة الدراسة</span><div class="gauge" id="agricultural-gauge"><strong>—</strong></div></section><section class="dark-card gauge-card"><span>نسبة مساحة التغير الصناعي بمنطقة الدراسة</span><div class="gauge" id="industrial-gauge"><strong>—</strong></div></section></aside></div>
   </main>`;
 }
@@ -685,7 +685,7 @@ function renderPriceColumns(summary: DashboardSummary, selectedKind = "all"): vo
     const difference = hasPrice ? Math.max(item.end - item.start, 0) : 0;
     const areaVal = areaMetrics[key];
     const metroAreaText = areaVal !== undefined ? formatNumber(areaVal, 2) : "—";
-    const areaText = areaVal !== undefined ? formatNumber(areaVal, agriculturalFeddan && key === "agricultural" && !isIsmailia ? 0 : 1) : "—";
+    const areaText = areaVal !== undefined ? formatNumber(areaVal, agriculturalFeddan && !hasAgriculturalKm2 && key === "agricultural" && !isIsmailia ? 0 : 1) : "—";
     const areaHeader = `<div class="price-column-top-card price-area-${key}"><span>${areaLabels[key]}</span><strong>${metroLine3 ? metroAreaText : areaText}</strong></div>`;
     const detail = hasPrice
       ? `<header><span>فرق سعر ${labels[key]}</span><strong>${formatMoney(difference, true)}</strong></header><div><span>سعر ${labels[key]} عام ${summary.yearEnd}</span><b>${formatMoney(item.end, true)}</b></div><div><span>سعر ${labels[key]} عام ${summary.yearStart}</span><b>${formatMoney(item.start, true)}</b></div>`
@@ -1533,8 +1533,13 @@ export async function initializeMap(group: string, summary: DashboardSummary, ma
         path.dataset.changeStatus = bucket.status;
         if (bucket.sector) path.dataset.sector = bucket.sector;
         path.style.fill = bucket.fill;
-        path.style.stroke = bucketIsLine || bucketIsPoint ? bucket.stroke : bucket.fill || "transparent";
-        path.style.strokeWidth = bucketIsLine || bucketIsPoint ? bucket.strokeWidth : "0.2";
+        if (bucketIsLine || bucketIsPoint) {
+          path.style.stroke = bucket.stroke;
+          path.style.strokeWidth = bucket.strokeWidth;
+        } else {
+          path.style.stroke = "none";
+          path.style.strokeWidth = "0";
+        }
         if (storyMode && layer === "study") {
           path.style.fill = "rgba(255, 209, 80, 0.16)";
           path.style.stroke = "#efcb49";
@@ -1548,12 +1553,11 @@ export async function initializeMap(group: string, summary: DashboardSummary, ma
         }
         path.setAttribute("fill-rule", "nonzero");
         path.setAttribute("clip-rule", "nonzero");
-        // Polygon outlines must also stay in screen pixels. Scaling their
-        // strokes with zoom swells narrow roads/channels into thick ribbons
-        // and rounds away small land-use details.
-        path.setAttribute("vector-effect", "non-scaling-stroke");
+        if (bucketIsLine || bucketIsPoint) {
+          path.setAttribute("vector-effect", "non-scaling-stroke");
+        }
         path.dataset.aggregate = "true";
-        path.style.pointerEvents = "all";
+        path.style.pointerEvents = bucketIsLine || bucketIsPoint ? "stroke" : "fill";
         path.style.cursor = "pointer";
 
         const bucketFeatures = bucket.features.slice(start, start + 350);
@@ -2027,9 +2031,14 @@ export async function initializeMap(group: string, summary: DashboardSummary, ma
   };
   linkedPair?.addEventListener("linked-map-view", ((event: CustomEvent<{ source: string; zoom: number; tx: number; ty: number }>) => {
     if (event.detail.source === mapInstance) return;
+    svg.style.transform = "";
     beginInteraction();
     zoom = event.detail.zoom; tx = event.detail.tx; ty = event.detail.ty; apply(false);
     endInteraction(220);
+  }) as EventListener);
+  linkedPair?.addEventListener("linked-map-drag", ((event: CustomEvent<{ source: string; dx: number; dy: number }>) => {
+    if (event.detail.source === mapInstance) return;
+    svg.style.transform = `translate3d(${event.detail.dx}px, ${event.detail.dy}px, 0)`;
   }) as EventListener);
   const animateView = (nextZoom: number, nextTx: number, nextTy: number) => {
     cancelAnimationFrame(viewAnimation);
@@ -2103,6 +2112,8 @@ export async function initializeMap(group: string, summary: DashboardSummary, ma
       zoomBy(Math.exp(-Math.max(-180, Math.min(180, delta)) * .0014), centerX, centerY);
     });
   }, { passive: false });
+  let dragScaleX = 1;
+  let dragScaleY = 1;
   svg.addEventListener("pointerdown", (event) => {
     pointerIsDown = true;
     dragging = false;
@@ -2110,6 +2121,9 @@ export async function initializeMap(group: string, summary: DashboardSummary, ma
     pointerStartY = event.clientY;
     lastX = event.clientX;
     lastY = event.clientY;
+    const rect = svg.getBoundingClientRect();
+    dragScaleX = 1000 / Math.max(rect.width, svg.clientWidth, 1);
+    dragScaleY = 520 / Math.max(rect.height, svg.clientHeight, 1);
   });
   svg.addEventListener("pointermove", (event) => {
     if (!pointerIsDown) return;
@@ -2117,23 +2131,19 @@ export async function initializeMap(group: string, summary: DashboardSummary, ma
       if (Math.hypot(event.clientX - pointerStartX, event.clientY - pointerStartY) < 3) return;
       dragging = true;
       beginInteraction();
+      svg.style.willChange = "transform";
       try { svg.setPointerCapture(event.pointerId); } catch {}
     }
-    const bounds = svg.getBoundingClientRect();
-    const scaleFactorX = 1000 / Math.max(bounds.width, svg.clientWidth, 1);
-    const scaleFactorY = 520 / Math.max(bounds.height, svg.clientHeight, 1);
-    const dx = (event.clientX - lastX) * scaleFactorX;
-    const dy = (event.clientY - lastY) * scaleFactorY;
     lastX = event.clientX;
     lastY = event.clientY;
-    tx += dx;
-    ty += dy;
     if (!panFrame) {
       panFrame = requestAnimationFrame(() => {
         panFrame = 0;
-        paintViewport();
+        const totalDx = lastX - pointerStartX;
+        const totalDy = lastY - pointerStartY;
+        svg.style.transform = `translate3d(${totalDx}px, ${totalDy}px, 0)`;
         if (linkedPair) {
-          linkedPair.dispatchEvent(new CustomEvent("linked-map-view", { detail: { source: mapInstance, zoom, tx, ty } }));
+          linkedPair.dispatchEvent(new CustomEvent("linked-map-drag", { detail: { source: mapInstance, dx: totalDx, dy: totalDy } }));
         }
       });
     }
@@ -2144,6 +2154,10 @@ export async function initializeMap(group: string, summary: DashboardSummary, ma
     if (!dragging) return;
     dragging = false;
     if (panFrame) { cancelAnimationFrame(panFrame); panFrame = 0; }
+    svg.style.transform = "";
+    svg.style.willChange = "";
+    tx += (lastX - pointerStartX) * dragScaleX;
+    ty += (lastY - pointerStartY) * dragScaleY;
     paintViewport();
     if (linkedPair) {
       linkedPair.dispatchEvent(new CustomEvent("linked-map-view", { detail: { source: mapInstance, zoom, tx, ty } }));

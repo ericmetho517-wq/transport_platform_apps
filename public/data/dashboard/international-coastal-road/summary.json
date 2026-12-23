@@ -30,20 +30,20 @@
   },
   "prices": {
     "urban": {
-      "start": 2147462651968,
-      "end": 7956499362001
+      "start": 3665368157468,
+      "end": 18547451855446
     },
     "agricultural": {
-      "start": 150849503773,
-      "end": 1028426588326
+      "start": 227061627202,
+      "end": 2259245619070
     },
     "industrial": {
-      "start": 185976347749,
-      "end": 660261738903
+      "start": 195305402234,
+      "end": 679509915282
     },
     "services": {
-      "start": 442246308007,
-      "end": 1605779694439
+      "start": 808698954873,
+      "end": 3753750738305
     }
   },
   "priceSeries": {
@@ -52,20 +52,20 @@
       2026
     ],
     "urban": [
-      2147462651968,
-      7956499362001
+      3665368157468,
+      18547451855446
     ],
     "agricultural": [
-      150849503773,
-      1028426588326
+      227061627202,
+      2259245619070
     ],
     "industrial": [
-      185976347749,
-      660261738903
+      195305402234,
+      679509915282
     ],
     "services": [
-      442246308007,
-      1605779694439
+      808698954873,
+      3753750738305
     ]
   },
   "cropShares": [
@@ -158,7 +158,7 @@
     "industrial": 18,
     "water": 8,
     "landcover-start": 722,
-    "landcover-end": 20852
+    "landcover-end": 1038
   },
   "sourceLayerCounts": {
     "axis": 7,
@@ -167,8 +167,8 @@
     "agricultural": 1679,
     "industrial": 216,
     "water": 468,
-    "landcover-start": 78208,
-    "landcover-end": 108192
+    "landcover-start": 78209,
+    "landcover-end": 108193
   },
   "authoritativeSource": "وزارة النقل/Data"
 }

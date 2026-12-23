@@ -74,37 +74,34 @@ body:has(.interactive-dashboard) { margin: 0; padding: 0; min-height: 100vh; bac
 .dashboard-kpis strong { font-size: clamp(16px, 1.8vw, 24px); font-weight: 800; line-height: 1; margin-top: auto; white-space: nowrap; color: #000; }
 
 .gis-map { position: relative; min-height: 300px; height: 100%; overflow: hidden; background: #0c2132; isolation: isolate; contain: layout paint; }
-.gis-map svg { display: block; width: 100%; height: 100%; min-height: 300px; touch-action: none; cursor: grab; shape-rendering: optimizeSpeed; }
+.gis-map svg { display: block; width: 100%; height: 100%; min-height: 300px; touch-action: none; cursor: grab; shape-rendering: auto; }
 .gis-map svg:active { cursor: grabbing; }
-.map-viewport { transform-box: view-box; transform-origin: 0 0; will-change: transform; }
+.map-viewport { transform-box: view-box; transform-origin: 0 0; }
 .map-content { contain: style; }
 .satellite-tile { opacity: 1; }
-.map-content path { cursor: pointer; paint-order: stroke fill markers; stroke-linejoin: round; stroke-linecap: round; }
-.map-content path[data-geometry="Polygon"], .map-content path[data-geometry="MultiPolygon"] { vector-effect:non-scaling-stroke; stroke-linejoin:miter; }
+.map-content path { cursor: pointer; }
+.map-content path[data-geometry="Polygon"], .map-content path[data-geometry="MultiPolygon"] { stroke-linejoin:miter; }
 .map-content path[data-geometry="LineString"], .map-content path[data-geometry="MultiLineString"] { fill:none !important; }
 .gis-map.map-interacting .map-content {
   pointer-events:none !important;
+  shape-rendering:optimizeSpeed;
 }
 .gis-map.map-interacting * {
   animation:none !important;
-}
-.gis-map.map-interacting path,
-.gis-map.map-interacting .satellite-tile {
-  filter:none !important;
-  shape-rendering:optimizeSpeed !important;
 }
 .map-drag-preview { pointer-events:none; image-rendering:auto; }
 .map-content path[hidden] { display: none; }
 .map-content .change-hidden { display: none; }
 .map-content path.change-match { opacity:1; }
-.map-content path:not([data-aggregate="true"]):hover,.map-content path:not([data-aggregate="true"]):focus { filter: brightness(1.35) drop-shadow(0 0 3px #fff); opacity: 1; outline:none; }
+.map-content path:not([data-aggregate="true"]):hover,.map-content path:not([data-aggregate="true"]):focus { opacity: 0.9; outline:none; }
 .map-content path.feature-selected { stroke: #fff200 !important; stroke-width: 2.5px !important; stroke-opacity: 1 !important; filter: brightness(1.4) drop-shadow(0 0 6px #fff200) !important; vector-effect: non-scaling-stroke; }
 .map-content path.map-feature-hover { display:block; fill:#fff2002e !important; stroke:#fff200 !important; stroke-width:2px !important; stroke-opacity:1 !important; filter:brightness(1.18) drop-shadow(0 0 4px #fff200) !important; pointer-events:none !important; }
 .map-content path.map-feature-hover[data-geometry="MultiLineString"] { fill:none !important; stroke-width:4px !important; }
 .map-content path.map-feature-hover[hidden] { display:none; }
 .map-content path.map-feature-selection { display:block; fill:#fff20038 !important; stroke:#fff200 !important; stroke-width:3px !important; stroke-opacity:1 !important; filter:drop-shadow(0 0 5px #fff200) !important; pointer-events:none !important; }
 .map-content path.map-feature-selection[hidden] { display:none; }
-.map-study path { fill: #00c8ff18; stroke: #fff; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.map-study { pointer-events: none; }
+.map-study path { fill: #00c8ff18; stroke: #fff; stroke-width: 1.5px; vector-effect: non-scaling-stroke; pointer-events: none; }
 .map-axis path { fill: none; stroke: #e60000; stroke-width: 3.5px; stroke-linecap: round; stroke-linejoin:round; vector-effect: non-scaling-stroke; }
 .map-urban path { fill: #f6a900e8; stroke: #ffe47d; stroke-width: .75; }
 .map-agricultural path { fill: #16c51be8; stroke: #d9ff9b; stroke-width: .75; }

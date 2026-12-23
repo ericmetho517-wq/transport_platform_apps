@@ -3761,6 +3761,13 @@
     "metro-third-line": {
       "project": [
         {
+          "imagePath": "../../assets/storymaps/metro-third-line/project-photo.png",
+          "reportName": "Metro Line 3 — project photograph",
+          "page": 0,
+          "kind": "axis-photo",
+          "sourceUrl": "https://www.mobilitycairo.com/en"
+        },
+        {
           "imagePath": "../../references/story-media/latest-metro-third-line-project-6a716bfadaa645f7.png",
           "reportName": "Cairo Metro Line 3 Land Price Changes.png",
           "page": 0,
@@ -3909,12 +3916,10 @@
     "kafr-dawood-sadat": {
       "project": [
         {
-          "imagePath": "../../references/story-media/latest-kafr-dawood-sadat-project-7dd09bd0f2d1128e.png",
-          "reportName": "Picture1.png",
+          "imagePath": "../../assets/storymaps/kafr-dawood-sadat/hero.jpg",
+          "reportName": "Kafr Dawood–Sadat — supplied project photographs",
           "page": 0,
-          "kind": "map",
-          "sourceFile": "خط سكة حديد كفر داود السادات/Picture1.png",
-          "sourceSha256": "7dd09bd0f2d1128e04bc82abd68063762e73363f6e555338e958a104bf30fe2e"
+          "kind": "axis-photo"
         },
         {
           "imagePath": "../../references/story-media/latest-kafr-dawood-sadat-project-b3e0c6c34054f841.jpg",

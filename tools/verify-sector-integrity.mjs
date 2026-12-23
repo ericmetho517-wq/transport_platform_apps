@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, renameSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -160,6 +160,8 @@ if (!sectorRuntime.includes("entry.comparisons.slice(1)")) errors.push("story ma
 if (sectorRuntime.includes('{ key: "beni-suef", label: "بني سويف", sector: "9", report: "(9).pdf" }') || sectorRuntime.includes('{ key: "aswan", label: "أسوان", sector: "2", report: "(9).pdf" }')) errors.push("story maps: the overall Western Upper Egypt summary must not be assigned to Beni Suef or Aswan as a sector report");
 report.errors = errors;
 report.result = errors.length ? "FAILED" : "PASSED";
-writeFileSync(join(root, "registry", "sector-audit.json"), JSON.stringify(report, null, 2) + "\n", "utf8");
+const auditPath = join(root, "registry", "sector-audit.json");
+writeFileSync(`${auditPath}.pending`, JSON.stringify(report, null, 2) + "\n", "utf8");
+renameSync(`${auditPath}.pending`, auditPath);
 console.log(JSON.stringify(report, null, 2));
 if (errors.length) process.exitCode = 1;

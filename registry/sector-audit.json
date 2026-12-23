@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T11:11:29.615Z",
+  "generatedAt": "2026-12-23T14:09:31.104Z",
   "applications": 88,
   "counts": {
     "Dashboard": 48,
@@ -27,7 +27,7 @@
     "sectorSummaries": 13,
     "reportProfiles": 11,
     "crossSectorReferences": 0,
-    "storyReportImages": 469,
+    "storyReportImages": 470,
     "documentedSwipePairs": 100
   },
   "errors": [],

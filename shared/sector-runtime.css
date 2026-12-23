@@ -149,6 +149,11 @@ body.evidence-modal-open { overflow:hidden; }
 @media(max-width:1100px){.coastal-sector-list button{flex-basis:calc((100% - 36px)/3)}}@media(max-width:760px){.coastal-sector-list button{flex-basis:calc((100% - 12px)/2)}}@media(max-width:380px){.coastal-sector-list button{flex-basis:100%}}
 .coastal-at-opening .coastal-opening{display:grid}.coastal-at-opening .story-content,.coastal-at-opening .story-dashboard-view,.coastal-at-opening .story-sector-tabs,.coastal-at-opening .story-chapter-tabs{display:none!important}
 .story-compare.story-report-swipe { border:0; box-shadow:none; }
+.story-report-swipe { direction:ltr; }
+.story-report-swipe input[type="range"] { direction:ltr; }
+.story-report-swipe .compare-after { inset:0; width:100%; border:0; clip-path:inset(0 0 0 50%); }
+.story-report-swipe .compare-before > span { inset-inline-end:auto; left:14px; right:auto; }
+.story-report-swipe .compare-after > span { inset-inline-start:auto; right:14px; left:auto; }
 .story-report-swipe .compare-before,.story-report-swipe .compare-after-image { background-color:#092d25; }
 .story-stacked-comparisons { width:min(1120px,100%); margin:44px auto 0; display:grid; gap:64px; }
 .story-stacked-comparison { min-width:0; padding-bottom:58px; border-bottom:1px solid #ffffff30; }

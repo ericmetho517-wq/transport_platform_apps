@@ -18,6 +18,7 @@ for (const [group, key, folder] of targets) {
   const files = fs.readdirSync(dir).filter(name => /\.(jpg|jpeg|png|webp)$/i.test(name) && !/فارغ|boundry/i.test(name));
   const entries = [];
   for (const name of files) {
+    if (group === 'kafr-dawood-sadat' && name === 'Picture1.png') continue;
     const year = name.match(/2016|2026/)?.[0];
     let comparisonGroup;
     if (year) {

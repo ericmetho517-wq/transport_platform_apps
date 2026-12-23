@@ -83,7 +83,7 @@ def is_sea_polygon(poly_coords, sector):
         return True
     return False
 
-def export_layer_raw(gdb_path, layer_name, out_file, simplify_meters=25):
+def export_layer_raw(gdb_path, layer_name, out_file, simplify_meters=10):
     cmd = [
         ogr2ogr, "-f", "GeoJSON", out_file, gdb_path, layer_name,
         "-simplify", str(simplify_meters),
@@ -203,10 +203,10 @@ def build_thematic(layer_name, out_filename, simplify_val=25):
     file_size_mb = os.path.getsize(os.path.join(output_dir, out_filename)) / 1024 / 1024
     print(f"{out_filename} saved: {len(final_features)} features, size: {file_size_mb:.2f} MB")
 
-build_thematic("Urban_Changes", "urban.geojson", simplify_val=25)
-build_thematic("Agricultural_Changes", "agricultural.geojson", simplify_val=25)
-build_thematic("Industrial_Changes", "industrial.geojson", simplify_val=25)
-build_thematic("Water_Changes", "water.geojson", simplify_val=30)
+build_thematic("Urban_Changes", "urban.geojson", simplify_val=8)
+build_thematic("Agricultural_Changes", "agricultural.geojson", simplify_val=10)
+build_thematic("Industrial_Changes", "industrial.geojson", simplify_val=8)
+build_thematic("Water_Changes", "water.geojson", simplify_val=12)
 
 # 4. Land Cover
 def build_landcover(layer_name, out_filename, simplify_val=25):
@@ -280,7 +280,7 @@ def build_landcover(layer_name, out_filename, simplify_val=25):
     file_size_mb = os.path.getsize(os.path.join(output_dir, out_filename)) / 1024 / 1024
     print(f"{out_filename} saved: {len(final_features)} features, size: {file_size_mb:.2f} MB")
 
-build_landcover("Land_Cover2016", "landcover-start.geojson", simplify_val=25)
-build_landcover("Land_Cover2026", "landcover-end.geojson", simplify_val=25)
+build_landcover("Land_Cover2016", "landcover-start.geojson", simplify_val=10)
+build_landcover("Land_Cover2026", "landcover-end.geojson", simplify_val=10)
 
 print("--- Fast optimized layers completed! ---")

@@ -94,16 +94,20 @@ const reportStoryMedia = (group: string, key = "project"): StoryMediaReference[]
 
 function storyComparisonPairs(media: StoryMediaReference[], group: string, chapter = "project"): StoryComparisonPair[] {
   const localGroups = new Map<string, StoryMediaReference[]>();
-  const changeOnlySwipe = ["metro-third-line", "kafr-dawood-sadat"].includes(group);
+  const changeOnlySwipe = ["ismailia", "international-coastal-road", "metro-third-line", "kafr-dawood-sadat"].includes(group);
   media.filter((reference) => reference.kind === "comparison" && reference.comparisonGroup && reference.comparisonYear && (!changeOnlySwipe || reference.comparisonGroup.endsWith("-change")))
     .forEach((reference) => localGroups.set(reference.comparisonGroup!, [...(localGroups.get(reference.comparisonGroup!) || []), reference]));
   if (localGroups.size) {
-    return Array.from(localGroups.entries()).flatMap(([label, items]) => {
+    const order = ["urban-change", "agricultural-change", "industrial-change", "services-change"];
+    return Array.from(localGroups.entries()).sort(([a], [b]) => order.indexOf(a) - order.indexOf(b)).flatMap(([label, items]) => {
       const before = items.find((item) => item.comparisonYear === "2016");
       const after = items.find((item) => item.comparisonYear === "2026");
       return before && after ? [{ before: before.imagePath, after: after.imagePath, label }] : [];
     });
   }
+  // These projects have explicitly named local change screenshots. Never
+  // substitute a whole-corridor satellite/land-cover plate for a missing pair.
+  if (changeOnlySwipe) return [];
   const documentationKey = (group === "western-upper-egypt" || group === "international-coastal-road") ? `${group}/${chapter}` : group;
   const documented = excludedDocumentedSwipeChapters.has(documentationKey)
     ? []
@@ -214,7 +218,7 @@ function storyEntries(app: TransportApp): StoryEntry[] {
     return coastalStoryReports.map((item) => {
       const extracted = reportStoryMedia("international-coastal-road", item.key);
       const matching = item.report ? references.filter((reference) => reference.reportName === item.report) : [];
-      const hero = extracted.find((reference) => reference.kind === "axis-photo") || extracted.find((reference) => reference.kind === "map");
+      const hero = extracted.find((reference) => reference.kind === "axis-photo");
       const comparisonPairs = storyComparisonPairs(extracted, "international-coastal-road", item.key);
       const compareBefore = comparisonPairs[0]?.before || "";
       return { ...item, hero: hero?.imagePath || matching[0]?.imagePath || comparisonPairs[0]?.after || "", compareBefore, compareAfter: comparisonPairs[0]?.after || "", comparisons: comparisonPairs };
@@ -229,20 +233,20 @@ function storyEntries(app: TransportApp): StoryEntry[] {
       comparisonYear: (reference as typeof reference & { comparisonYear?: string }).comparisonYear,
     }));
     const media = extracted.length ? extracted : localMedia;
-    const hero = media.find((reference) => reference.kind === "axis-photo") || media.find((reference) => reference.kind === "comparison");
+    const hero = media.find((reference) => reference.kind === "axis-photo");
     const comparisonPairs = storyComparisonPairs(media, dashboardGroup(app));
     const fallbackHero = references.find((reference) => String(reference.referenceKind || "") === "story-hero") || references[0];
     const compareBefore = comparisonPairs[0]?.before || "";
     const fullTitle = app.language === "en" ? (app.alternateTitles?.[0] || app.title) : app.title;
     const conciseTitle = fullTitle.replace(/^(القصة المكانية التفاعلية|Spatial StoryMap)\s*[–—-]\s*/i, "");
-    return [{ key: "project", label: conciseTitle, sector: "all", report: fallbackHero?.reportName || hero?.reportName || "", hero: hero?.imagePath || fallbackHero?.imagePath || "", compareBefore, compareAfter: comparisonPairs[0]?.after || "", comparisons: comparisonPairs }];
+    return [{ key: "project", label: conciseTitle, sector: "all", report: fallbackHero?.reportName || hero?.reportName || "", hero: hero?.imagePath || "", compareBefore, compareAfter: comparisonPairs[0]?.after || "", comparisons: comparisonPairs }];
   }
   // "corridor overview" is not a geographic sector. Showing it as a tab
   // created a blank swipe alongside real sector tabs, so retain sectors only.
   return westernStoryReports.filter((item) => item.key !== "corridor-overview").map((item) => {
     const extracted = reportStoryMedia("western-upper-egypt", item.key);
     const matching = item.report ? references.filter((reference) => reference.reportName === item.report) : [];
-    const hero = extracted.find((reference) => reference.kind === "axis-photo") || extracted.find((reference) => reference.kind === "map");
+    const hero = extracted.find((reference) => reference.kind === "axis-photo");
     const comparisonPairs = storyComparisonPairs(extracted, "western-upper-egypt", item.key);
     const compareBefore = comparisonPairs[0]?.before || "";
     return { ...item, hero: hero?.imagePath || matching[0]?.imagePath || comparisonPairs[0]?.after || "", compareBefore, compareAfter: comparisonPairs[0]?.after || "", comparisons: comparisonPairs };
@@ -835,7 +839,10 @@ export async function initSectorApplication(app: TransportApp): Promise<void> {
     const afterImage = compare.querySelector<HTMLElement>(".compare-after-image");
     if (!range || !overlay || !handle || !afterImage) return;
     const update = () => {
-      overlay.style.width = `${range.value}%`;
+      // Physical left-to-right image coordinates are independent of the
+      // surrounding Arabic layout: earlier image left, later image right.
+      overlay.style.width = "100%";
+      overlay.style.clipPath = `inset(0 0 0 ${range.value}%)`;
       handle.style.left = `${range.value}%`;
       afterImage.style.width = `${compare.clientWidth}px`;
       compare.style.setProperty("--compare-position", `${range.value}%`);
