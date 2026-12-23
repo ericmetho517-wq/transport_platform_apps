@@ -1,0 +1,28 @@
+{
+  "id": "coastal-road-prices-dashboard",
+  "slug": "dashboard-international-coastal-road-prices",
+  "title": "لوحة مؤشرات أسعار الأراضي – الطريق الساحلي الدولي",
+  "alternateTitles": [
+    "Land Price Indicators Dashboard – International Coastal Road"
+  ],
+  "category": "تطبيقات الطريق الساحلي الدولي",
+  "type": "Dashboard",
+  "language": "ar",
+  "direction": "rtl",
+  "sourceUrl": "",
+  "status": "standardized-executive-dashboard",
+  "reportReferenceGroup": "international-coastal-road",
+  "reportReferences": [
+    {
+      "imagePath": "../../references/story-media/international-coastal-road-damietta-hero.jpg",
+      "reportName": "التغيرات المكانية واستخدامات الأراضي _دمياط.docx",
+      "page": 1,
+      "sourceUrls": [],
+      "sourceItemIds": [],
+      "projectGroup": "international-coastal-road",
+      "referenceKind": "price-dashboard",
+      "caption": "تطور أسعار الأراضي والقيمة السوقية للنطاق المحيط بالطريق الساحلي الدولي 2016-2026",
+      "matchType": "project-and-application-type"
+    }
+  ]
+}

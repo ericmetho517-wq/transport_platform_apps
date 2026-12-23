@@ -51,7 +51,7 @@ for (const gdb of findGdbs(ministryRoot).sort((a, b) => a.localeCompare(b, "ar")
     layers.push({ name, geometry, featureCount: count, ...(extentMatch ? { extent: extentMatch.slice(1).map(Number) } : {}) });
   }
   databases.push({
-    path: relative(ministryRoot, gdb),
+    path: relative(ministryRoot, gdb),+885555555555555555555555555555555555555555555
     absolutePath: gdb,
     platformGroups: sourceGroups.get(gdb.toLowerCase()) || [],
     layerCount: layers.length,

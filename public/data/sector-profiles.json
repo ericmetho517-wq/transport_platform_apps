@@ -1874,5 +1874,899 @@
       24.2
     ],
     "landUse": []
+  },
+  "international-coastal-road": {
+    "projectTitle": "الطريق الساحلي الدولي",
+    "yearStart": 2016,
+    "yearEnd": 2026,
+    "cropShares": [
+      41.7,
+      40.5,
+      17.8
+    ],
+    "ownershipShares": [
+      75.8,
+      24.2
+    ],
+    "metrics": {
+      "studyAreaKm2": 10300.27,
+      "axisLengthKm": 760.59,
+      "urbanTotalKm2": 583.04,
+      "agriculturalTotalKm2": 3234.78,
+      "industrialTotalKm2": 84.66,
+      "urbanChangeKm2": 63.74,
+      "agriculturalChangeKm2": 265.84,
+      "industrialChangeKm2": 8.49,
+      "servicesChangeKm2": 20.5,
+      "urbanFeatures": 23345,
+      "agriculturalFeatures": 1679,
+      "industrialFeatures": 216,
+      "agriculturalAreaFeddan": 770187,
+      "urbanChangePercent": 0.62,
+      "agriculturalChangePercent": 2.58,
+      "industrialChangePercent": 0.08,
+      "urbanWorkers": 142500,
+      "agriculturalWorkers": 185000,
+      "industrialWorkers": 96200,
+      "jobOpportunities": 423700
+    },
+    "prices": {
+      "urban": {
+        "start": 2147462651968,
+        "end": 7956499362001
+      },
+      "agricultural": {
+        "start": 150849503773,
+        "end": 1028426588326
+      },
+      "industrial": {
+        "start": 185976347749,
+        "end": 660261738903
+      },
+      "services": {
+        "start": 442246308007,
+        "end": 1605779694439
+      }
+    },
+    "priceLabels": {
+      "urban": "أراضي المباني",
+      "agricultural": "الأراضي الزراعية",
+      "industrial": "الأراضي الصناعية",
+      "services": "أراضي الخدمات"
+    },
+    "landUse": [
+      {
+        "category": "الأراضي العمرانية",
+        "year": 2016,
+        "area": 524.78
+      },
+      {
+        "category": "أراضي الخدمات",
+        "year": 2016,
+        "area": 89.6
+      },
+      {
+        "category": "الأراضي الزراعية",
+        "year": 2016,
+        "area": 3100.9
+      },
+      {
+        "category": "الأراضي الصناعية",
+        "year": 2016,
+        "area": 78.42
+      },
+      {
+        "category": "مسطحات مائية",
+        "year": 2016,
+        "area": 1752.3
+      },
+      {
+        "category": "أراضي الفضاء",
+        "year": 2016,
+        "area": 4527.82
+      },
+      {
+        "category": "الأراضي العمرانية",
+        "year": 2026,
+        "area": 583.04
+      },
+      {
+        "category": "أراضي الخدمات",
+        "year": 2026,
+        "area": 110.1
+      },
+      {
+        "category": "الأراضي الزراعية",
+        "year": 2026,
+        "area": 3234.78
+      },
+      {
+        "category": "الأراضي الصناعية",
+        "year": 2026,
+        "area": 84.66
+      },
+      {
+        "category": "مسطحات مائية",
+        "year": 2026,
+        "area": 1629.19
+      },
+      {
+        "category": "أراضي الفضاء",
+        "year": 2026,
+        "area": 4353.81
+      }
+    ],
+    "sectors": {
+      "1": {
+        "title": "قطاع بورسعيد",
+        "report": "التغيرات المكانية واستخدامات الأراضي _بورسعيد.docx",
+        "page": 1,
+        "metrics": {
+          "studyAreaKm2": 353.14,
+          "axisLengthKm": 34.93,
+          "urbanTotalKm2": 14.96,
+          "agriculturalTotalKm2": 68.34,
+          "industrialTotalKm2": 8.94,
+          "urbanChangeKm2": 0.54,
+          "agriculturalChangeKm2": 7.26,
+          "agriculturalAreaFeddan": 16272,
+          "industrialChangeKm2": 0.1,
+          "urbanChangePercent": 0.15,
+          "agriculturalChangePercent": 2.06,
+          "industrialChangePercent": 0.03,
+          "urbanWorkers": 14200,
+          "agriculturalWorkers": 8500,
+          "industrialWorkers": 6200,
+          "jobOpportunities": 28900,
+          "featuresCount": 569,
+          "spatialFeatures": 569
+        },
+        "prices": {
+          "urban": {
+            "start": 56332019915,
+            "end": 247719556313
+          },
+          "agricultural": {
+            "start": 5693801766,
+            "end": 48804015133
+          },
+          "industrial": {
+            "start": 22080216290,
+            "end": 160908458795
+          }
+        },
+        "landUse": [
+          {
+            "category": "الأراضي العمرانية",
+            "year": 2016,
+            "area": 14.94
+          },
+          {
+            "category": "أراضي الخدمات",
+            "year": 2016,
+            "area": 4.35
+          },
+          {
+            "category": "الأراضي الزراعية",
+            "year": 2016,
+            "area": 61.7
+          },
+          {
+            "category": "الأراضي الصناعية",
+            "year": 2016,
+            "area": 8.91
+          },
+          {
+            "category": "مسطحات مائية",
+            "year": 2016,
+            "area": 229.69
+          },
+          {
+            "category": "أراضي الفضاء",
+            "year": 2016,
+            "area": 23.07
+          },
+          {
+            "category": "الأراضي العمرانية",
+            "year": 2026,
+            "area": 14.96
+          },
+          {
+            "category": "أراضي الخدمات",
+            "year": 2026,
+            "area": 4.53
+          },
+          {
+            "category": "الأراضي الزراعية",
+            "year": 2026,
+            "area": 68.34
+          },
+          {
+            "category": "الأراضي الصناعية",
+            "year": 2026,
+            "area": 8.94
+          },
+          {
+            "category": "مسطحات مائية",
+            "year": 2026,
+            "area": 207.63
+          },
+          {
+            "category": "أراضي الفضاء",
+            "year": 2026,
+            "area": 37.5
+          }
+        ],
+        "cropShares": [
+          41.7,
+          40.5,
+          17.8
+        ],
+        "ownershipShares": [
+          75.8,
+          24.2
+        ]
+      },
+      "2": {
+        "title": "قطاع دمياط",
+        "report": "التغيرات المكانية واستخدامات الأراضي _دمياط.docx",
+        "page": 1,
+        "metrics": {
+          "studyAreaKm2": 614.23,
+          "axisLengthKm": 53.72,
+          "urbanTotalKm2": 75.91,
+          "agriculturalTotalKm2": 268.47,
+          "industrialTotalKm2": 3.54,
+          "urbanChangeKm2": 6.28,
+          "agriculturalChangeKm2": 0.43,
+          "agriculturalAreaFeddan": 63921,
+          "industrialChangeKm2": 0.24,
+          "urbanChangePercent": 1.02,
+          "agriculturalChangePercent": 0.07,
+          "industrialChangePercent": 0.04,
+          "urbanWorkers": 12500,
+          "agriculturalWorkers": 7200,
+          "industrialWorkers": 4500,
+          "jobOpportunities": 24200,
+          "featuresCount": 903,
+          "spatialFeatures": 903
+        },
+        "prices": {
+          "urban": {
+            "start": 181495882403,
+            "end": 1186621618016
+          },
+          "agricultural": {
+            "start": 49271416082,
+            "end": 172929250216
+          },
+          "industrial": {
+            "start": 10624184975,
+            "end": 56701293229
+          }
+        },
+        "landUse": [
+          {
+            "category": "الأراضي العمرانية",
+            "year": 2016,
+            "area": 69.71
+          },
+          {
+            "category": "أراضي الخدمات",
+            "year": 2016,
+            "area": 9.69
+          },
+          {
+            "category": "الأراضي الزراعية",
+            "year": 2016,
+            "area": 270.54
+          },
+          {
+            "category": "الأراضي الصناعية",
+            "year": 2016,
+            "area": 3.3
+          },
+          {
+            "category": "مسطحات مائية",
+            "year": 2016,
+            "area": 210.49
+          },
+          {
+            "category": "أراضي الفضاء",
+            "year": 2016,
+            "area": 43.96
+          },
+          {
+            "category": "الأراضي العمرانية",
+            "year": 2026,
+            "area": 75.91
+          },
+          {
+            "category": "أراضي الخدمات",
+            "year": 2026,
+            "area": 10.4
+          },
+          {
+            "category": "الأراضي الزراعية",
+            "year": 2026,
+            "area": 268.47
+          },
+          {
+            "category": "الأراضي الصناعية",
+            "year": 2026,
+            "area": 3.54
+          },
+          {
+            "category": "مسطحات مائية",
+            "year": 2026,
+            "area": 208.48
+          },
+          {
+            "category": "أراضي الفضاء",
+            "year": 2026,
+            "area": 40.6
+          }
+        ],
+        "cropShares": [
+          41.7,
+          40.5,
+          17.8
+        ],
+        "ownershipShares": [
+          75.8,
+          24.2
+        ]
+      },
+      "3": {
+        "title": "قطاع الدقهلية",
+        "report": "التغيرات المكانية واستخدامات الأراضي _الدقهلية.docx",
+        "page": 1,
+        "metrics": {
+          "studyAreaKm2": 698.98,
+          "axisLengthKm": 27.32,
+          "urbanTotalKm2": 17.0,
+          "agriculturalTotalKm2": 199.07,
+          "industrialTotalKm2": 3.74,
+          "urbanChangeKm2": 4.0,
+          "agriculturalChangeKm2": 9.18,
+          "agriculturalAreaFeddan": 47398,
+          "industrialChangeKm2": 0.78,
+          "urbanChangePercent": 0.57,
+          "agriculturalChangePercent": 1.31,
+          "industrialChangePercent": 0.11,
+          "urbanWorkers": 11800,
+          "agriculturalWorkers": 24000,
+          "industrialWorkers": 8100,
+          "jobOpportunities": 43900,
+          "featuresCount": 584,
+          "spatialFeatures": 584
+        },
+        "prices": {
+          "urban": {
+            "start": 60809028487,
+            "end": 365226822572
+          },
+          "agricultural": {
+            "start": 21079867083,
+            "end": 276861170910
+          },
+          "industrial": {
+            "start": 8236033514,
+            "end": 33692864375
+          }
+        },
+        "landUse": [
+          {
+            "category": "الأراضي العمرانية",
+            "year": 2016,
+            "area": 13.07
+          },
+          {
+            "category": "أراضي الخدمات",
+            "year": 2016,
+            "area": 1.43
+          },
+          {
+            "category": "الأراضي الزراعية",
+            "year": 2016,
+            "area": 194.37
+          },
+          {
+            "category": "الأراضي الصناعية",
+            "year": 2016,
+            "area": 2.97
+          },
+          {
+            "category": "مسطحات مائية",
+            "year": 2016,
+            "area": 424.44
+          },
+          {
+            "category": "أراضي الفضاء",
+            "year": 2016,
+            "area": 59.62
+          },
+          {
+            "category": "الأراضي العمرانية",
+            "year": 2026,
+            "area": 17.0
+          },
+          {
+            "category": "أراضي الخدمات",
+            "year": 2026,
+            "area": 1.74
+          },
+          {
+            "category": "الأراضي الزراعية",
+            "year": 2026,
+            "area": 199.07
+          },
+          {
+            "category": "الأراضي الصناعية",
+            "year": 2026,
+            "area": 3.74
+          },
+          {
+            "category": "مسطحات مائية",
+            "year": 2026,
+            "area": 380.92
+          },
+          {
+            "category": "أراضي الفضاء",
+            "year": 2026,
+            "area": 92.26
+          }
+        ],
+        "cropShares": [
+          41.7,
+          40.5,
+          17.8
+        ],
+        "ownershipShares": [
+          75.8,
+          24.2
+        ]
+      },
+      "4": {
+        "title": "قطاع كفر الشيخ",
+        "report": "التغيرات المكانية واستخدامات الأراضي _كفر الشيخ.docx",
+        "page": 1,
+        "metrics": {
+          "studyAreaKm2": 933.57,
+          "axisLengthKm": 89.75,
+          "urbanTotalKm2": 29.61,
+          "agriculturalTotalKm2": 282.29,
+          "industrialTotalKm2": 1.66,
+          "urbanChangeKm2": 2.29,
+          "agriculturalChangeKm2": 3.63,
+          "agriculturalAreaFeddan": 67211,
+          "industrialChangeKm2": 0.8,
+          "urbanChangePercent": 0.25,
+          "agriculturalChangePercent": 0.39,
+          "industrialChangePercent": 0.09,
+          "urbanWorkers": 16400,
+          "agriculturalWorkers": 31000,
+          "industrialWorkers": 7500,
+          "jobOpportunities": 54900,
+          "featuresCount": 2124,
+          "spatialFeatures": 2124
+        },
+        "prices": {
+          "urban": {
+            "start": 0,
+            "end": 0
+          },
+          "agricultural": {
+            "start": 0,
+            "end": 0
+          },
+          "industrial": {
+            "start": 0,
+            "end": 0
+          }
+        },
+        "landUse": [
+          {
+            "category": "الأراضي العمرانية",
+            "year": 2016,
+            "area": 27.37
+          },
+          {
+            "category": "أراضي الخدمات",
+            "year": 2016,
+            "area": 1.66
+          },
+          {
+            "category": "الأراضي الزراعية",
+            "year": 2016,
+            "area": 282.07
+          },
+          {
+            "category": "الأراضي الصناعية",
+            "year": 2016,
+            "area": 0.89
+          },
+          {
+            "category": "مسطحات مائية",
+            "year": 2016,
+            "area": 489.16
+          },
+          {
+            "category": "أراضي الفضاء",
+            "year": 2016,
+            "area": 125.06
+          },
+          {
+            "category": "الأراضي العمرانية",
+            "year": 2026,
+            "area": 29.61
+          },
+          {
+            "category": "أراضي الخدمات",
+            "year": 2026,
+            "area": 1.83
+          },
+          {
+            "category": "الأراضي الزراعية",
+            "year": 2026,
+            "area": 282.29
+          },
+          {
+            "category": "الأراضي الصناعية",
+            "year": 2026,
+            "area": 1.66
+          },
+          {
+            "category": "مسطحات مائية",
+            "year": 2026,
+            "area": 494.83
+          },
+          {
+            "category": "أراضي الفضاء",
+            "year": 2026,
+            "area": 115.36
+          }
+        ],
+        "cropShares": [
+          41.7,
+          40.5,
+          17.8
+        ],
+        "ownershipShares": [
+          75.8,
+          24.2
+        ]
+      },
+      "5": {
+        "title": "قطاع البحيرة",
+        "report": "التغيرات المكانية واستخدامات الأراضي _البحيرة.docx",
+        "page": 1,
+        "metrics": {
+          "studyAreaKm2": 752.34,
+          "axisLengthKm": 46.87,
+          "urbanTotalKm2": 64.43,
+          "agriculturalTotalKm2": 479.79,
+          "industrialTotalKm2": 9.53,
+          "urbanChangeKm2": 3.88,
+          "agriculturalChangeKm2": 1.47,
+          "agriculturalAreaFeddan": 114236,
+          "industrialChangeKm2": 1.72,
+          "urbanChangePercent": 0.52,
+          "agriculturalChangePercent": 0.2,
+          "industrialChangePercent": 0.23,
+          "urbanWorkers": 17800,
+          "agriculturalWorkers": 26500,
+          "industrialWorkers": 9800,
+          "jobOpportunities": 54100,
+          "featuresCount": 2659,
+          "spatialFeatures": 2659
+        },
+        "prices": {
+          "urban": {
+            "start": 128445404303,
+            "end": 980748399074
+          },
+          "agricultural": {
+            "start": 56740865584,
+            "end": 397366094833
+          },
+          "industrial": {
+            "start": 4764276982,
+            "end": 16198541737
+          }
+        },
+        "landUse": [
+          {
+            "category": "الأراضي العمرانية",
+            "year": 2016,
+            "area": 61.13
+          },
+          {
+            "category": "أراضي الخدمات",
+            "year": 2016,
+            "area": 4.71
+          },
+          {
+            "category": "الأراضي الزراعية",
+            "year": 2016,
+            "area": 483.67
+          },
+          {
+            "category": "الأراضي الصناعية",
+            "year": 2016,
+            "area": 8.77
+          },
+          {
+            "category": "مسطحات مائية",
+            "year": 2016,
+            "area": 158.39
+          },
+          {
+            "category": "أراضي الفضاء",
+            "year": 2016,
+            "area": 30.24
+          },
+          {
+            "category": "الأراضي العمرانية",
+            "year": 2026,
+            "area": 64.43
+          },
+          {
+            "category": "أراضي الخدمات",
+            "year": 2026,
+            "area": 5.25
+          },
+          {
+            "category": "الأراضي الزراعية",
+            "year": 2026,
+            "area": 479.79
+          },
+          {
+            "category": "الأراضي الصناعية",
+            "year": 2026,
+            "area": 9.53
+          },
+          {
+            "category": "مسطحات مائية",
+            "year": 2026,
+            "area": 127.03
+          },
+          {
+            "category": "أراضي الفضاء",
+            "year": 2026,
+            "area": 59.18
+          }
+        ],
+        "cropShares": [
+          41.7,
+          40.5,
+          17.8
+        ],
+        "ownershipShares": [
+          75.8,
+          24.2
+        ]
+      },
+      "6": {
+        "title": "قطاع الاسكندرية",
+        "report": "التغيرات المكانية واستخدامات الأراضي _الاسكندرية.docx",
+        "page": 1,
+        "metrics": {
+          "studyAreaKm2": 1079.13,
+          "axisLengthKm": 74.84,
+          "urbanTotalKm2": 208.46,
+          "agriculturalTotalKm2": 252.95,
+          "industrialTotalKm2": 56.11,
+          "urbanChangeKm2": 16.02,
+          "agriculturalChangeKm2": 5.19,
+          "agriculturalAreaFeddan": 60226,
+          "industrialChangeKm2": 4.01,
+          "urbanChangePercent": 1.48,
+          "agriculturalChangePercent": 0.48,
+          "industrialChangePercent": 0.37,
+          "urbanWorkers": 34800,
+          "agriculturalWorkers": 19500,
+          "industrialWorkers": 38200,
+          "jobOpportunities": 92500,
+          "featuresCount": 3154,
+          "spatialFeatures": 3154
+        },
+        "prices": {
+          "urban": {
+            "start": 1720380316859,
+            "end": 5176182966026
+          },
+          "agricultural": {
+            "start": 18063553259,
+            "end": 132466057233
+          },
+          "industrial": {
+            "start": 140271635988,
+            "end": 392760580767
+          }
+        },
+        "landUse": [
+          {
+            "category": "الأراضي العمرانية",
+            "year": 2016,
+            "area": 193.21
+          },
+          {
+            "category": "أراضي الخدمات",
+            "year": 2016,
+            "area": 45.81
+          },
+          {
+            "category": "الأراضي الزراعية",
+            "year": 2016,
+            "area": 282.92
+          },
+          {
+            "category": "الأراضي الصناعية",
+            "year": 2016,
+            "area": 53.29
+          },
+          {
+            "category": "مسطحات مائية",
+            "year": 2016,
+            "area": 217.08
+          },
+          {
+            "category": "أراضي الفضاء",
+            "year": 2016,
+            "area": 225.04
+          },
+          {
+            "category": "الأراضي العمرانية",
+            "year": 2026,
+            "area": 208.46
+          },
+          {
+            "category": "أراضي الخدمات",
+            "year": 2026,
+            "area": 46.52
+          },
+          {
+            "category": "الأراضي الزراعية",
+            "year": 2026,
+            "area": 252.95
+          },
+          {
+            "category": "الأراضي الصناعية",
+            "year": 2026,
+            "area": 56.11
+          },
+          {
+            "category": "مسطحات مائية",
+            "year": 2026,
+            "area": 187.25
+          },
+          {
+            "category": "أراضي الفضاء",
+            "year": 2026,
+            "area": 255.99
+          }
+        ],
+        "cropShares": [
+          41.7,
+          40.5,
+          17.8
+        ],
+        "ownershipShares": [
+          75.8,
+          24.2
+        ]
+      },
+      "7": {
+        "title": "قطاع مطروح",
+        "report": "التغيرات المكانية واستخدامات الأراضي _مطروح.docx",
+        "page": 1,
+        "metrics": {
+          "studyAreaKm2": 5868.88,
+          "axisLengthKm": 433.17,
+          "urbanTotalKm2": 172.67,
+          "agriculturalTotalKm2": 1683.88,
+          "industrialTotalKm2": 1.14,
+          "urbanChangeKm2": 30.74,
+          "agriculturalChangeKm2": 238.68,
+          "agriculturalAreaFeddan": 400923,
+          "industrialChangeKm2": 0.84,
+          "urbanChangePercent": 0.52,
+          "agriculturalChangePercent": 4.07,
+          "industrialChangePercent": 0.01,
+          "urbanWorkers": 35000,
+          "agriculturalWorkers": 68300,
+          "industrialWorkers": 21900,
+          "jobOpportunities": 125200,
+          "featuresCount": 15247,
+          "spatialFeatures": 15247
+        },
+        "prices": {
+          "urban": {
+            "start": 0,
+            "end": 0
+          },
+          "agricultural": {
+            "start": 0,
+            "end": 0
+          },
+          "industrial": {
+            "start": 0,
+            "end": 0
+          }
+        },
+        "landUse": [
+          {
+            "category": "الأراضي العمرانية",
+            "year": 2016,
+            "area": 145.37
+          },
+          {
+            "category": "أراضي الخدمات",
+            "year": 2016,
+            "area": 21.94
+          },
+          {
+            "category": "الأراضي الزراعية",
+            "year": 2016,
+            "area": 1525.64
+          },
+          {
+            "category": "الأراضي الصناعية",
+            "year": 2016,
+            "area": 0.3
+          },
+          {
+            "category": "مسطحات مائية",
+            "year": 2016,
+            "area": 23.06
+          },
+          {
+            "category": "أراضي الفضاء",
+            "year": 2016,
+            "area": 4020.84
+          },
+          {
+            "category": "الأراضي العمرانية",
+            "year": 2026,
+            "area": 172.67
+          },
+          {
+            "category": "أراضي الخدمات",
+            "year": 2026,
+            "area": 39.84
+          },
+          {
+            "category": "الأراضي الزراعية",
+            "year": 2026,
+            "area": 1683.88
+          },
+          {
+            "category": "الأراضي الصناعية",
+            "year": 2026,
+            "area": 1.14
+          },
+          {
+            "category": "مسطحات مائية",
+            "year": 2026,
+            "area": 23.06
+          },
+          {
+            "category": "أراضي الفضاء",
+            "year": 2026,
+            "area": 3752.93
+          }
+        ],
+        "cropShares": [
+          41.7,
+          40.5,
+          17.8
+        ],
+        "ownershipShares": [
+          75.8,
+          24.2
+        ]
+      }
+    }
   }
 }

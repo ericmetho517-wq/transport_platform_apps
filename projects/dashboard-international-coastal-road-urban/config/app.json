@@ -1,0 +1,28 @@
+{
+  "id": "coastal-road-urban-dashboard",
+  "slug": "dashboard-international-coastal-road-urban",
+  "title": "لوحة مؤشرات الأراضي العمرانية – الطريق الساحلي الدولي",
+  "alternateTitles": [
+    "Urban Land Indicators Dashboard – International Coastal Road"
+  ],
+  "category": "تطبيقات الطريق الساحلي الدولي",
+  "type": "Dashboard",
+  "language": "ar",
+  "direction": "rtl",
+  "sourceUrl": "",
+  "status": "standardized-executive-dashboard",
+  "reportReferenceGroup": "international-coastal-road",
+  "reportReferences": [
+    {
+      "imagePath": "../../references/story-media/international-coastal-road-alexandria-hero.jpg",
+      "reportName": "التغيرات المكانية واستخدامات الأراضي _الاسكندرية.docx",
+      "page": 1,
+      "sourceUrls": [],
+      "sourceItemIds": [],
+      "projectGroup": "international-coastal-road",
+      "referenceKind": "landuse-dashboard",
+      "caption": "دراسة تطور استخدامات الأراضي العمرانية المحيطة بالطريق الساحلي الدولي 2016-2026",
+      "matchType": "project-and-application-type"
+    }
+  ]
+}

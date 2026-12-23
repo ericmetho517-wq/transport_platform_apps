@@ -84,6 +84,8 @@ interface DashboardSummary {
   layers: LayerName[];
   layerCounts?: Record<string, number>;
   profile?: SectorProfile;
+  cropShares?: number[];
+  ownershipShares?: number[];
 }
 
 interface SectorProfile {
@@ -184,11 +186,14 @@ export function dashboardGroup(app: TransportApp): string {
     "suez-free": "cairo-suez-road",
     "suez-link": "suez-ring-link",
     "western-upper-egypt": "western-upper-egypt",
+    "international-coastal-road": "international-coastal-road",
+    "coastal-road": "international-coastal-road",
     "metro-third-line": "metro-third-line",
     "kafr-dawood-sadat": "kafr-dawood-sadat",
   };
   if (app.reportReferenceGroup) return groupAliases[app.reportReferenceGroup] || app.reportReferenceGroup;
   const text = `${app.category} ${app.title}`.toLowerCase();
+  if (/الساحلي الدولي|coastal/i.test(text)) return "international-coastal-road";
   if (/الصعيد الغربي|western upper/.test(text)) return "western-upper-egypt";
   if (/دهشور|dahshur/.test(text)) return "dahshur-south-link";
   if (/الإقليمي|الاقليمي|regional|الروبيكي|الروبيكى/.test(text)) return "regional-ring-road";
@@ -253,13 +258,13 @@ function dashboardHeader(app: TransportApp, group = ""): string {
   // dashboard offers its named classes plus an "all" reset option.
   const fixedLanduseOptions = `<option value="all">كل الاستخدامات</option><option value="urban">العمران</option><option value="agricultural">الزراعي</option><option value="industrial">الصناعي</option>`;
   const landuseLabels: Record<LanduseKind, string> = { urban: "العمران", agricultural: "الزراعي", industrial: "الصناعي" };
-  const landIndicatorOptions = `${landuseKinds.length > 1 ? `<option value="all">كل الاستخدامات</option>` : ""}${landuseKinds.map((kind) => `<option value="${kind}">${landuseLabels[kind]}</option>`).join("")}`;
+  const landIndicatorOptions = `<option value="all">كل الاستخدامات</option>${landuseKinds.map((kind) => `<option value="${kind}">${landuseLabels[kind]}</option>`).join("")}`;
   const landuseOptions = isPriceDashboard(app)
     ? fixedLanduseOptions
     : landuseKinds.length
       ? landIndicatorOptions
       : "";
-  const landuseDefault = landuseKinds.length === 1 ? landuseKinds[0] : "all";
+  const landuseDefault = "all";
   const landuseFilter = landuseOptions
     ? `<label class="dashboard-landuse-filter"><span>استخدام الأرض</span><select id="dashboard-landuse-filter" class="price-landuse-select" data-landuse-kinds="${landuseKinds.join(",")}" data-default-landuse="${isPriceDashboard(app) ? "all" : landuseDefault}">${landuseOptions}</select></label>`
     : "";
@@ -268,7 +273,7 @@ function dashboardHeader(app: TransportApp, group = ""): string {
 }
 
 function corridorYears(group: string): { start: number; end: number } {
-  if (group === "ismailia") return { start: 2016, end: 2026 };
+  if (group === "ismailia" || group === "international-coastal-road") return { start: 2016, end: 2026 };
   if (["metro-third-line", "kafr-dawood-sadat"].includes(group)) return { start: 2016, end: 2026 };
   if (["dabaa-axis", "qena-luxor-road", "qus-axis", "kalabsha-axis", "dahshur-south-link", "regional-ring-road"].includes(group)) {
     return { start: 2014, end: 2023 };
@@ -334,23 +339,24 @@ function landMarkup(app: TransportApp, group: string): string {
   const ismailiaJobs = group === "ismailia"
     ? `<article class="jobs-urban"><span>فرص العمل للأراضي العمرانية المستحدثة</span><strong data-metric="urbanJobs">—</strong></article><article class="jobs-services"><span>فرص العمل لأراضي الخدمات</span><strong data-metric="servicesJobs">—</strong></article>`
     : "";
-  const westernUrbanJobs = group === "western-upper-egypt"
+  const westernUrbanJobs = (group === "western-upper-egypt" || group === "international-coastal-road")
     ? `<article class="jobs-urban"><span>فرص العمل للأراضي العمرانية</span><strong data-metric="jobOpportunities">—</strong></article>`
     : "";
   const standardUrbanJobs = ["regional-ring-road", "dahshur-south-link", "suez-ring-link", "cairo-suez-road"].includes(group)
     ? `<article class="jobs-urban"><span>فرص العمل للأراضي العمرانية</span><strong data-metric="jobOpportunities">—</strong></article>`
     : "";
-  const kpiLayoutClass = group === "ismailia" ? " ismailia-urban-kpis" : group === "western-upper-egypt" ? " western-urban-kpis" : standardUrbanJobs ? " standard-urban-jobs-kpis" : "";
+  const kpiLayoutClass = group === "ismailia" ? " ismailia-urban-kpis" : (group === "western-upper-egypt" || group === "international-coastal-road") ? " western-urban-kpis" : standardUrbanJobs ? " standard-urban-jobs-kpis" : "";
   const coreKpis = `<article class="gold"><span>${urbanMetricLabel}</span><strong data-metric="${urbanMetricKey}">—</strong></article><article><span>مساحة منطقة الدراسة (كم²)</span><strong data-metric="studyAreaKm2">—</strong></article><article class="blue"><span>طول الطريق (كم)</span><strong data-metric="axisLengthKm">—</strong></article>`;
   const ismailiaCoreKpis = `<article class="gold"><span>${urbanMetricLabel}</span><strong data-metric="${urbanMetricKey}">—</strong></article><article class="blue"><span>طول الطريق (كم)</span><strong data-metric="axisLengthKm">—</strong></article><article><span>مساحة منطقة الدراسة (كم²)</span><strong data-metric="studyAreaKm2">—</strong></article>`;
   const westernCoreKpis = `<article class="gold"><span>${urbanMetricLabel}</span><strong data-metric="${urbanMetricKey}">—</strong></article><article class="blue"><span>طول الطريق (كم)</span><strong data-metric="axisLengthKm">—</strong></article><article><span>مساحة منطقة الدراسة (كم²)</span><strong data-metric="studyAreaKm2">—</strong></article>`;
   const kpiCards = group === "ismailia"
     ? `${ismailiaCoreKpis}${ismailiaJobs}`
-    : group === "western-upper-egypt" ? `${westernCoreKpis}${westernUrbanJobs}` : standardUrbanJobs ? `${coreKpis}${standardUrbanJobs}` : coreKpis;
+    : (group === "western-upper-egypt" || group === "international-coastal-road") ? `${westernCoreKpis}${westernUrbanJobs}` : standardUrbanJobs ? `${coreKpis}${standardUrbanJobs}` : coreKpis;
+  const { start: landStartYear, end: landEndYear } = corridorYears(group);
   return `<main class="interactive-dashboard land-dashboard" dir="${app.direction}" data-dashboard-group="${group}" data-mode="land">
     ${dashboardHeader(app, group)}
     <div class="land-layout map-expanded">
-      <section class="land-center"><div class="dashboard-kpis${kpiLayoutClass}">${kpiCards}</div><div class="temporal-map-pair">${mapMarkup("land-baseline", '<span class="map-year-start">2014</span>', false)}${mapMarkup("land-current", '<span class="map-year-end">2024</span>', true)}</div><div class="land-bottom-row"><section class="dark-card comparison-card"><div class="card-title"><span>مقارنة مساحات استخدامات الأراضي</span><button type="button" id="reset-landuse-filter" class="reset-landuse-btn">إعادة ضبط التصنيفات</button></div><div id="comparison-chart" class="loading-panel">جارٍ إنشاء المقارنة…</div></section><section class="dark-card gauge-card inline-land-gauge"><span>نسبة مساحة التغير العمراني من منطقة الدراسة</span><div class="gauge" id="urban-gauge"><i></i><strong>—</strong></div><small>اضغط لعرض التغير العمراني فقط</small></section></div></section>
+      <section class="land-center"><div class="dashboard-kpis${kpiLayoutClass}">${kpiCards}</div><div class="temporal-map-pair">${mapMarkup("land-baseline", `<span class="map-year-start">${landStartYear}</span>`, false)}${mapMarkup("land-current", `<span class="map-year-end">${landEndYear}</span>`, true)}</div><div class="land-bottom-row"><section class="dark-card comparison-card"><div class="card-title"><span>مقارنة مساحات استخدامات الأراضي</span><button type="button" id="reset-landuse-filter" class="reset-landuse-btn">إعادة ضبط التصنيفات</button></div><div id="comparison-chart" class="loading-panel">جارٍ إنشاء المقارنة…</div></section><section class="dark-card gauge-card inline-land-gauge"><span>نسبة مساحة التغير العمراني من منطقة الدراسة</span><div class="gauge" id="urban-gauge"><i></i><strong>—</strong></div><small>اضغط لعرض التغير العمراني فقط</small></section></div></section>
     </div>
   </main>`;
 }
@@ -463,7 +469,7 @@ function westernAgricultureMarkup(app: TransportApp, group: string): string {
   return `<main class="interactive-dashboard agriculture-dashboard western-agriculture-dashboard" dir="${app.direction}" data-dashboard-group="${group}" data-mode="agriculture">
     ${dashboardHeader(app, group)}
     <div class="dashboard-kpis western-agriculture-kpis"><article class="lime"><span>إجمالي مساحة الأراضي الزراعية (فدان)</span><strong data-metric="agriculturalAreaFeddan">—</strong></article><article class="lime"><span>عدد العمالة الزراعية</span><strong data-metric="agriculturalWorkers">—</strong></article><article class="blue"><span>طول محور الدراسة (كم)</span><strong data-metric="axisLengthKm">—</strong></article><article class="white"><span>مساحة منطقة الدراسة (كم²)</span><strong data-metric="studyAreaKm2">—</strong></article><article class="grey"><span>عدد العمالة الصناعية</span><strong data-metric="industrialWorkers">—</strong></article><article class="grey"><span>إجمالي مساحة الأراضي الصناعية (كم²)</span><strong data-metric="industrialChangeKm2">—</strong></article></div>
-    <div class="agriculture-layout"><aside class="agriculture-side western-agriculture-side"><section class="dark-card crop-card"><span>نسب أنواع المحاصيل الزراعية</span><div class="crop-donut" id="crop-donut"><strong>المحاصيل</strong></div><div id="crop-legend"></div></section><section class="dark-card ownership-card"><span>نسب ملكية الأراضي الزراعية</span><div class="ownership-donut" id="ownership-donut"><strong>الملكية</strong></div><div id="ownership-legend"></div></section></aside><section class="agriculture-center western-agriculture-center">${corridorTemporalMapPair("agriculture", group)}<section class="dark-card comparison-card"><div class="card-title"><span>مقارنة مساحات استخدامات الأراضي: <bdi class="map-year-start">${start}</bdi> / <bdi class="map-year-end">${end}</bdi></span><button type="button" id="reset-landuse-filter" class="reset-landuse-btn">إعادة ضبط التصنيفات</button></div><div id="comparison-chart" class="loading-panel">جارٍ إنشاء المقارنة…</div></section></section><aside class="agriculture-right western-agriculture-right"><section class="dark-card gauge-card"><span>نسبة مساحة التغير الزراعي بمنطقة الدراسة</span><div class="gauge" id="agricultural-gauge"><strong>—</strong></div></section><section class="dark-card gauge-card"><span>نسبة مساحة التغير الصناعي بمنطقة الدراسة</span><div class="gauge" id="industrial-gauge"><strong>—</strong></div></section></aside></div>
+    <div class="agriculture-layout"><aside class="agriculture-side western-agriculture-side"><section class="dark-card crop-card"><span>نسب أنواع محاصيل الأراضي الزراعية</span><div class="crop-donut" id="crop-donut"><strong>المحاصيل</strong></div><div id="crop-legend"></div></section><section class="dark-card ownership-card"><span>نسب ملكية الأراضي الزراعية</span><div class="ownership-donut" id="ownership-donut"><strong>الملكية</strong></div><div id="ownership-legend"></div></section></aside><section class="agriculture-center western-agriculture-center">${corridorTemporalMapPair("agriculture", group)}<section class="dark-card comparison-card"><div class="card-title"><span>مقارنة مساحات استخدامات الأراضي: <bdi class="map-year-start">${start}</bdi> / <bdi class="map-year-end">${end}</bdi></span><button type="button" id="reset-landuse-filter" class="reset-landuse-btn">إعادة ضبط التصنيفات</button></div><div id="comparison-chart" class="loading-panel">جارٍ إنشاء المقارنة…</div></section></section><aside class="agriculture-right western-agriculture-right"><section class="dark-card gauge-card"><span>نسبة مساحة التغير الزراعي بمنطقة الدراسة</span><div class="gauge" id="agricultural-gauge"><strong>—</strong></div></section><section class="dark-card gauge-card"><span>نسبة مساحة التغير الصناعي بمنطقة الدراسة</span><div class="gauge" id="industrial-gauge"><strong>—</strong></div></section></aside></div>
   </main>`;
 }
 
@@ -549,7 +555,7 @@ function auditedImpactMarkup(app: TransportApp, group: string): string {
   const period = isEnglish
     ? `During the period (${profile.period.start} – ${profile.period.end})`
     : `خلال الفترة (${profile.period.start} – ${profile.period.end})`;
-  return `<main class="ismailia-impact-board audited-impact-board ${group === "western-upper-egypt" ? "western-upper-egypt-impact-board" : "corridor-impact-board"}" dir="${app.direction}" aria-labelledby="impact-board-title" data-impact-source="audited-completed-period">
+  return `<main class="ismailia-impact-board audited-impact-board ${group === "western-upper-egypt" || group === "international-coastal-road" ? "western-upper-egypt-impact-board" : "corridor-impact-board"}" dir="${app.direction}" aria-labelledby="impact-board-title" data-impact-source="audited-completed-period">
     <header class="impact-board-header"><div class="impact-brand"><b>${isEnglish ? "Ministry of Transport" : "وزارة النقل"}</b><i></i></div><div class="impact-road-title">${text(profile.road)}</div><div class="impact-sector-title">${isEnglish ? "Development indicators<br>Infrastructure" : "مؤشرات التنمية<br>البنية التحتية"}<i></i></div></header>
     <section class="impact-board-content"><h1 id="impact-board-title">${text(profile.heading)}</h1><h2>${period}</h2>
       <div class="impact-timeline" style="grid-template-columns:repeat(${indicators.length},minmax(115px,1fr))" aria-label="${isEnglish ? "Key documented development-impact indicators" : "المؤشرات الفعلية الموثقة للأثر التنموي"}">${indicators.map((item) => `<article class="impact-kpi ${item.color}" tabindex="0" aria-label="${item.labelText}: ${item.valueText} ${item.unitText}"><div class="impact-orb">${ismailiaImpactIcon(item.icon)}<strong>${item.labelText}</strong></div><div class="impact-connector"></div><div class="impact-value"><bdi>${item.valueText}</bdi><small>( ${item.unitText} )</small></div><div class="impact-node"></div></article>`).join("")}</div>
@@ -566,7 +572,7 @@ export function renderInteractiveDashboard(app: TransportApp): string {
   if (isUrbanDashboard(app)) return landMarkup(app, group);
   if (group === "ismailia") return agriculturalMarkup(app, group);
   if (["qena-luxor-road", "qus-axis", "kalabsha-axis"].includes(group)) return southernAgricultureMarkup(app, group);
-  if (group === "western-upper-egypt") return westernAgricultureMarkup(app, group);
+  if (group === "western-upper-egypt" || group === "international-coastal-road") return westernAgricultureMarkup(app, group);
   return generalAgricultureMarkup(app, group);
 }
 
@@ -592,7 +598,7 @@ function setMetric(name: string, value: number): void {
   document.querySelectorAll<HTMLElement>(`[data-metric="${name}"]`).forEach((element) => {
     element.closest<HTMLElement>("article, .dark-card")?.removeAttribute("hidden");
     const scale = Number(element.dataset.metricScale || 1);
-    const isJobsMetric = /(?:jobs|workers|jobopportunities)/i.test(name);
+    const isJobsMetric = /(?:jobs|workers|jobopportunities|features|feddan)/i.test(name);
     element.textContent = formatNumber(value / (Number.isFinite(scale) && scale > 0 ? scale : 1), isJobsMetric ? 0 : 2);
   });
 }
@@ -627,7 +633,8 @@ function hasPricePair(pair: PricePair | undefined): pair is PricePair {
 function completePriceSet(primary: PriceSet | undefined, fallback: PriceSet | undefined): Required<PriceSet> {
   const result = {} as Required<PriceSet>;
   (["urban", "agricultural", "industrial"] as const).forEach((key) => {
-    result[key] = hasPricePair(primary?.[key]) ? primary![key] : hasPricePair(fallback?.[key]) ? fallback![key] : { start: 0, end: 0 };
+    const p = primary?.[key];
+    result[key] = p !== undefined ? p : hasPricePair(fallback?.[key]) ? fallback![key] : { start: 0, end: 0 };
   });
   return result;
 }
@@ -645,7 +652,7 @@ function renderPriceColumns(summary: DashboardSummary, selectedKind = "all"): vo
     if (["kalabsha-axis", "qus-axis", "qena-luxor-road", "dabaa-axis"].includes(group || "") && key === "industrial") return false;
     if (["suez-ring-link"].includes(group || "") && (key === "industrial" || key === "agricultural")) return false;
     const item = summary.prices?.[key as keyof typeof summary.prices];
-    return Boolean(item && (item.start > 0 || item.end > 0));
+    return Boolean(item);
   });
   container.style.setProperty("--price-columns", String(selectedKind !== "all" ? 1 : kinds.length));
   const agriculturalFeddan = isIsmailia ? undefined : (summary.metrics.agriculturalAreaFeddan || summary.profile?.metrics.agriculturalAreaFeddan);
@@ -659,9 +666,10 @@ function renderPriceColumns(summary: DashboardSummary, selectedKind = "all"): vo
     agricultural: !isIsmailia && !agriculturalFeddan && !(summary.metrics.agriculturalTotalKm2 || summary.metrics.agriculturalAreaKm2),
     industrial: !(summary.metrics.industrialTotalKm2 || summary.metrics.industrialAreaKm2),
   };
+  const hasAgriculturalKm2 = Boolean(summary.metrics.agriculturalTotalKm2 ?? summary.metrics.agriculturalAreaKm2);
   const areaLabels: Record<string, string> = {
     urban: "إجمالي مساحة أراضي المباني (كم²)",
-    agricultural: isIsmailia ? "إجمالي مساحة الأراضي الزراعية (كم²)" : agriculturalFeddan ? "إجمالي مساحة الأراضي الزراعية (فدان)" : "مساحة التغير الزراعي (كم²)",
+    agricultural: (isIsmailia || hasAgriculturalKm2) ? "إجمالي مساحة الأراضي الزراعية (كم²)" : agriculturalFeddan ? "إجمالي مساحة الأراضي الزراعية (فدان)" : "مساحة التغير الزراعي (كم²)",
     industrial: "إجمالي مساحة الأراضي الصناعية (كم²)",
   };
   if (metroLine3) {
@@ -1006,11 +1014,12 @@ function renderGaugeAndDonut(summary: DashboardSummary): void {
 
 function renderAgricultureIndicators(summary: DashboardSummary): void {
   const profile = summary.profile;
-  const cropShares = profile?.cropShares || [];
+  const cropShares = profile?.cropShares || summary.cropShares || [];
   const crop = document.querySelector<HTMLElement>("#crop-donut");
   const group = document.querySelector<HTMLElement>(".interactive-dashboard")?.dataset.dashboardGroup || "";
   const cropPresentation: Record<string, { labels: string[]; colors: string[] }> = {
     "ismailia": { labels: ["خضروات", "فواكه", "حبوب"], colors: ["#f7f200", "#ff4b16", "#159bd3"] },
+    "international-coastal-road": { labels: ["خضروات", "فواكه", "حبوب"], colors: ["#f7f200", "#ff4b16", "#159bd3"] },
     "qena-luxor-road": { labels: ["خضروات", "فاكهة", "محاصيل موسمية", "أخرى"], colors: ["#ff9818", "#d5e500", "#42d80b", "#00c9d8"] },
     "qus-axis": { labels: ["خضروات", "محاصيل موسمية"], colors: ["#42d80b", "#ff5a10"] },
     "kalabsha-axis": { labels: ["خضروات", "فاكهة", "محاصيل موسمية"], colors: ["#42d80b", "#d5e500", "#ff5a10"] },
@@ -1025,9 +1034,9 @@ function renderAgricultureIndicators(summary: DashboardSummary): void {
   const cropLegend = document.querySelector<HTMLElement>("#crop-legend");
   if (crop && !cropShares.length) crop.closest<HTMLElement>(".crop-card")?.setAttribute("hidden", "true");
   const cropLabels = presentation.labels;
-  const cropShareDigits = group === "ismailia" ? 1 : 0;
+  const cropShareDigits = ["ismailia", "international-coastal-road"].includes(group) ? 1 : 0;
   if (cropLegend) cropLegend.innerHTML = cropShares.map((value, index) => `<span><i style="background:${cropColors[index % cropColors.length]}"></i>${cropLabels[index]}: ${formatNumber(value, cropShareDigits)}٪</span>`).join("");
-  const ownership = profile?.ownershipShares || [];
+  const ownership = profile?.ownershipShares || summary.ownershipShares || [];
   const ownershipDonut = document.querySelector<HTMLElement>("#ownership-donut");
   if (ownershipDonut && !ownership.length) ownershipDonut.closest<HTMLElement>(".ownership-card")?.setAttribute("hidden", "true");
   if (ownershipDonut && ownership.length) {
@@ -1036,7 +1045,7 @@ function renderAgricultureIndicators(summary: DashboardSummary): void {
   }
   else if (ownershipDonut) { const label = ownershipDonut.querySelector("strong"); if (label) label.textContent = document.documentElement.lang === "en" ? "Not available" : "غير متاح"; }
   const ownershipLegend = document.querySelector<HTMLElement>("#ownership-legend");
-  const ownershipShareDigits = group === "ismailia" ? 1 : 0;
+  const ownershipShareDigits = ["ismailia", "international-coastal-road"].includes(group) ? 1 : 0;
   if (ownershipLegend && ownership.length) ownershipLegend.innerHTML = group === "qus-axis"
     ? `<span><i style="background:#ffd51d"></i>إيجار ${formatNumber(ownership[0], ownershipShareDigits)}٪</span><span><i style="background:#ff8b19"></i>تمليك ${formatNumber(ownership[1], ownershipShareDigits)}٪</span>`
     : `<span><i style="background:#ffd51d"></i>تمليك ${formatNumber(ownership[0], ownershipShareDigits)}٪</span><span><i style="background:#ff8b19"></i>إيجار ${formatNumber(ownership[1], ownershipShareDigits)}٪</span>`;
@@ -1172,7 +1181,22 @@ function geometryPath(geometry: { type: string; coordinates: Coordinates }, proj
     // Parcel rings should contain short, local edges. A larger jump is a
     // malformed ring splice that SVG closes as a giant black triangle.
     if (close && pairs.some((pair, index) => index > 0 && (Math.abs(pair[0] - pairs[index - 1][0]) > .5 || Math.abs(pair[1] - pairs[index - 1][1]) > .5))) return "";
-    return pairs.map((pair, index) => `${index ? "L" : "M"}${project(pair).join(" ")}`).join(" ") + (close ? " Z" : "");
+    const parts: string[] = [];
+    let prevX = NaN, prevY = NaN;
+    for (let index = 0; index < pairs.length; index++) {
+      const [rawX, rawY] = project(pairs[index]);
+      const x = Math.round(rawX * 10000) / 10000;
+      const y = Math.round(rawY * 10000) / 10000;
+      // Keep all distinct source vertices: screen-space thinning at the
+      // corridor extent turns local bends into long diagonal triangles
+      // when the user subsequently zooms into a sector.
+      if (index > 0 && index < pairs.length - 1 && x === prevX && y === prevY) continue;
+      parts.push(`${parts.length ? "L" : "M"}${x} ${y}`);
+      prevX = x;
+      prevY = y;
+    }
+    if (!parts.length) return "";
+    return parts.join(" ") + (close ? " Z" : "");
   };
   if (geometry.type === "Point") { const [x, y] = project(geometry.coordinates as number[]); return `M${x - 4} ${y}a4 4 0 1 0 8 0a4 4 0 1 0-8 0`; }
   if (geometry.type === "MultiPoint") return (geometry.coordinates as number[][]).map((pair) => { const [x, y] = project(pair); return `M${x - 4} ${y}a4 4 0 1 0 8 0a4 4 0 1 0-8 0`; }).join(" ");
@@ -1193,6 +1217,7 @@ const fallbackBounds: Record<string, [number, number, number, number]> = {
   "regional-ring-road": [31.15, 29.52, 31.98, 30.55],
   "suez-ring-link": [31.3, 29.82, 32.7, 30.3],
   "western-upper-egypt": [30.2, 22.05, 33.2, 30.15],
+  "international-coastal-road": [25.08, 30.74, 32.33, 31.63],
 };
 
 function tileX(lon: number, zoom: number): number { return Math.floor((lon + 180) / 360 * 2 ** zoom); }
@@ -1340,7 +1365,8 @@ export async function initializeMap(group: string, summary: DashboardSummary, ma
   if (metroLine3) {
     const stationCollection = loaded.find(([layer]) => layer === "Metro_Station")?.[1];
     const route = stationCollection && metroLine3RouteFromStations(stationCollection);
-    if (route) loaded = [["axis", route], ...loaded] as Array<[LayerName, GeoJsonCollection]>;
+    const nonAxis = loaded.filter(([layer]) => layer !== "axis");
+    if (route) loaded = [["axis", route], ...nonAxis] as Array<[LayerName, GeoJsonCollection]>;
     // Stations are needed only as source coordinates for the verified Line 3
     // route above.  Their large blue point symbols obscure the land-use data
     // in the Web AppViewer, so keep the derived route but omit the source
@@ -1456,7 +1482,9 @@ export async function initializeMap(group: string, summary: DashboardSummary, ma
         sectorValues.add(featureSector);
         path.dataset.sector = featureSector;
       }
-      path.setAttribute("vector-effect", "non-scaling-stroke");
+      if (feature.geometry.type !== "Polygon" && feature.geometry.type !== "MultiPolygon") {
+        path.setAttribute("vector-effect", "non-scaling-stroke");
+      }
       if (layer === "landcover-start" || layer === "landcover-end" || layer === "baseline") {
         const rawValue = feature.properties?.landuse_code ?? feature.properties?.landuse_value ?? feature.properties?.landuse_label
           ?? feature.properties?.["استخدام_الأرض"] ?? feature.properties?.["وصف_الاستخدام"] ?? "unclassified";
@@ -1520,14 +1548,29 @@ export async function initializeMap(group: string, summary: DashboardSummary, ma
         }
         path.setAttribute("fill-rule", "nonzero");
         path.setAttribute("clip-rule", "nonzero");
+        // Polygon outlines must also stay in screen pixels. Scaling their
+        // strokes with zoom swells narrow roads/channels into thick ribbons
+        // and rounds away small land-use details.
         path.setAttribute("vector-effect", "non-scaling-stroke");
         path.dataset.aggregate = "true";
         path.style.pointerEvents = "all";
         path.style.cursor = "pointer";
 
         const bucketFeatures = bucket.features.slice(start, start + 350);
-        const bucketFeatureHits = bucketFeatures.flatMap((feature) => {
-          if (!feature.geometry) return [];
+        type HitCandidate = {
+          feature: { geometry?: { type: string; coordinates: Coordinates }; properties?: Record<string, unknown> };
+          componentIndex: number;
+          hitGeometry: { type: string; coordinates: Coordinates };
+          minX: number;
+          maxX: number;
+          minY: number;
+          maxY: number;
+          pathData: string;
+          componentAreaKm2?: number;
+        };
+        const bucketFeatureHits: HitCandidate[] = [];
+        for (const feature of bucketFeatures) {
+          if (!feature.geometry) continue;
           const geometry = feature.geometry;
           const hitGeometries: Array<{ type: string; coordinates: Coordinates }> = geometry.type === "Polygon"
             ? [{ type: "Polygon", coordinates: geometry.coordinates }]
@@ -1536,20 +1579,47 @@ export async function initializeMap(group: string, summary: DashboardSummary, ma
               : geometry.type === "MultiLineString"
                 ? (geometry.coordinates as number[][][]).map((line) => ({ type: "LineString", coordinates: line }))
                 : [geometry];
-          return hitGeometries.map((hitGeometry, componentIndex) => {
-            const projected = coordinatePairs(hitGeometry.coordinates).map(project);
-            return {
+          for (let componentIndex = 0; componentIndex < hitGeometries.length; componentIndex++) {
+            const hitGeometry = hitGeometries[componentIndex];
+            const pairs = coordinatePairs(hitGeometry.coordinates);
+            if (!pairs.length) continue;
+            let minLon = Infinity, maxLon = -Infinity, minLat = Infinity, maxLat = -Infinity;
+            for (let i = 0; i < pairs.length; i++) {
+              const pt = pairs[i];
+              if (pt[0] < minLon) minLon = pt[0];
+              if (pt[0] > maxLon) maxLon = pt[0];
+              if (pt[1] < minLat) minLat = pt[1];
+              if (pt[1] > maxLat) maxLat = pt[1];
+            }
+            const [pMinX, pMinY] = project([minLon, maxLat]);
+            const [pMaxX, pMaxY] = project([maxLon, minLat]);
+            const minX = Math.min(pMinX, pMaxX);
+            const maxX = Math.max(pMinX, pMaxX);
+            const minY = Math.min(pMinY, pMaxY);
+            const maxY = Math.max(pMinY, pMaxY);
+            let _pathData: string | undefined;
+            let _area: number | undefined;
+            bucketFeatureHits.push({
               feature,
-              pathData: geometryPath(hitGeometry, project),
               componentIndex,
-              componentAreaKm2: hitGeometry.type === "Polygon" ? polygonAreaKm2(hitGeometry.coordinates as number[][][]) : undefined,
-              minX: projected.length ? Math.min(...projected.map(([x]) => x)) : Infinity,
-              maxX: projected.length ? Math.max(...projected.map(([x]) => x)) : -Infinity,
-              minY: projected.length ? Math.min(...projected.map(([, y]) => y)) : Infinity,
-              maxY: projected.length ? Math.max(...projected.map(([, y]) => y)) : -Infinity,
-            };
-          });
-        });
+              hitGeometry,
+              minX,
+              maxX,
+              minY,
+              maxY,
+              get pathData() {
+                if (_pathData === undefined) _pathData = geometryPath(hitGeometry, project);
+                return _pathData;
+              },
+              get componentAreaKm2() {
+                if (_area === undefined) {
+                  _area = hitGeometry.type === "Polygon" ? polygonAreaKm2(hitGeometry.coordinates as number[][][]) : undefined;
+                }
+                return _area;
+              },
+            });
+          }
+        }
         const hitTestFeature = (event: MouseEvent) => {
           const rect = svg.getBoundingClientRect();
           const mouseX = (event.clientX - rect.left) * 1000 / Math.max(rect.width, 1);
@@ -1697,17 +1767,23 @@ export async function initializeMap(group: string, summary: DashboardSummary, ma
   const categoryKeySummary = document.createElement("summary");
   categoryKeySummary.textContent = document.documentElement.lang === "en" ? "Classes" : "التصنيفات";
   categoryKeyPanel.append(categoryKeySummary);
+  layerKeySummary.addEventListener("click", () => {
+    categoryKeyPanel.removeAttribute("open");
+  });
+  categoryKeySummary.addEventListener("click", () => {
+    layerKeyPanel.removeAttribute("open");
+  });
   // Keep the published classification vocabulary here; the UI below filters
   // this list to classes that occur in the current map only.
   const landuseLegendLabels: Array<[number, string]> = [[0, "الأراضي الزراعية"], [1, "المناطق الصناعية"], [2, "أراضي الفضاء"], [3, "الأراضي العمرانية"], [4, "أراضي القوات المسلحة"], [5, "أراضي خدمات"], [6, "المناطق الترفيهية"], [7, "المقابر"], [8, "مسطحات مائية"], [9, "حرم الطريق"], [10, "طرق"], [11, "ديني"], [12, "الأراضي التعليمية"], [13, "الأراضي الحكومية"], [14, "الأراضي السياحية"], [15, "مساحات خضراء"], [99, "غير مصنف"]];
   const visibleLanduseCodes = Array.from(new Set(Array.from(content.querySelectorAll<SVGPathElement>("[data-landuse-code]")).map((path) => Number(path.dataset.landuseCode)).filter((code) => Number.isFinite(code)))).sort((a, b) => a - b);
   if (visibleLanduseCodes.length) {
-    const landuseItems = visibleLanduseCodes.map((code) => `<span style="--swatch:${ismailiaLanduseSymbols[code]?.[0] || ismailiaLanduseSymbols[99][0]}">${esc(landuseLegendLabels.find(([legendCode]) => legendCode === code)?.[1] || ismailiaLanduseNames[String(code)] || ismailiaLanduseNames["99"])}</span>`).join("");
+    const landuseItems = visibleLanduseCodes.map((code) => `<button type="button" class="category-pill active" data-legend-code="${code}" style="--swatch:${ismailiaLanduseSymbols[code]?.[0] || ismailiaLanduseSymbols[99][0]}"><i></i>${esc(landuseLegendLabels.find(([legendCode]) => legendCode === code)?.[1] || ismailiaLanduseNames[String(code)] || ismailiaLanduseNames["99"])}</button>`).join("");
     categoryKeyPanel.insertAdjacentHTML("beforeend", `<section class="map-key-section"><b>${document.documentElement.lang === "en" ? "Land use" : "استخدامات الأراضي"}</b><div class="map-key-landuse">${landuseItems}</div></section>`);
   }
   const visibleStatuses = new Set(Array.from(content.querySelectorAll<SVGPathElement>("[data-change-status]")).map((path) => path.dataset.changeStatus).filter((value): value is "changed" | "unchanged" => value === "changed" || value === "unchanged"));
   if (visibleStatuses.size) {
-    const statusItems = ["changed", "unchanged"].filter((status) => visibleStatuses.has(status as "changed" | "unchanged")).map((status) => `<span class="map-key-status ${status}">${document.documentElement.lang === "en" ? status === "changed" ? "Changed" : "Unchanged" : status === "changed" ? "متغير" : "غير متغير"}</span>`).join("");
+    const statusItems = ["changed", "unchanged"].filter((status) => visibleStatuses.has(status as "changed" | "unchanged")).map((status) => `<button type="button" class="category-pill active map-key-status ${status}" data-legend-status="${status}"><i></i>${document.documentElement.lang === "en" ? status === "changed" ? "Changed" : "Unchanged" : status === "changed" ? "متغير" : "غير متغير"}</button>`).join("");
     categoryKeyPanel.insertAdjacentHTML("beforeend", `<section class="map-key-section"><b>${document.documentElement.lang === "en" ? "Change status" : "حالة التغير"}</b><div class="map-key-statuses">${statusItems}</div></section>`);
   }
   scope.appendChild(layerKeyPanel);
@@ -1717,12 +1793,35 @@ export async function initializeMap(group: string, summary: DashboardSummary, ma
     document.querySelectorAll<HTMLButtonElement>(`[data-map-layer="${button.dataset.mapLayer}"]`).forEach((peer) => peer.classList.toggle("active", active));
     document.querySelectorAll<SVGGElement>(`[data-layer-group="${button.dataset.mapLayer}"]`).forEach((groupElement) => groupElement.classList.toggle("layer-hidden", !active));
   }));
+  categoryKeyPanel.querySelectorAll<HTMLButtonElement>("[data-legend-code]").forEach((button) => button.addEventListener("click", () => {
+    const code = button.dataset.legendCode!;
+    const active = !button.classList.contains("active");
+    document.querySelectorAll<HTMLButtonElement>(`[data-legend-code="${code}"]`).forEach((peer) => peer.classList.toggle("active", active));
+    document.querySelectorAll<SVGPathElement>(`path[data-landuse-code="${code}"]`).forEach((path) => {
+      path.classList.toggle("landuse-hidden", !active);
+      path.toggleAttribute("hidden", !active);
+    });
+  }));
+  categoryKeyPanel.querySelectorAll<HTMLButtonElement>("[data-legend-status]").forEach((button) => button.addEventListener("click", () => {
+    const status = button.dataset.legendStatus!;
+    const active = !button.classList.contains("active");
+    document.querySelectorAll<HTMLButtonElement>(`[data-legend-status="${status}"]`).forEach((peer) => peer.classList.toggle("active", active));
+    document.querySelectorAll<SVGPathElement>(`path[data-change-status="${status}"]`).forEach((path) => {
+      path.classList.toggle("change-hidden", !active);
+      path.toggleAttribute("hidden", !active);
+    });
+  }));
   const sectorWrap = scope.querySelector<HTMLElement>(".map-sector-filter");
   const sectorSelect = scope.querySelector<HTMLSelectElement>(".map-sector-select");
   if (sectorWrap && sectorSelect && sectorValues.size > 1) {
     const sectors = Array.from(sectorValues).sort((a, b) => Number(a) - Number(b) || a.localeCompare(b));
     const westernSectorNames: Record<string, string> = { "1": "أسيوط", "2": "أسوان", "3": "الجيزة", "4": "المنيا", "6": "الفيوم", "7": "أبو سمبل", "8": "سوهاج", "9": "بني سويف", "11": "قنا", "12": "الأقصر" };
-    const sectorLabel = (sector: string) => group === "western-upper-egypt" && westernSectorNames[sector] ? `${westernSectorNames[sector]} - قطاع ${sector}` : `قطاع ${sector}`;
+    const coastalSectorNames: Record<string, string> = { "1": "بورسعيد", "2": "دمياط", "3": "الدقهلية", "4": "كفر الشيخ", "5": "البحيرة", "6": "الاسكندرية", "7": "مطروح" };
+    const sectorLabel = (sector: string) => {
+      if (group === "western-upper-egypt" && westernSectorNames[sector]) return `${westernSectorNames[sector]} - قطاع ${sector}`;
+      if (group === "international-coastal-road" && coastalSectorNames[sector]) return `${coastalSectorNames[sector]} - قطاع ${sector}`;
+      return `قطاع ${sector}`;
+    };
     sectorSelect.innerHTML = `<option value="all">كل القطاعات (${sectors.length})</option>${sectors.map((sector) => `<option value="${esc(sector)}">${esc(sectorLabel(sector))}</option>`).join("")}`;
     sectorWrap.hidden = false;
     const numeric = (properties: Record<string, unknown>, keys: string[]) => {
@@ -1759,7 +1858,7 @@ export async function initializeMap(group: string, summary: DashboardSummary, ma
         if (industrialKm2 > 0) dynamicMetrics.industrialChangeKm2 = industrialKm2;
       }
       const westernSectorLandUse = () => {
-        if (group !== "western-upper-egypt" || selected === "all") return undefined;
+        if ((group !== "western-upper-egypt" && group !== "international-coastal-road") || selected === "all") return undefined;
         const categoryFor = (value: unknown) => {
           const code = String(value ?? "").trim().toLowerCase();
           if (/^(0|agri)|زراع/.test(code)) return "الأراضي الزراعية";
@@ -1784,7 +1883,7 @@ export async function initializeMap(group: string, summary: DashboardSummary, ma
         return [...totalFor("landcover-start", summary.yearStart), ...totalFor("landcover-end", summary.yearEnd)];
       };
       const activeMetrics = reportSector?.metrics
-        ? { ...summary.metrics, ...reportSector.metrics, ...dynamicMetrics }
+        ? { ...summary.metrics, ...dynamicMetrics, ...reportSector.metrics }
         : selected === "all"
         ? summary.metrics
         : { ...summary.metrics, ...dynamicMetrics };
@@ -1797,7 +1896,7 @@ export async function initializeMap(group: string, summary: DashboardSummary, ma
       const gauge = document.querySelector<HTMLElement>("#urban-gauge");
       const studyArea = areaKm2("study"), urbanArea = areaKm2("urban");
       const selectedChange = document.querySelector<HTMLSelectElement>("#dashboard-change-filter")?.value || "all";
-      if (group !== "western-upper-egypt" && gauge && studyArea > 0) {
+      if (group !== "western-upper-egypt" && group !== "international-coastal-road" && gauge && studyArea > 0) {
         const percent = Math.min(urbanArea / studyArea * 100, 100);
         gauge.style.setProperty("--gauge", `${percent * 1.8}deg`);
         const gaugeLabel = gauge.querySelector("strong");
@@ -1884,15 +1983,7 @@ export async function initializeMap(group: string, summary: DashboardSummary, ma
   const defaultZoom = 1;
   const defaultTx = (1000 - 1000 * defaultZoom) / 2;
   const defaultTy = (520 - 520 * defaultZoom) / 2;
-  let zoom = defaultZoom, tx = defaultTx, ty = defaultTy, pointerIsDown = false, dragging = false, pointerStartX = 0, pointerStartY = 0, lastX = 0, lastY = 0, panFrame = 0, pairSyncPending = false, zoomFrame = 0, wheelDelta = 0, viewAnimation = 0, basemapRefreshTimer = 0, interactionTimer = 0;
-  // Keep the map as a single compositor layer while panning. Earlier builds
-  // serialised a full SVG into a temporary image at the beginning of each
-  // drag; with detailed land-use data that work itself caused a visible hitch.
-  // The native CSS transform below is cheaper and preserves live geometry.
-  let dragPreview: SVGImageElement | null = null;
-  let dragPreviewUrl = "";
-  let dragPreviewStartTx = 0;
-  let dragPreviewStartTy = 0;
+  let zoom = defaultZoom, tx = defaultTx, ty = defaultTy, pointerIsDown = false, dragging = false, pointerStartX = 0, pointerStartY = 0, lastX = 0, lastY = 0, panFrame = 0, zoomFrame = 0, wheelDelta = 0, viewAnimation = 0, basemapRefreshTimer = 0, interactionTimer = 0;
   const linkedPair = scope.closest<HTMLElement>(".temporal-map-pair");
   const inverseProject = (x: number, y: number): [number, number] => [
     viewMinX + (x - (1000 - width * scale) / 2) / scale,
@@ -1924,57 +2015,8 @@ export async function initializeMap(group: string, summary: DashboardSummary, ma
       refreshBasemap();
     }, delay);
   };
-  // A CSS transform lets the browser composite the already-painted map as one
-  // surface. Updating the SVG transform attribute forces dense polygon layers
-  // to be repainted on every pointer frame and makes dragging visibly stall.
   const paintViewport = () => {
-    if (dragPreview && scope.classList.contains("map-drag-preview-ready")) {
-      dragPreview.setAttribute("transform", `translate(${tx - dragPreviewStartTx} ${ty - dragPreviewStartTy})`);
-      return;
-    }
     viewport.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${zoom})`;
-  };
-  const clearDragPreview = () => {
-    if (dragPreview) dragPreview.remove();
-    if (dragPreviewUrl) URL.revokeObjectURL(dragPreviewUrl);
-    dragPreview = null;
-    dragPreviewUrl = "";
-    viewport.style.visibility = "";
-    scope.classList.remove("map-drag-preview-ready");
-  };
-  const activateDragPreview = () => {
-    if (!dragging || !dragPreview || dragPreview.dataset.ready !== "true") return;
-    viewport.style.visibility = "hidden";
-    dragPreview.style.opacity = "1";
-    scope.classList.add("map-drag-preview-ready");
-    paintViewport();
-  };
-  const prepareDragPreview = () => {
-    // Small maps already pan smoothly as native vectors. Creating a preview
-    // there would just add a needless serialization cost.
-    if (content.querySelectorAll("path").length < 80 || dragPreview) return;
-    const clonedSvg = svg.cloneNode(true) as SVGSVGElement;
-    const snapshotStyle = document.createElementNS("http://www.w3.org/2000/svg", "style");
-    snapshotStyle.textContent = ".satellite-tile{opacity:1;filter:saturate(1.12) contrast(1.08) brightness(.92)}.map-study path{fill:#00c8ff18;stroke:#fff;stroke-width:4;filter:drop-shadow(0 0 3px #007acb)}.map-axis path{fill:none;stroke:#e60000;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 2px #fff8)}.map-urban path{fill:#f6a900e8;stroke:#ffe47d;stroke-width:.75}.map-agricultural path{fill:#16c51be8;stroke:#d9ff9b;stroke-width:.75}.map-industrial path{fill:#9800c7e8;stroke:#f2c7ff;stroke-width:.75}.change-hidden,[hidden]{display:none}.change-match{opacity:1;stroke-width:2.4}.map-content path[data-geometry=LineString],.map-content path[data-geometry=MultiLineString]{fill:none}";
-    clonedSvg.insertBefore(snapshotStyle, clonedSvg.firstChild);
-    const preview = document.createElementNS("http://www.w3.org/2000/svg", "image");
-    preview.classList.add("map-drag-preview");
-    preview.setAttribute("x", "0"); preview.setAttribute("y", "0");
-    preview.setAttribute("width", "1000"); preview.setAttribute("height", "520");
-    preview.setAttribute("preserveAspectRatio", "xMidYMid slice");
-    preview.setAttribute("pointer-events", "none");
-    preview.style.opacity = "0";
-    dragPreviewStartTx = tx;
-    dragPreviewStartTy = ty;
-    dragPreview = preview;
-    dragPreviewUrl = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clonedSvg)], { type: "image/svg+xml" }));
-    preview.addEventListener("load", () => {
-      if (dragPreview !== preview || !preview.isConnected) return;
-      preview.dataset.ready = "true";
-      activateDragPreview();
-    }, { once: true });
-    preview.setAttribute("href", dragPreviewUrl);
-    svg.appendChild(preview);
   };
   const apply = (broadcast = true) => {
     paintViewport();
@@ -2062,7 +2104,6 @@ export async function initializeMap(group: string, summary: DashboardSummary, ma
     });
   }, { passive: false });
   svg.addEventListener("pointerdown", (event) => {
-    clearDragPreview();
     pointerIsDown = true;
     dragging = false;
     pointerStartX = event.clientX;
@@ -2072,48 +2113,49 @@ export async function initializeMap(group: string, summary: DashboardSummary, ma
   });
   svg.addEventListener("pointermove", (event) => {
     if (!pointerIsDown) return;
-    // Do not capture a simple press. Capturing it at pointerdown retargets the
-    // ensuing click to the SVG, so a feature's own click handler never runs.
     if (!dragging) {
-      if (Math.hypot(event.clientX - pointerStartX, event.clientY - pointerStartY) < 4) return;
+      if (Math.hypot(event.clientX - pointerStartX, event.clientY - pointerStartY) < 3) return;
       dragging = true;
       beginInteraction();
-      svg.setPointerCapture(event.pointerId);
-      // Do not rasterise or serialise the map at drag start. That synchronous
-      // work was the source of the pause users felt before the map moved.
+      try { svg.setPointerCapture(event.pointerId); } catch {}
     }
-    const dx = event.clientX - lastX;
-    const dy = event.clientY - lastY;
+    const bounds = svg.getBoundingClientRect();
+    const scaleFactorX = 1000 / Math.max(bounds.width, svg.clientWidth, 1);
+    const scaleFactorY = 520 / Math.max(bounds.height, svg.clientHeight, 1);
+    const dx = (event.clientX - lastX) * scaleFactorX;
+    const dy = (event.clientY - lastY) * scaleFactorY;
     lastX = event.clientX;
     lastY = event.clientY;
-    tx += dx * 1000 / Math.max(svg.clientWidth, 1);
-    ty += dy * 520 / Math.max(svg.clientHeight, 1);
+    tx += dx;
+    ty += dy;
     if (!panFrame) {
       panFrame = requestAnimationFrame(() => {
         panFrame = 0;
         paintViewport();
-        // Rendering a second high-density SVG on every pointer frame makes
-        // panning feel heavy. Synchronise the companion map once on release.
-        pairSyncPending = Boolean(linkedPair);
+        if (linkedPair) {
+          linkedPair.dispatchEvent(new CustomEvent("linked-map-view", { detail: { source: mapInstance, zoom, tx, ty } }));
+        }
       });
     }
   });
-  const finishDrag = () => {
+  const finishDrag = (event?: PointerEvent) => {
     if (!pointerIsDown) return;
     pointerIsDown = false;
     if (!dragging) return;
     dragging = false;
-    clearDragPreview();
+    if (panFrame) { cancelAnimationFrame(panFrame); panFrame = 0; }
     paintViewport();
-    endInteraction(120);
-    if (pairSyncPending && linkedPair) {
-      pairSyncPending = false;
+    if (linkedPair) {
       linkedPair.dispatchEvent(new CustomEvent("linked-map-view", { detail: { source: mapInstance, zoom, tx, ty } }));
+    }
+    endInteraction(120);
+    if (event && event.pointerId && svg.hasPointerCapture(event.pointerId)) {
+      try { svg.releasePointerCapture(event.pointerId); } catch {}
     }
   };
   svg.addEventListener("pointerup", finishDrag);
   svg.addEventListener("pointercancel", finishDrag);
-  svg.addEventListener("lostpointercapture", finishDrag);
+  svg.addEventListener("lostpointercapture", () => finishDrag());
   svg.addEventListener("click", () => {
     const popup = scope.querySelector<HTMLElement>(".feature-popup");
     if (popup) popup.hidden = true;
@@ -2291,7 +2333,7 @@ export async function initInteractiveDashboard(app: TransportApp): Promise<void>
         const value = summary.metrics[name] ?? summary.profile?.metrics[name];
         if (typeof value === "number") setMetric(name, value); else hideUnavailableMetricPanel(name);
       }
-    } else if (group === "western-upper-egypt") {
+    } else if (group === "western-upper-egypt" || group === "international-coastal-road") {
       // These workforce and urban-job values are documented in the sector profile;
       // use them directly rather than deriving values from the map feature counts.
       for (const name of ["agriculturalWorkers", "industrialWorkers", "jobOpportunities"]) {
@@ -2599,7 +2641,7 @@ export async function initInteractiveDashboard(app: TransportApp): Promise<void>
     // mapped use. Use that documented/default share so selecting a sector
     // never leaves a blank gauge. The fallback is deliberately scoped here;
     // no other corridor receives an inferred status value.
-    if (group === "western-upper-egypt") {
+    if (group === "western-upper-egypt" || group === "international-coastal-road") {
       const landuseMatchesKind = (category: string, kind: "urban" | "agricultural" | "industrial") => {
         if (kind === "urban") return /العمران|urban/i.test(category);
         if (kind === "agricultural") return /الزراع|agricultur/i.test(category);
@@ -2646,7 +2688,7 @@ export async function initInteractiveDashboard(app: TransportApp): Promise<void>
       });
     }
     const statusAreaFor = (selectedSector: string, kind: "urban" | "agricultural" | "industrial") =>
-      group === "western-upper-egypt" && selectedSector !== "all" ? statusAreasBySector[selectedSector]?.[kind] : statusAreas[kind];
+      (group === "western-upper-egypt" || group === "international-coastal-road") && selectedSector !== "all" ? statusAreasBySector[selectedSector]?.[kind] : statusAreas[kind];
     const statusTotalFor = (areas?: Record<ChangeStatus, number>) => (areas?.changed || 0) + (areas?.unchanged || 0);
     // The status gauge always uses the end-year features with a documented
     // 2016-vs-current status.  Never substitute a presentation estimate for

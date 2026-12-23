@@ -45,6 +45,13 @@ const englishTitles: Record<string, string> = {
   "لوحة مؤشرات الأراضي الزراعية والصناعية – الإسماعيلية": "Agricultural and Industrial Land Indicators Dashboard – Ismailia",
   "القصة المكانية التفاعلية – طريق القاهرة–الإسماعيلية": "Interactive Geographic Story – Cairo–Ismailia Road",
   "القصة المكانية التفاعلية – وصلة دهشور الجنوبية": "Interactive Geographic Story – Dahshur South Link",
+  "لوحة مؤشرات الأراضي العمرانية – الطريق الساحلي الدولي": "Urban Land Indicators Dashboard – International Coastal Road",
+  "لوحة مؤشرات الأراضي الزراعية والصناعية – الطريق الساحلي الدولي": "Agricultural and Industrial Land Indicators Dashboard – International Coastal Road",
+  "لوحة مؤشرات أسعار الأراضي – الطريق الساحلي الدولي": "Land Price Indicators Dashboard – International Coastal Road",
+  "لوحة الأثر الاقتصادي والتنموي – الطريق الساحلي الدولي": "Economic and Development Impact Dashboard – International Coastal Road",
+  "الطريق الساحلي الدولي": "International Coastal Road",
+  "مركز البيانات والتطبيقات - الطريق الساحلي الدولي": "Data and Application Hub – International Coastal Road",
+  "تطبيق استعراض منطقة الدراسة - الطريق الساحلي الدولي": "Study Area Web Viewer – International Coastal Road",
 };
 
 export function localizedAppTitle(app: TransportApp, language: "ar" | "en"): string {
@@ -57,6 +64,7 @@ export function localizedAppTitle(app: TransportApp, language: "ar" | "en"): str
 export function localizedAppCategory(app: TransportApp, language: "ar" | "en"): string {
   const englishCategories: Record<string, string> = {
     "western-upper-egypt": "Western Upper Egypt Road applications",
+    "international-coastal-road": "International Coastal Road applications",
     dahshur: "Dahshur South Link applications",
     "regional-ring": "Eastern Regional Ring Road and Robeki Railway applications",
     kalabsha: "Kalabsha Axis applications",

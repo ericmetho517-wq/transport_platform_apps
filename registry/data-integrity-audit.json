@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-10-29T07:52:14.101Z",
-  "applications": 81,
+  "generatedAt": "2026-12-23T11:02:01.351Z",
+  "applications": 88,
   "totals": {
-    "features": 95721,
-    "sourceFeatures": 226776,
-    "renderableFeatures": 95716,
-    "coordinatePairs": 3599226
+    "features": 97753,
+    "sourceFeatures": 438899,
+    "renderableFeatures": 97748,
+    "coordinatePairs": 5452917
   },
   "applicationCoverage": {
     "western-upper-egypt": {
@@ -60,6 +60,12 @@
       "applications": 7,
       "activeFeatures": 885,
       "activeLayers": 6,
+      "verifiedLocalData": true
+    },
+    "international-coastal-road": {
+      "applications": 7,
+      "activeFeatures": 2032,
+      "activeLayers": 8,
       "verifiedLocalData": true
     },
     "ismailia": {
@@ -284,6 +290,75 @@
         "sourceFeatures": 20899,
         "coordinatePairs": 108703,
         "renderableFeatures": 1572
+      }
+    },
+    "international-coastal-road": {
+      "layers": {
+        "axis": {
+          "features": 7,
+          "representedSourceFeatures": 7,
+          "renderableFeatures": 7,
+          "coordinatePairs": 452,
+          "invalidCoordinates": 0
+        },
+        "study": {
+          "features": 7,
+          "representedSourceFeatures": 7,
+          "renderableFeatures": 7,
+          "coordinatePairs": 5454,
+          "invalidCoordinates": 0
+        },
+        "urban": {
+          "features": 207,
+          "representedSourceFeatures": 23345,
+          "renderableFeatures": 207,
+          "coordinatePairs": 102436,
+          "invalidCoordinates": 0
+        },
+        "agricultural": {
+          "features": 25,
+          "representedSourceFeatures": 1679,
+          "renderableFeatures": 25,
+          "coordinatePairs": 21705,
+          "invalidCoordinates": 0
+        },
+        "industrial": {
+          "features": 18,
+          "representedSourceFeatures": 216,
+          "renderableFeatures": 18,
+          "coordinatePairs": 1437,
+          "invalidCoordinates": 0
+        },
+        "water": {
+          "features": 8,
+          "representedSourceFeatures": 468,
+          "renderableFeatures": 8,
+          "coordinatePairs": 2935,
+          "invalidCoordinates": 0
+        },
+        "landcover-start": {
+          "features": 722,
+          "representedSourceFeatures": 78208,
+          "renderableFeatures": 722,
+          "coordinatePairs": 746019,
+          "invalidCoordinates": 0
+        },
+        "landcover-end": {
+          "features": 1038,
+          "representedSourceFeatures": 108193,
+          "renderableFeatures": 1038,
+          "coordinatePairs": 973559,
+          "invalidCoordinates": 0
+        }
+      },
+      "verifiedLocalData": true,
+      "source": "C:\\Geoinformatics for Information Systems\\وزارة النقل\\Data\\الطريق الساحلي الدولي\\الطريق الساحلي الدولي",
+      "undeclaredLayerFiles": [],
+      "totals": {
+        "features": 2032,
+        "sourceFeatures": 212123,
+        "coordinatePairs": 1853997,
+        "renderableFeatures": 2032
       }
     },
     "ismailia": {
@@ -646,7 +721,7 @@
           "features": 1,
           "representedSourceFeatures": 1,
           "renderableFeatures": 1,
-          "coordinatePairs": 341,
+          "coordinatePairs": 35,
           "invalidCoordinates": 0
         },
         "urban": {
@@ -693,7 +768,7 @@
       "totals": {
         "features": 1364,
         "sourceFeatures": 1364,
-        "coordinatePairs": 130704,
+        "coordinatePairs": 130398,
         "renderableFeatures": 1364
       }
     },

@@ -371,6 +371,548 @@
         "beforeEntry": "word/media/image9.png",
         "afterEntry": "word/media/image10.png"
       }
+    ],
+    "international-coastal-road/port-said": [
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-port-said-1e99b21f90e9d368.png",
+        "after": "../../references/story-media/latest-international-coastal-road-port-said-6ed9f32e9fede005.png",
+        "label": "land-cover",
+        "sourceFolder": "الطريق الساحلي الدولي/بورسعيد",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "الغطاء الارضي 2016.png",
+        "afterEntry": "الغطاء الارضي 2026.png"
+      },
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-port-said-f0ec9bd5f96e39df.jpg",
+        "after": "../../references/story-media/latest-international-coastal-road-port-said-adcb6032770364f4.jpg",
+        "label": "services-change",
+        "sourceFolder": "الطريق الساحلي الدولي/بورسعيد",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "تغيرات الخدمات عام2016.jpg",
+        "afterEntry": "تغيرات الخدمات عام2026.jpg"
+      },
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-port-said-6d13d3fe2ab1a9e8.jpg",
+        "after": "../../references/story-media/latest-international-coastal-road-port-said-9a163ff023cb5559.jpg",
+        "label": "agricultural-change",
+        "sourceFolder": "الطريق الساحلي الدولي/بورسعيد",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "تغيرات المنطقه الزراعية عام2016.jpg",
+        "afterEntry": "تغيرات المنطقه الزراعية عام2026.jpg"
+      },
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-port-said-296dbf4ef1a09ea8.jpg",
+        "after": "../../references/story-media/latest-international-coastal-road-port-said-f8f4a12736f124a1.jpg",
+        "label": "industrial-change",
+        "sourceFolder": "الطريق الساحلي الدولي/بورسعيد",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "تغيرات المنطقه الصناعية عام2016.jpg",
+        "afterEntry": "تغيرات المنطقه الصناعية عام2026.jpg"
+      },
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-port-said-27ac97c23b08f17a.jpg",
+        "after": "../../references/story-media/latest-international-coastal-road-port-said-f96f3bfaf18db3a6.jpg",
+        "label": "urban-change",
+        "sourceFolder": "الطريق الساحلي الدولي/بورسعيد",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "تغيرات المنطقه العمرانية عام2016.jpg",
+        "afterEntry": "تغيرات المنطقه العمرانية عام2026.jpg"
+      },
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-port-said-25870bc46993aed0.png",
+        "after": "../../references/story-media/latest-international-coastal-road-port-said-916b954e5f2cf762.png",
+        "label": "satellite",
+        "sourceFolder": "الطريق الساحلي الدولي/بورسعيد",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "صورة قمر صناعي لمنطقة الدراسة عام 2016.png",
+        "afterEntry": "صورة قمر صناعي لمنطقة الدراسة عام 2026.png"
+      }
+    ],
+    "international-coastal-road/damietta": [
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-damietta-6fec194eb52da876.png",
+        "after": "../../references/story-media/latest-international-coastal-road-damietta-3d33b265f8c3441e.png",
+        "label": "land-cover",
+        "sourceFolder": "الطريق الساحلي الدولي/دمياط",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "الغطاء الارضي 2016.png",
+        "afterEntry": "الغطاء الارضي 2026.png"
+      },
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-damietta-47a474a793dc25b7.jpg",
+        "after": "../../references/story-media/latest-international-coastal-road-damietta-fcef0ec55912e0fe.jpg",
+        "label": "services-change",
+        "sourceFolder": "الطريق الساحلي الدولي/دمياط",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "تغيرات الخدمات عام2016.jpg",
+        "afterEntry": "تغيرات الخدمات عام2026.jpg"
+      },
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-damietta-0c3b3309562599f9.jpg",
+        "after": "../../references/story-media/latest-international-coastal-road-damietta-9e3869ad5c0dd1c7.jpg",
+        "label": "agricultural-change",
+        "sourceFolder": "الطريق الساحلي الدولي/دمياط",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "تغيرات المنطقه الزراعية عام2016.jpg",
+        "afterEntry": "تغيرات المنطقه الزراعية عام2026.jpg"
+      },
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-damietta-30f9256c126b186f.jpg",
+        "after": "../../references/story-media/latest-international-coastal-road-damietta-105f7e353ec0518c.jpg",
+        "label": "industrial-change",
+        "sourceFolder": "الطريق الساحلي الدولي/دمياط",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "تغيرات المنطقه الصناعية عام2016.jpg",
+        "afterEntry": "تغيرات المنطقه الصناعية عام2026.jpg"
+      },
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-damietta-9f83b59836283a13.jpg",
+        "after": "../../references/story-media/latest-international-coastal-road-damietta-2f3f199d6c420aa0.jpg",
+        "label": "urban-change",
+        "sourceFolder": "الطريق الساحلي الدولي/دمياط",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "تغيرات المنطقه العمرانية عام2016.jpg",
+        "afterEntry": "تغيرات المنطقه العمرانية عام2026.jpg"
+      },
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-damietta-29d70c9881869c3e.png",
+        "after": "../../references/story-media/latest-international-coastal-road-damietta-b58617d526082d22.png",
+        "label": "satellite",
+        "sourceFolder": "الطريق الساحلي الدولي/دمياط",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "صورة قمر صناعي لمنطقة الدراسة عام 2016.png",
+        "afterEntry": "صورة قمر صناعي لمنطقة الدراسة عام 2026.png"
+      }
+    ],
+    "international-coastal-road/dakahlia": [
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-dakahlia-1cb6ef847cf3a48a.png",
+        "after": "../../references/story-media/latest-international-coastal-road-dakahlia-88bf378f9556714c.png",
+        "label": "land-cover",
+        "sourceFolder": "الطريق الساحلي الدولي/الدقهلية",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "الغطاء الارضي 2016.png",
+        "afterEntry": "الغطاء الارضي 2026.png"
+      },
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-dakahlia-4cb8c88ad1cc3167.jpg",
+        "after": "../../references/story-media/latest-international-coastal-road-dakahlia-ce1d4f5f85c0d441.jpg",
+        "label": "services-change",
+        "sourceFolder": "الطريق الساحلي الدولي/الدقهلية",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "تغيرات الخدمات عام2016.jpg",
+        "afterEntry": "تغيرات الخدمات عام2026.jpg"
+      },
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-dakahlia-5ea114941519b7db.jpg",
+        "after": "../../references/story-media/latest-international-coastal-road-dakahlia-6d801c49f3074e29.jpg",
+        "label": "agricultural-change",
+        "sourceFolder": "الطريق الساحلي الدولي/الدقهلية",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "تغيرات المنطقه الزراعية عام2016.jpg",
+        "afterEntry": "تغيرات المنطقه الزراعية عام2026.jpg"
+      },
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-dakahlia-f14d9749cfcfb001.jpg",
+        "after": "../../references/story-media/latest-international-coastal-road-dakahlia-baf2c54da187853d.jpg",
+        "label": "industrial-change",
+        "sourceFolder": "الطريق الساحلي الدولي/الدقهلية",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "تغيرات المنطقه الصناعية عام2016.jpg",
+        "afterEntry": "تغيرات المنطقه الصناعية عام2026.jpg"
+      },
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-dakahlia-5df8e0691be030f9.jpg",
+        "after": "../../references/story-media/latest-international-coastal-road-dakahlia-8baeb7097d5ef63f.jpg",
+        "label": "urban-change",
+        "sourceFolder": "الطريق الساحلي الدولي/الدقهلية",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "تغيرات المنطقه العمرانية عام2016.jpg",
+        "afterEntry": "تغيرات المنطقه العمرانية عام2026.jpg"
+      },
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-dakahlia-a7741889b034b8d9.png",
+        "after": "../../references/story-media/latest-international-coastal-road-dakahlia-a689e74c020c153b.png",
+        "label": "satellite",
+        "sourceFolder": "الطريق الساحلي الدولي/الدقهلية",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "صورة قمر صناعي لمنطقة الدراسة عام 2016.png",
+        "afterEntry": "صورة قمر صناعي لمنطقة الدراسة عام 2026.png"
+      }
+    ],
+    "international-coastal-road/kafr-el-sheikh": [
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-kafr-el-sheikh-2cc27abfe26b38bf.png",
+        "after": "../../references/story-media/latest-international-coastal-road-kafr-el-sheikh-fb58265b7488a8bd.png",
+        "label": "land-cover",
+        "sourceFolder": "الطريق الساحلي الدولي/كفر الشيخ",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "الغطاء الارضي 2016.png",
+        "afterEntry": "الغطاء الارضي 2026.png"
+      },
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-kafr-el-sheikh-bfc8ffdf8fb53243.jpg",
+        "after": "../../references/story-media/latest-international-coastal-road-kafr-el-sheikh-42e46c61c1042564.jpg",
+        "label": "services-change",
+        "sourceFolder": "الطريق الساحلي الدولي/كفر الشيخ",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "تغيرات الخدمات عام2016.jpg",
+        "afterEntry": "تغيرات الخدمات عام2026.jpg"
+      },
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-kafr-el-sheikh-87111319c82e27a7.jpg",
+        "after": "../../references/story-media/latest-international-coastal-road-kafr-el-sheikh-db57c8b5bac14767.jpg",
+        "label": "agricultural-change",
+        "sourceFolder": "الطريق الساحلي الدولي/كفر الشيخ",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "تغيرات المنطقه الزراعية عام2016.jpg",
+        "afterEntry": "تغيرات المنطقه الزراعية عام2026.jpg"
+      },
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-kafr-el-sheikh-b1d012218862f42e.jpg",
+        "after": "../../references/story-media/latest-international-coastal-road-kafr-el-sheikh-502bc04a40639c4d.jpg",
+        "label": "industrial-change",
+        "sourceFolder": "الطريق الساحلي الدولي/كفر الشيخ",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "تغيرات المنطقه الصناعية عام2016.jpg",
+        "afterEntry": "تغيرات المنطقه الصناعية عام2026.jpg"
+      },
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-kafr-el-sheikh-6573f95e664d0fe6.jpg",
+        "after": "../../references/story-media/latest-international-coastal-road-kafr-el-sheikh-5b4e48a590c9029a.jpg",
+        "label": "urban-change",
+        "sourceFolder": "الطريق الساحلي الدولي/كفر الشيخ",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "تغيرات المنطقه العمرانية عام2016.jpg",
+        "afterEntry": "تغيرات المنطقه العمرانية عام2026.jpg"
+      },
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-kafr-el-sheikh-714a58a04a6cfb05.png",
+        "after": "../../references/story-media/latest-international-coastal-road-kafr-el-sheikh-02b2c7b29265abbf.png",
+        "label": "satellite",
+        "sourceFolder": "الطريق الساحلي الدولي/كفر الشيخ",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "صورة القمر الصناعي لمنطقة الدراسة عام 2016.png",
+        "afterEntry": "صورة القمر الصناعي لمنطقة الدراسة عام 2026.png"
+      }
+    ],
+    "international-coastal-road/beheira": [
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-beheira-e5c70b8ac7d1c127.png",
+        "after": "../../references/story-media/latest-international-coastal-road-beheira-008686bb4c4b1a3b.png",
+        "label": "land-cover",
+        "sourceFolder": "الطريق الساحلي الدولي/البحيرة",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "الغطاء الارضي 2016.png",
+        "afterEntry": "الغطاء الارضي 2026.png"
+      },
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-beheira-9da8d083ccfbd6cb.jpg",
+        "after": "../../references/story-media/latest-international-coastal-road-beheira-a17ba8e72dfde1a5.jpg",
+        "label": "services-change",
+        "sourceFolder": "الطريق الساحلي الدولي/البحيرة",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "تغيرات الخدمات عام2016.jpg",
+        "afterEntry": "تغيرات الخدمات عام2026.jpg"
+      },
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-beheira-982d10475ff8bbaf.jpg",
+        "after": "../../references/story-media/latest-international-coastal-road-beheira-a6681260f4da1ec0.jpg",
+        "label": "agricultural-change",
+        "sourceFolder": "الطريق الساحلي الدولي/البحيرة",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "تغيرات المنطقه الزراعية عام2016.jpg",
+        "afterEntry": "تغيرات المنطقه الزراعية عام2026.jpg"
+      },
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-beheira-d3103ad3a1d20aed.jpg",
+        "after": "../../references/story-media/latest-international-coastal-road-beheira-2e6003024b902a21.jpg",
+        "label": "industrial-change",
+        "sourceFolder": "الطريق الساحلي الدولي/البحيرة",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "تغيرات المنطقه الصناعية عام2016.jpg",
+        "afterEntry": "تغيرات المنطقه الصناعية عام2026.jpg"
+      },
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-beheira-943017fe5c7d2f8c.jpg",
+        "after": "../../references/story-media/latest-international-coastal-road-beheira-9e9ae6a59f00f277.jpg",
+        "label": "urban-change",
+        "sourceFolder": "الطريق الساحلي الدولي/البحيرة",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "تغيرات المنطقه العمرانية عام2016.jpg",
+        "afterEntry": "تغيرات المنطقه العمرانية عام2026.jpg"
+      },
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-beheira-f960b6a833d1302b.png",
+        "after": "../../references/story-media/latest-international-coastal-road-beheira-f21aae10c8ee62d3.png",
+        "label": "satellite",
+        "sourceFolder": "الطريق الساحلي الدولي/البحيرة",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "صورة القمر الصناعي لمنطقة الدراسة عام 2016.png",
+        "afterEntry": "صورة القمر الصناعي لمنطقة الدراسة عام 2026.png"
+      }
+    ],
+    "international-coastal-road/alexandria": [
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-alexandria-9940874e8a03afea.png",
+        "after": "../../references/story-media/latest-international-coastal-road-alexandria-e22983bc9ac4dbe1.png",
+        "label": "land-cover",
+        "sourceFolder": "الطريق الساحلي الدولي/الاسكندرية",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "الغطاء الارضي 2016.png",
+        "afterEntry": "الغطاء الارضي 2026.png"
+      },
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-alexandria-7cfe39377d1ccea0.jpg",
+        "after": "../../references/story-media/latest-international-coastal-road-alexandria-e5048524879a0421.jpg",
+        "label": "services-change",
+        "sourceFolder": "الطريق الساحلي الدولي/الاسكندرية",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "تغيرات الخدمات عام2016.jpg",
+        "afterEntry": "تغيرات الخدمات عام2026.jpg"
+      },
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-alexandria-d2931140bd595864.jpg",
+        "after": "../../references/story-media/latest-international-coastal-road-alexandria-d2667329aedc606f.jpg",
+        "label": "agricultural-change",
+        "sourceFolder": "الطريق الساحلي الدولي/الاسكندرية",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "تغيرات المنطقه الزراعية عام2016.jpg",
+        "afterEntry": "تغيرات المنطقه الزراعية عام2026.jpg"
+      },
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-alexandria-b5b01667be86f4c1.jpg",
+        "after": "../../references/story-media/latest-international-coastal-road-alexandria-6ff9353186592423.jpg",
+        "label": "industrial-change",
+        "sourceFolder": "الطريق الساحلي الدولي/الاسكندرية",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "تغيرات المنطقه الصناعية عام2016.jpg",
+        "afterEntry": "تغيرات المنطقه الصناعية عام2026.jpg"
+      },
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-alexandria-90e66b0d546c1590.jpg",
+        "after": "../../references/story-media/latest-international-coastal-road-alexandria-fc8e02cd5f08ecce.jpg",
+        "label": "urban-change",
+        "sourceFolder": "الطريق الساحلي الدولي/الاسكندرية",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "تغيرات المنطقه العمرانية عام2016.jpg",
+        "afterEntry": "تغيرات المنطقه العمرانية عام2026.jpg"
+      },
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-alexandria-aee471c23ed3e9ee.png",
+        "after": "../../references/story-media/latest-international-coastal-road-alexandria-ac57a46622a6e7f7.png",
+        "label": "satellite",
+        "sourceFolder": "الطريق الساحلي الدولي/الاسكندرية",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "صورة القمر الصناعي لمنطقة الدراسة عام 2016.png",
+        "afterEntry": "صورة القمر الصناعي لمنطقة الدراسة عام 2026.png"
+      }
+    ],
+    "international-coastal-road/matrouh": [
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-matrouh-0df929d7648ca96c.png",
+        "after": "../../references/story-media/latest-international-coastal-road-matrouh-50617485c3bfb632.png",
+        "label": "land-cover",
+        "sourceFolder": "الطريق الساحلي الدولي/مطروح",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "الغطاء الارضي 2016.png",
+        "afterEntry": "الغطاء الارضي 2026.png"
+      },
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-matrouh-45807b8200bb5385.jpg",
+        "after": "../../references/story-media/latest-international-coastal-road-matrouh-0ddd704b0922d769.jpg",
+        "label": "services-change",
+        "sourceFolder": "الطريق الساحلي الدولي/مطروح",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "تغيرات الخدمات عام2016.jpg",
+        "afterEntry": "تغيرات الخدمات عام2026.jpg"
+      },
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-matrouh-470c44d967aa8421.jpg",
+        "after": "../../references/story-media/latest-international-coastal-road-matrouh-bfa7122344ef8019.jpg",
+        "label": "agricultural-change",
+        "sourceFolder": "الطريق الساحلي الدولي/مطروح",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "تغيرات المنطقه الزراعية عام2016.jpg",
+        "afterEntry": "تغيرات المنطقه الزراعية عام2026.jpg"
+      },
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-matrouh-639df41bb0ce7d0c.jpg",
+        "after": "../../references/story-media/latest-international-coastal-road-matrouh-7a77573e66effcac.jpg",
+        "label": "industrial-change",
+        "sourceFolder": "الطريق الساحلي الدولي/مطروح",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "تغيرات المنطقه الصناعية عام2016.jpg",
+        "afterEntry": "تغيرات المنطقه الصناعية عام2026.jpg"
+      },
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-matrouh-aca60975f4394c6e.jpg",
+        "after": "../../references/story-media/latest-international-coastal-road-matrouh-c62189221619022b.jpg",
+        "label": "urban-change",
+        "sourceFolder": "الطريق الساحلي الدولي/مطروح",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "تغيرات المنطقه العمرانية عام2016.jpg",
+        "afterEntry": "تغيرات المنطقه العمرانية عام2026.jpg"
+      },
+      {
+        "before": "../../references/story-media/latest-international-coastal-road-matrouh-b787668d063e0a4d.png",
+        "after": "../../references/story-media/latest-international-coastal-road-matrouh-37b72741506b668f.png",
+        "label": "satellite",
+        "sourceFolder": "الطريق الساحلي الدولي/مطروح",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "صورة القمر الصناعي لمنطقة الدراسة عام 2016.png",
+        "afterEntry": "صورة القمر الصناعي لمنطقة الدراسة عام 2026.png"
+      }
+    ],
+    "ismailia": [
+      {
+        "before": "../../references/story-media/latest-ismailia-project-e497ceb25ca0ba26.jpg",
+        "after": "../../references/story-media/latest-ismailia-project-67985d57a5b590a6.jpg",
+        "label": "land-cover",
+        "sourceFolder": "الاسماعيلية",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "الاسماعلية2016.jpg",
+        "afterEntry": "الاسماعلية2026.jpg"
+      },
+      {
+        "before": "../../references/story-media/latest-ismailia-project-922f2365cb10e0a5.jpg",
+        "after": "../../references/story-media/latest-ismailia-project-8acb769ee510b4d0.jpg",
+        "label": "services-change",
+        "sourceFolder": "الاسماعيلية",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "تغيرات الخدمات عام2016.jpg",
+        "afterEntry": "تغيرات الخدمات عام2026.jpg"
+      },
+      {
+        "before": "../../references/story-media/latest-ismailia-project-98917de0805d6a0d.jpg",
+        "after": "../../references/story-media/latest-ismailia-project-d6e3264f5f518536.jpg",
+        "label": "agricultural-change",
+        "sourceFolder": "الاسماعيلية",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "تغيرات المنطقه الزراعية عام2016.jpg",
+        "afterEntry": "تغيرات المنطقه الزراعية عام2026.jpg"
+      },
+      {
+        "before": "../../references/story-media/latest-ismailia-project-57ab5b678651b206.jpg",
+        "after": "../../references/story-media/latest-ismailia-project-dafe033b80119f57.jpg",
+        "label": "industrial-change",
+        "sourceFolder": "الاسماعيلية",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "تغيرات المنطقه الصناعية عام2016.jpg",
+        "afterEntry": "تغيرات المنطقه الصناعية عام2026.jpg"
+      },
+      {
+        "before": "../../references/story-media/latest-ismailia-project-b6c3e5cedf010cab.jpg",
+        "after": "../../references/story-media/latest-ismailia-project-898b69472e5a4ae7.jpg",
+        "label": "urban-change",
+        "sourceFolder": "الاسماعيلية",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "تغيرات المنطقه العمرانية عام2016.jpg",
+        "afterEntry": "تغيرات المنطقه العمرانية عام2026.jpg"
+      },
+      {
+        "before": "../../references/story-media/latest-ismailia-project-eb95d2a41116d917.jpg",
+        "after": "../../references/story-media/latest-ismailia-project-64ebfbcee6eabe1b.jpg",
+        "label": "satellite",
+        "sourceFolder": "الاسماعيلية",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "صوره من القمر الصناعي لمنطقه الدراسة عام 2016.jpg",
+        "afterEntry": "صوره من القمر الصناعي لمنطقه الدراسة عام 2026.jpg"
+      }
+    ],
+    "metro-third-line": [
+      {
+        "before": "../../references/story-media/latest-metro-third-line-project-fa84afb5afec136f.jpg",
+        "after": "../../references/story-media/latest-metro-third-line-project-326f5c953f29deef.jpg",
+        "label": "land-cover",
+        "sourceFolder": "المترو",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "الغطاء الارضي 2016.jpg",
+        "afterEntry": "الغطاء الارضي 2026.jpg"
+      },
+      {
+        "before": "../../references/story-media/latest-metro-third-line-project-eefa1c481d253bc2.jpg",
+        "after": "../../references/story-media/latest-metro-third-line-project-00cec1522ff22079.jpg",
+        "label": "urban-change",
+        "sourceFolder": "المترو",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "تغيرات المنطقه العمرانية عام2016.jpg",
+        "afterEntry": "تغيرات المنطقه العمرانية عام2026.jpg"
+      },
+      {
+        "before": "../../references/story-media/latest-metro-third-line-project-c1565d87be9c1bd0.jpg",
+        "after": "../../references/story-media/latest-metro-third-line-project-14083eebf8b05a8e.jpg",
+        "label": "services-change",
+        "sourceFolder": "المترو",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "تغيرات منطقه الخدمات عام2016.jpg",
+        "afterEntry": "تغيرات منطقه الخدمات عام2026.jpg"
+      },
+      {
+        "before": "../../references/story-media/latest-metro-third-line-project-f46c6575c67f06b7.jpg",
+        "after": "../../references/story-media/latest-metro-third-line-project-a0f3f3351c200a5c.jpg",
+        "label": "satellite",
+        "sourceFolder": "المترو",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "صورة قمر صناعي لمنطقة الدراسة عام 2016.jpg",
+        "afterEntry": "صورة قمر صناعي لمنطقة الدراسة عام 2026.jpg"
+      }
+    ],
+    "kafr-dawood-sadat": [
+      {
+        "before": "../../references/story-media/latest-kafr-dawood-sadat-project-ad643cca657f8964.jpg",
+        "after": "../../references/story-media/latest-kafr-dawood-sadat-project-42e81362cfe27489.jpg",
+        "label": "land-cover",
+        "sourceFolder": "خط سكة حديد كفر داود السادات",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "الغطاء الارضي 2016.jpg",
+        "afterEntry": "الغطاء الارضي 2026.jpg"
+      },
+      {
+        "before": "../../references/story-media/latest-kafr-dawood-sadat-project-db98e025be9aad53.jpg",
+        "after": "../../references/story-media/latest-kafr-dawood-sadat-project-313722b5ce986224.jpg",
+        "label": "services-change",
+        "sourceFolder": "خط سكة حديد كفر داود السادات",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "تغيرات الخدمات عام2016.jpg",
+        "afterEntry": "تغيرات الخدمات عام2026.jpg"
+      },
+      {
+        "before": "../../references/story-media/latest-kafr-dawood-sadat-project-a1cfcd13b3bc0037.jpg",
+        "after": "../../references/story-media/latest-kafr-dawood-sadat-project-e6b6133005eed898.jpg",
+        "label": "agricultural-change",
+        "sourceFolder": "خط سكة حديد كفر داود السادات",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "تغيرات المنطقه الزراعية عام2016.jpg",
+        "afterEntry": "تغيرات المنطقه الزراعية عام2026.jpg"
+      },
+      {
+        "before": "../../references/story-media/latest-kafr-dawood-sadat-project-964807cee48a5f61.jpg",
+        "after": "../../references/story-media/latest-kafr-dawood-sadat-project-6ea4bf1e9b119fd7.jpg",
+        "label": "industrial-change",
+        "sourceFolder": "خط سكة حديد كفر داود السادات",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "تغيرات المنطقه الصناعية عام2016.jpg",
+        "afterEntry": "تغيرات المنطقه الصناعية عام2026.jpg"
+      },
+      {
+        "before": "../../references/story-media/latest-kafr-dawood-sadat-project-9fdade0172aed3c6.jpg",
+        "after": "../../references/story-media/latest-kafr-dawood-sadat-project-f1a5a04400d5ee26.jpg",
+        "label": "urban-change",
+        "sourceFolder": "خط سكة حديد كفر داود السادات",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "تغيرات المنطقه العمرانية عام2016.jpg",
+        "afterEntry": "تغيرات المنطقه العمرانية عام2026.jpg"
+      },
+      {
+        "before": "../../references/story-media/latest-kafr-dawood-sadat-project-5c731952297dc567.jpg",
+        "after": "../../references/story-media/latest-kafr-dawood-sadat-project-d1e22bde750ee211.jpg",
+        "label": "satellite",
+        "sourceFolder": "خط سكة حديد كفر داود السادات",
+        "sourceDocument": "Latest supplied layouts",
+        "beforeEntry": "صورة القمر الصناعي لمنطقة الدراسة عام 2016.jpg",
+        "afterEntry": "صورة القمر الصناعي لمنطقة الدراسة عام 2026.jpg"
+      }
     ]
   }
 }

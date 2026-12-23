@@ -15,6 +15,7 @@ const aliases = {
   "suez-free": "cairo-suez-road",
   "suez-link": "suez-ring-link",
   "western-upper-egypt": "western-upper-egypt",
+  "international-coastal-road": "international-coastal-road",
   "metro-third-line": "metro-third-line",
   "kafr-dawood-sadat": "kafr-dawood-sadat",
 };
@@ -42,7 +43,7 @@ for (const app of priceDashboards) {
 
 const impactSerialized = JSON.stringify(developmentImpact);
 if (/2030|2053|30 سنة|30 years|future projections/i.test(impactSerialized)) failures.push("development impact: future-scenario content is forbidden in the audited dataset");
-if (impactDashboards.length !== 6) failures.push(`development impact: expected 6 published dashboards, found ${impactDashboards.length}`);
+if (impactDashboards.length !== 7) failures.push(`development impact: expected 7 published dashboards, found ${impactDashboards.length}`);
 for (const app of impactDashboards) {
   const group = aliases[app.reportReferenceGroup] || app.reportReferenceGroup;
   const profile = developmentImpact.profiles?.[group];
@@ -157,8 +158,8 @@ for (const layer of ["buildings", "parcels", "landmarks", "water", "field-survey
   if (!runtimeSource.includes(`${layer}:`) && !runtimeSource.includes(`"${layer}":`)) failures.push(`map symbology: missing renderer label for ${layer}`);
 }
 
-if (dashboards.length !== 44) failures.push(`expected 44 dashboards, found ${dashboards.length}`);
-const expectedDashboardsBySector = { "western-upper-egypt":4, dahshur:3, "regional-ring":4, kalabsha:4, "qena-luxor":3, "suez-link":3, "suez-free":3, qus:4, dabaa:4, ismailia:4, "metro-third-line":4, "kafr-dawood-sadat":4 };
+if (dashboards.length !== 48) failures.push(`expected 48 dashboards, found ${dashboards.length}`);
+const expectedDashboardsBySector = { "western-upper-egypt":4, dahshur:3, "regional-ring":4, kalabsha:4, "qena-luxor":3, "suez-link":3, "suez-free":3, qus:4, dabaa:4, ismailia:4, "metro-third-line":4, "kafr-dawood-sadat":4, "international-coastal-road":4 };
 for (const group of Object.keys(expectedDashboardsBySector)) {
   const suite = dashboards.filter((app) => app.reportReferenceGroup === group);
   const expectedCount = expectedDashboardsBySector[group];

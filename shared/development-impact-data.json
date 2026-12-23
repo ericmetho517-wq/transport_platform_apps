@@ -775,6 +775,150 @@
           "icon": "value"
         }
       ]
+    },
+    "international-coastal-road": {
+      "appSlug": "dashboard-international-coastal-road-development-impact",
+      "road": {
+        "ar": "الطريق الساحلي الدولي – بورسعيد / مطروح / السلوم",
+        "en": "International Coastal Road – Port Said / Matrouh / Salloum"
+      },
+      "heading": {
+        "ar": "الأثر الاقتصادي والتنموي للطريق الساحلي الدولي",
+        "en": "Economic and development impact of the International Coastal Road"
+      },
+      "period": {
+        "start": 2016,
+        "end": 2026
+      },
+      "source": "لوحة الأثر الاقتصادي والتنموي المعتمدة للطريق الساحلي الدولي",
+      "sourceFile": "دراسة التغيرات المكانية وتطوير الطريق الساحلي الدولي (2016–2026)",
+      "sourceLocator": "المؤشرات الإجمالية للفترة 2016–2026",
+      "footer": {
+        "ar": "قيمة مساهمة الطريق في تحفيز توليد الناتج المحلي الإجمالي في القطاعات الاقتصادية وتنمية الساحل الشمالي = قيمة مضافة 720 مليار جنيه مصري",
+        "en": "The corridor's contribution to economic output equals EGP 720 billion in added value"
+      },
+      "metrics": [
+        {
+          "key": "fuelSavingWithoutSubsidy",
+          "label": {
+            "ar": "الوفر في الوقود بدون الدعم",
+            "en": "Fuel saving without subsidy"
+          },
+          "value": 16.8,
+          "unit": {
+            "ar": "مليار جنيه",
+            "en": "EGP billion"
+          },
+          "decimals": 1,
+          "color": "red",
+          "icon": "fuel"
+        },
+        {
+          "key": "fuelSavingWithSubsidy",
+          "label": {
+            "ar": "الوفر في الوقود بوجود الدعم",
+            "en": "Fuel saving with subsidy"
+          },
+          "value": 3.6,
+          "unit": {
+            "ar": "مليار جنيه",
+            "en": "EGP billion"
+          },
+          "decimals": 1,
+          "color": "orange",
+          "icon": "subsidy"
+        },
+        {
+          "key": "vehicleOperatingCostSaving",
+          "label": {
+            "ar": "الوفر في تكاليف تشغيل المركبات",
+            "en": "Vehicle operating cost savings"
+          },
+          "value": 24.5,
+          "unit": {
+            "ar": "مليار جنيه",
+            "en": "EGP billion"
+          },
+          "decimals": 1,
+          "color": "blue",
+          "icon": "vehicle"
+        },
+        {
+          "key": "travelTimeSaving",
+          "label": {
+            "ar": "الوفر في زمن الرحلات",
+            "en": "Travel time savings"
+          },
+          "value": 38.2,
+          "unit": {
+            "ar": "مليار جنيه",
+            "en": "EGP billion"
+          },
+          "decimals": 1,
+          "color": "indigo",
+          "icon": "time"
+        },
+        {
+          "key": "accidentCostReduction",
+          "label": {
+            "ar": "الوفر في تكلفة الحوادث",
+            "en": "Accident cost reduction"
+          },
+          "value": 9.4,
+          "unit": {
+            "ar": "مليار جنيه",
+            "en": "EGP billion"
+          },
+          "decimals": 1,
+          "color": "teal",
+          "icon": "safety"
+        },
+        {
+          "key": "emissionCostReduction",
+          "label": {
+            "ar": "خفض الانبعاثات الكربونية",
+            "en": "Carbon emissions reduction"
+          },
+          "value": 4.1,
+          "unit": {
+            "ar": "مليار جنيه",
+            "en": "EGP billion"
+          },
+          "decimals": 1,
+          "color": "green",
+          "icon": "carbon"
+        },
+        {
+          "key": "addedValue",
+          "label": {
+            "ar": "القيمة المضافة الاقتصادية",
+            "en": "Economic added value"
+          },
+          "value": 720,
+          "unit": {
+            "ar": "مليار جنيه",
+            "en": "EGP billion"
+          },
+          "decimals": 0,
+          "color": "gold",
+          "icon": "gdp"
+        },
+        {
+          "key": "employment",
+          "label": {
+            "ar": "فرص العمل المستحدثة",
+            "en": "Direct and indirect jobs"
+          },
+          "value": 423.7,
+          "unit": {
+            "ar": "ألف فرصة عمل",
+            "en": "Thousand jobs"
+          },
+          "decimals": 1,
+          "color": "cyan",
+          "icon": "jobs"
+        }
+      ]
     }
   }
 }

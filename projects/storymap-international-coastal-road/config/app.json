@@ -1,0 +1,28 @@
+{
+  "id": "storymap-international-coastal-road",
+  "slug": "storymap-international-coastal-road",
+  "title": "الطريق الساحلي الدولي",
+  "alternateTitles": [
+    "International Coastal Road StoryMap"
+  ],
+  "category": "التطبيقات الطريق الساحلي الدولي باللغة العربية",
+  "type": "StoryMap",
+  "language": "ar",
+  "direction": "rtl",
+  "sourceUrl": "",
+  "status": "verified-storymap",
+  "reportReferenceGroup": "international-coastal-road",
+  "reportReferences": [
+    {
+      "imagePath": "../../references/story-media/international-coastal-road-matrouh-hero.webp",
+      "reportName": "التغيرات المكانية واستخدامات الأراضي _مطروح.docx",
+      "page": 1,
+      "sourceUrls": [],
+      "sourceItemIds": [],
+      "projectGroup": "international-coastal-road",
+      "referenceKind": "story-hero",
+      "caption": "القصة المكانية التفاعلية لرصد تطور استخدامات الأراضي على مسار الطريق الساحلي الدولي",
+      "matchType": "project-and-application-type"
+    }
+  ]
+}

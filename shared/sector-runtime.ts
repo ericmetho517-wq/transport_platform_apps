@@ -104,7 +104,7 @@ function storyComparisonPairs(media: StoryMediaReference[], group: string, chapt
       return before && after ? [{ before: before.imagePath, after: after.imagePath, label }] : [];
     });
   }
-  const documentationKey = group === "western-upper-egypt" ? `${group}/${chapter}` : group;
+  const documentationKey = (group === "western-upper-egypt" || group === "international-coastal-road") ? `${group}/${chapter}` : group;
   const documented = excludedDocumentedSwipeChapters.has(documentationKey)
     ? []
     : (documentationSwipes.groups as Record<string, StoryComparisonPair[]>)[documentationKey] || [];
@@ -114,10 +114,10 @@ function storyComparisonPairs(media: StoryMediaReference[], group: string, chapt
     if (group === "dabaa-axis") pairs.push({ before: "../../references/dabaa/landuse-2014.png", after: "../../references/dabaa/landuse-2023.png" });
     return uniquePairs(pairs);
   }
-  // Western Upper Egypt is report-led: only explicitly paired, verified
-  // satellite frames may be shown.  In particular, do not fall back to
+  // Western Upper Egypt and Coastal Road are report-led: only explicitly paired, verified
+  // satellite frames may be shown. In particular, do not fall back to
   // consecutive report illustrations for a sector with no verified pair.
-  if (group === "western-upper-egypt") return [];
+  if (group === "western-upper-egypt" || group === "international-coastal-road") return [];
   const comparisons = media.filter((reference) => reference.kind === "comparison");
   const pairs: StoryComparisonPair[] = [];
   const byPage = new Map<number, StoryMediaReference[]>();
@@ -162,6 +162,7 @@ function storyComparisonPairs(media: StoryMediaReference[], group: string, chapt
 
 const storyComparisonYears = (group: string): { start: string; end: string } => ({
   ismailia: { start: "2014", end: "2026" },
+  "international-coastal-road": { start: "2016", end: "2026" },
   "western-upper-egypt": { start: "2014", end: "2023" },
   "cairo-suez-road": { start: "2014", end: "2024" },
   "regional-ring-road": { start: "2014", end: "2023" },
@@ -189,7 +190,19 @@ const westernStoryReports: Array<Pick<StoryEntry, "key" | "label" | "sector" | "
   { key: "corridor-overview", label: "نظرة شاملة على الطريق", sector: "all", report: "(9).pdf" },
 ];
 const westernStoryLabels: Record<string, string> = { "abu-simbel": "Abu Simbel", luxor: "Luxor", qena: "Qena", sohag: "Sohag", assiut: "Assiut", minya: "Minya", "beni-suef": "Beni Suef", fayoum: "Fayoum", giza: "Giza", aswan: "Aswan", "corridor-overview": "Road Overview" };
-const storyEntryLabel = (entry: StoryEntry, language: "ar" | "en") => language === "en" ? (westernStoryLabels[entry.key] || entry.label) : entry.label;
+
+const coastalStoryReports: Array<Pick<StoryEntry, "key" | "label" | "sector" | "report">> = [
+  { key: "port-said", label: "بورسعيد", sector: "1", report: "التغيرات المكانية واستخدامات الأراضي _بورسعيد.docx" },
+  { key: "damietta", label: "دمياط", sector: "2", report: "التغيرات المكانية واستخدامات الأراضي _دمياط.docx" },
+  { key: "dakahlia", label: "الدقهلية", sector: "3", report: "التغيرات المكانية واستخدامات الأراضي _الدقهلية.docx" },
+  { key: "kafr-el-sheikh", label: "كفر الشيخ", sector: "4", report: "التغيرات المكانية واستخدامات الأراضي _كفر الشيخ.docx" },
+  { key: "beheira", label: "البحيرة", sector: "5", report: "التغيرات المكانية واستخدامات الأراضي _البحيرة.docx" },
+  { key: "alexandria", label: "الاسكندرية", sector: "6", report: "التغيرات المكانية واستخدامات الأراضي _الاسكندرية.docx" },
+  { key: "matrouh", label: "مطروح", sector: "7", report: "التغيرات المكانية واستخدامات الأراضي _مطروح.docx" },
+];
+const coastalStoryLabels: Record<string, string> = { "port-said": "Port Said", damietta: "Damietta", dakahlia: "Dakahlia", "kafr-el-sheikh": "Kafr El Sheikh", beheira: "Beheira", alexandria: "Alexandria", matrouh: "Matrouh" };
+
+const storyEntryLabel = (entry: StoryEntry, language: "ar" | "en") => language === "en" ? (coastalStoryLabels[entry.key] || westernStoryLabels[entry.key] || entry.label) : entry.label;
 
 function storyEntries(app: TransportApp): StoryEntry[] {
   const ownReferences = (app.reportReferences || []).filter((reference) => String(reference.referenceKind || "").startsWith("story"));
@@ -197,6 +210,16 @@ function storyEntries(app: TransportApp): StoryEntry[] {
     .filter((candidate) => dashboardGroup(candidate) === dashboardGroup(app))
     .sort((a, b) => (b.reportReferences?.length || 0) - (a.reportReferences?.length || 0))[0]?.reportReferences || [];
   const references = ownReferences.length ? ownReferences : fallbackReferences;
+  if (dashboardGroup(app) === "international-coastal-road") {
+    return coastalStoryReports.map((item) => {
+      const extracted = reportStoryMedia("international-coastal-road", item.key);
+      const matching = item.report ? references.filter((reference) => reference.reportName === item.report) : [];
+      const hero = extracted.find((reference) => reference.kind === "axis-photo") || extracted.find((reference) => reference.kind === "map");
+      const comparisonPairs = storyComparisonPairs(extracted, "international-coastal-road", item.key);
+      const compareBefore = comparisonPairs[0]?.before || "";
+      return { ...item, hero: hero?.imagePath || matching[0]?.imagePath || comparisonPairs[0]?.after || "", compareBefore, compareAfter: comparisonPairs[0]?.after || "", comparisons: comparisonPairs };
+    });
+  }
   if (dashboardGroup(app) !== "western-upper-egypt") {
     const extracted = reportStoryMedia(dashboardGroup(app));
     const localMedia: StoryMediaReference[] = references.map((reference) => ({
@@ -205,7 +228,7 @@ function storyEntries(app: TransportApp): StoryEntry[] {
       comparisonGroup: (reference as typeof reference & { comparisonGroup?: string }).comparisonGroup,
       comparisonYear: (reference as typeof reference & { comparisonYear?: string }).comparisonYear,
     }));
-    const media = localMedia.length ? localMedia : extracted;
+    const media = extracted.length ? extracted : localMedia;
     const hero = media.find((reference) => reference.kind === "axis-photo") || media.find((reference) => reference.kind === "comparison");
     const comparisonPairs = storyComparisonPairs(media, dashboardGroup(app));
     const fallbackHero = references.find((reference) => String(reference.referenceKind || "") === "story-hero") || references[0];
@@ -228,13 +251,17 @@ function storyEntries(app: TransportApp): StoryEntry[] {
 
 function storyDetailedComparisons(app: TransportApp, entries: StoryEntry[], activeKey: string, endYear: string): string {
   if (["metro-third-line", "kafr-dawood-sadat"].includes(dashboardGroup(app))) return "";
+  const startYear = storyComparisonYears(dashboardGroup(app)).start;
   const sets = entries.map((entry) => {
-    // The first pair is already the main timeline swipe.  Only render
+    // The first pair is already the main timeline swipe. Only render
     // additional pairs below it so no documented example repeats.
     const additionalPairs = entry.comparisons.slice(1);
     if (!additionalPairs.length) return "";
     const label = storyEntryLabel(entry, app.language);
-    const cards = additionalPairs.map((pair, index) => `<article class="story-detailed-compare-card"><h3>${app.language === "en" ? `Change example ${index + 2}` : `مثال تغير ${index + 2}`} · ${esc(label)}</h3><div class="story-compare story-report-swipe" style="--compare-before:url('${esc(pair.before)}');--compare-after:url('${esc(pair.after)}')"><div class="compare-before"><span>2014</span></div><div class="compare-after"><div class="compare-after-image"></div><span>${endYear}</span></div><i aria-hidden="true">↔</i><input type="range" min="0" max="100" value="50" aria-label="${app.language === "en" ? "Move the divider to compare the change" : "حرّك الفاصل لمقارنة التغير"}"/></div></article>`).join("");
+    const cards = additionalPairs.map((pair, index) => {
+      const cardTitle = pair.title || (app.language === "en" ? `Change example ${index + 2}` : `مثال تغير ${index + 2}`);
+      return `<article class="story-detailed-compare-card"><h3>${esc(cardTitle)} · ${esc(label)}</h3><div class="story-compare story-report-swipe" style="--compare-before:url('${esc(pair.before)}');--compare-after:url('${esc(pair.after)}')"><div class="compare-before"><span>${startYear}</span></div><div class="compare-after"><div class="compare-after-image"></div><span>${endYear}</span></div><i aria-hidden="true">↔</i><input type="range" min="0" max="100" value="50" aria-label="${app.language === "en" ? "Move the divider to compare the change" : "حرّك الفاصل لمقارنة التغير"}"/></div></article>`;
+    }).join("");
     return `<div class="story-detailed-compare-set${entry.key === activeKey ? " active" : ""}" data-story-comparison-set="${entry.key}">${cards}</div>`;
   }).join("");
   if (!sets) return "";
@@ -243,6 +270,7 @@ function storyDetailedComparisons(app: TransportApp, entries: StoryEntry[], acti
 
 function relatedDashboard(app: TransportApp): string {
   const links: Record<string, Record<"ar" | "en", string>> = {
+    "international-coastal-road": { ar: "dashboard-international-coastal-road-agriculture-industry", en: "dashboard-international-coastal-road-agriculture-industry" },
     "western-upper-egypt": { ar: "dashboard-4236f7c912", en: "dashboard-afdd8591d3" },
     "regional-ring-road": { ar: "dashboard-b99ee8d8fc", en: "" },
     "kalabsha-axis": { ar: "dashboard-989c5ff2f9", en: "dashboard-64753ea652" },
@@ -259,13 +287,16 @@ function relatedDashboard(app: TransportApp): string {
 
 function storyHeader(app: TransportApp, entries: StoryEntry[]): string {
   const dashboard = relatedDashboard(app);
-  const isWestern = dashboardGroup(app) === "western-upper-egypt";
-  if (!isWestern) {
+  const isMultiSector = dashboardGroup(app) === "western-upper-egypt" || dashboardGroup(app) === "international-coastal-road";
+  if (!isMultiSector) {
     return `<header class="story-app-header"><div class="story-identity"><a href="../../index.html" aria-label="العودة إلى المنصة"><b>وزارة النقل</b><span>الهيئة العامة لتخطيط مشروعات النقل</span></a><strong>${esc(app.title)}</strong></div><nav class="story-chapter-tabs"><a class="active" href="#story-intro">مقدمة</a><a href="#story-map">الخريطة التفاعلية</a><a href="#story-development">المقارنة الزمنية</a><a href="#story-details">صور ومراحل الطريق</a>${dashboard ? `<a class="story-dashboard-link" href="../${dashboard}/index.html?lang=${app.language}">لوحة المؤشرات</a>` : ""}</nav></header>`;
   }
+  const isCoastal = dashboardGroup(app) === "international-coastal-road";
+  const brandTitle = isCoastal ? "تطور الأراضي المحيطة بالطريق الساحلي الدولي" : "تطور الأراضي المحيطة بطريق الصعيد الصحراوي";
+  const navAria = isCoastal ? "قطاعات الطريق الساحلي الدولي" : "قطاعات طريق الصعيد الغربي";
   const firstKey = entries.find((entry) => entry.hero)?.key || entries[0]?.key;
   const sectorTabs = entries.map((entry) => { const label = storyEntryLabel(entry, app.language); return `<button class="${entry.key === firstKey ? "active" : ""}" data-story-key="${entry.key}" data-story-sector="${entry.sector}" data-story-title="${esc(label)}" data-story-report="${esc(entry.report)}" data-story-hero="${esc(entry.hero)}" data-story-compare-before="${esc(entry.compareBefore)}" data-story-compare-after="${esc(entry.compareAfter)}">${esc(label)}</button>`; }).join("");
-  return `<header class="story-app-header"><div class="story-identity"><a href="../../index.html" aria-label="العودة إلى المنصة"><i aria-hidden="true">▦</i><span>تطور الأراضي المحيطة بطريق الصعيد الصحراوي</span></a></div><nav class="story-sector-tabs" aria-label="قطاعات طريق الصعيد الغربي">${sectorTabs}</nav><nav class="story-chapter-tabs"><strong id="story-chrome-title">تطور الأراضي المحيطة بالطريق</strong><a class="active" href="#story-intro">مقدمة</a><a href="#story-map">الخريطة التفاعلية</a><a href="#story-development">المقارنة الزمنية</a><a href="#story-details">صور ومراحل الطريق</a></nav></header>`;
+  return `<header class="story-app-header"><div class="story-identity"><a href="../../index.html" aria-label="العودة إلى المنصة"><i aria-hidden="true">▦</i><span>${brandTitle}</span></a></div><nav class="story-sector-tabs" aria-label="${navAria}">${sectorTabs}</nav><nav class="story-chapter-tabs"><strong id="story-chrome-title">تطور الأراضي المحيطة بالطريق</strong><a class="active" href="#story-intro">مقدمة</a><a href="#story-map">الخريطة التفاعلية</a><a href="#story-development">المقارنة الزمنية</a><a href="#story-details">صور ومراحل الطريق</a></nav></header>`;
 }
 
 function storyGalleryMarkup(app: TransportApp, label: string, rawMedia: StoryMediaReference[], hero: string, comparisons: StoryComparisonPair[]): string {
@@ -289,7 +320,7 @@ function storyGalleryMarkup(app: TransportApp, label: string, rawMedia: StoryMed
     if (!items.length) return "";
     // Keep StoryMap media clean: report/page provenance stays in the data
     // catalog, while the narrative presents the image itself without a label.
-    return `<section class="story-media-category" data-media-kind="${kind}"><h4>${categoryLabels[kind]}</h4><div class="story-media-grid ${items.length === 1 ? "single" : ""}">${items.map((reference) => `<figure class="story-scroll-frame"><a class="evidence-image-link" href="${esc(reference.imagePath)}" aria-label="${app.language === "en" ? "Open full-size report image" : "فتح صورة التقرير بالحجم الأصلي"}"><img src="${esc(reference.imagePath)}" alt="${esc(label)} · ${esc(categoryLabels[kind])}" loading="lazy"/></a></figure>`).join("")}</div></section>`;
+    return `<section class="story-media-category" data-media-kind="${kind}"><h4>${categoryLabels[kind]}<span>${items.length}</span></h4><div class="story-media-grid ${items.length === 1 ? "single" : ""}">${items.map((reference) => `<figure class="story-scroll-frame"><a class="evidence-image-link" href="${esc(reference.imagePath)}" aria-label="${app.language === "en" ? "Open full-size report image" : "فتح صورة التقرير بالحجم الأصلي"}"><img src="${esc(reference.imagePath)}" alt="${esc(label)} · ${esc(categoryLabels[kind])}" loading="lazy"/></a></figure>`).join("")}</div></section>`;
   }).join("")}</div>`;
 }
 
@@ -299,19 +330,19 @@ function storyMediaChapters(app: TransportApp, entries: StoryEntry[]): string {
     .filter((candidate) => dashboardGroup(candidate) === dashboardGroup(app))
     .sort((a, b) => (b.reportReferences?.length || 0) - (a.reportReferences?.length || 0))[0]?.reportReferences || [];
   const references = Array.from(new Map((ownReferences.length ? ownReferences : fallbackReferences).filter((reference) => reference.imagePath).map((reference) => [reference.imagePath, reference])).values());
-  const isWestern = dashboardGroup(app) === "western-upper-egypt";
+  const isMultiSector = dashboardGroup(app) === "western-upper-egypt" || dashboardGroup(app) === "international-coastal-road";
   const chapters = entries.map((entry, index) => {
     const label = storyEntryLabel(entry, app.language);
-    const extracted = reportStoryMedia(dashboardGroup(app), isWestern ? entry.key : "project");
-    const documentedFallback = documentationSwipes.groups?.[`western-upper-egypt/${entry.key}`] || [];
-    const fallbackMedia = isWestern && entry.report
+    const extracted = reportStoryMedia(dashboardGroup(app), isMultiSector ? entry.key : "project");
+    const documentedFallback = documentationSwipes.groups?.[`${dashboardGroup(app)}/${entry.key}`] || [];
+    const fallbackMedia = isMultiSector && entry.report
       ? references.filter((reference) => reference.reportName === entry.report)
-      : isWestern && documentedFallback.length
+      : isMultiSector && documentedFallback.length
         ? documentedFallback.flatMap((pair) => [
           { imagePath: pair.before, reportName: pair.sourceDocument, page: 0, kind: "comparison" as const },
           { imagePath: pair.after, reportName: pair.sourceDocument, page: 0, kind: "comparison" as const },
         ])
-        : isWestern ? [] : references;
+        : isMultiSector ? [] : references;
     const rawMedia: StoryMediaReference[] = extracted.length ? extracted : fallbackMedia.map((reference) => {
       // Extracted story media uses `kind`; catalog report references use
       // `referenceKind`. Normalize both safely because either field may be
@@ -348,7 +379,7 @@ function storyComparisonPicker(app: TransportApp, entry?: StoryEntry): string {
     "agricultural-change": { ar: "التغير الزراعي", en: "Agricultural change" },
     "industrial-change": { ar: "التغير الصناعي", en: "Industrial change" },
   };
-  return `<label class="story-comparison-picker"><span>${app.language === "en" ? "Documented comparison" : "المقارنة الموثقة"}</span><select data-story-comparison-picker aria-label="${app.language === "en" ? "Choose a comparison" : "اختر المقارنة"}">${pairs.map((pair, index) => { const localized = labels[pair.label || ""]; const label = localized ? localized[app.language] : (app.language === "en" ? `Change example ${index + 1}` : `مثال تغير ${index + 1}`); return `<option value="${index}" data-before="${esc(pair.before)}" data-after="${esc(pair.after)}">${esc(label)}</option>`; }).join("")}</select></label>`;
+  return `<label class="story-comparison-picker"><span>${app.language === "en" ? "Documented comparison" : "المقارنة الموثقة"}</span><select data-story-comparison-picker aria-label="${app.language === "en" ? "Choose a comparison" : "اختر المقارنة"}">${pairs.map((pair, index) => { const localized = labels[pair.label || ""]; const label = pair.title || (localized ? localized[app.language] : (app.language === "en" ? `Change example ${index + 1}` : `مثال تغير ${index + 1}`)); return `<option value="${index}" data-before="${esc(pair.before)}" data-after="${esc(pair.after)}">${esc(label)}</option>`; }).join("")}</select></label>`;
 }
 
 const storyComparisonTypeLabel = (label: string | undefined, language: "ar" | "en", index: number): string => {
@@ -375,6 +406,7 @@ function storyMarkup(app: TransportApp): string {
   const entries = storyEntries(app);
   const firstAvailable = entries.find((entry) => entry.hero) || entries[0];
   const isWestern = dashboardGroup(app) === "western-upper-egypt";
+  const isMultiSector = isWestern || dashboardGroup(app) === "international-coastal-road";
   const comparisonYears = storyComparisonYears(dashboardGroup(app));
   const comparisonStartYear = comparisonYears.start;
   const comparisonEndYear = comparisonYears.end;
@@ -388,10 +420,13 @@ function storyMarkup(app: TransportApp): string {
   const comparisonMarkup = usesStackedComparisons
     ? storyStackedComparisons(app, firstAvailable, comparisonStartYear, comparisonEndYear)
     : `${storyComparisonPicker(app, firstAvailable)}<div class="story-compare story-report-swipe" id="story-compare" data-compare-before="${esc(initialCompareBefore)}" data-compare-after="${esc(initialCompareAfter)}" ${hasInitialComparison ? "" : "hidden"} style="--compare-before:url('${esc(initialCompareBefore)}');--compare-after:url('${esc(initialCompareAfter)}')"><div class="compare-before"><span>${comparisonStartYear}</span></div><div class="compare-after"><div class="compare-after-image"></div><span>${comparisonEndYear}</span></div><i aria-hidden="true">↔</i><input type="range" min="0" max="100" value="50" aria-label="${app.language === "en" ? "Move the divider to compare land use" : "حرّك الفاصل لمقارنة استخدامات الأراضي"}"/></div><div class="story-compare-missing" id="story-compare-missing" ${hasInitialComparison ? "hidden" : ""}>${app.language === "en" ? "No verified comparison is available." : "لا توجد مقارنة موثقة."}</div>${storyDetailedComparisons(app, entries, initialKey, comparisonEndYear)}`;
-  return `<main class="sector-app story-runtime${isWestern ? " arcgis-reference-story" : ""}" dir="${app.direction}" data-sector-group="${dashboardGroup(app)}">${storyHeader(app, entries)}
-    ${isWestern && dashboard ? `<section class="story-dashboard-view" hidden><iframe title="لوحة المؤشرات" loading="lazy" data-dashboard-frame></iframe></section>` : ""}<div class="story-content">
+  const isCoastal = dashboardGroup(app) === "international-coastal-road";
+  const openingTitle = isCoastal ? (app.language === "en" ? "International Coastal Road" : "الطريق الساحلي الدولي") : (app.language === "en" ? "Western Upper Egypt Road" : "طريق الصعيد الصحراوي الغربي");
+  const opening = isMultiSector ? `<section class="coastal-opening" aria-labelledby="coastal-opening-title"><div class="coastal-opening-copy"><span>${app.language === "en" ? "The landscape, chapter by chapter" : "رحلة مكانية • قطاعًا بقطاع"}</span><h1 id="coastal-opening-title">${openingTitle}</h1><p>${app.language === "en" ? "Choose a sector to explore its landscape, spatial changes and documented image comparisons." : "اختر وجهتك لاستكشاف منطقة الدراسة وتطور استخدامات الأراضي والمقارنات المصورة الموثقة."}</p></div><div class="coastal-sector-list" id="coastal-sector-list">${entries.map((entry, index) => `<button type="button" data-coastal-open="${entry.key}" style="--sector-cover:url('${esc(entry.hero)}')"><span>${app.language === "en" ? "CHAPTER" : "القطاع"} ${String(index + 1).padStart(2, "0")}</span><strong>${esc(storyEntryLabel(entry, app.language))}</strong><small>${app.language === "en" ? "Explore sector →" : "استكشف القطاع ←"}</small></button>`).join("")}</div></section>` : "";
+  return `<main class="sector-app story-runtime${isMultiSector ? " arcgis-reference-story coastal-story coastal-at-opening" : ""}" dir="${app.direction}" data-sector-group="${dashboardGroup(app)}">${storyHeader(app, entries)}${opening}
+    ${isMultiSector && dashboard ? `<section class="story-dashboard-view" hidden><iframe title="لوحة المؤشرات" loading="lazy" data-dashboard-frame></iframe></section>` : ""}<div class="story-content">
     <section id="story-intro" class="story-sector-hero" ${firstAvailable?.hero ? `style="--story-image:url('${esc(firstAvailable.hero)}')"` : ""}><div><span>قصة مكانية تفاعلية</span><h1 id="story-active-title">${esc(initialTitle)}</h1><p id="story-active-subtitle">${app.language === "en" ? "Land-use development" : "تطور استخدامات الأراضي"}</p><button data-story-scroll aria-label="ابدأ التصفح">↓</button></div></section>
-    <section id="story-map" class="story-chapter"><div><b>01</b><h2>منطقة الدراسة</h2><p>خريطة قمر صناعي تفاعلية تعرض حدود منطقة الدراسة للقطاع المحدد. استخدم أزرار التكبير واسحب الخريطة، وانقر على المنطقة لعرض بياناتها الوصفية.</p><div class="story-data-note" id="story-data-note">يتم عرض البيانات المحلية المراجعة للقطاع.</div><div class="story-kpis" id="story-kpis"><article><span>مساحة الدراسة</span><strong>—</strong><small>كم²</small></article><article><span>طول الطريق</span><strong>—</strong><small>كم</small></article><article><span>التغير العمراني</span><strong>—</strong><small>كم²</small></article><article><span>المعالم المكانية</span><strong>—</strong><small>عنصر</small></article></div></div>${renderSectorMapMarkup()}</section>
+    <section id="story-map" class="story-chapter"><div><b>01</b><h2>منطقة الدراسة</h2><p>خريطة قمر صناعي تفاعلية تعرض حدود منطقة الدراسة للقطاع المحدد. استخدم أزرار التكبير واسحب الخريطة، وانقر على المنطقة لعرض بياناتها الوصفية.</p><div class="story-kpis" id="story-kpis"><article><span>مساحة الدراسة</span><strong>—</strong><small>كم²</small></article><article><span>طول الطريق</span><strong>—</strong><small>كم</small></article><article><span>التغير العمراني</span><strong>—</strong><small>كم²</small></article><article><span>المعالم المكانية</span><strong>—</strong><small>عنصر</small></article></div></div>${renderSectorMapMarkup()}</section>
     <section id="story-development" class="story-compare-section"><div class="section-heading"><span>02</span><h2>تطور استخدامات الأراضي من ${comparisonStartYear} حتى ${comparisonEndYear}</h2><p>${app.language === "en" ? "Move the divider to compare the documented satellite images." : "حرّك الفاصل لمقارنة صور الأقمار الصناعية الموثقة وحدود التغير."}</p></div>${comparisonMarkup}</section>
     ${storyMediaChapters(app, entries)}
     </div>
@@ -739,6 +774,7 @@ function setupViewerMeasurementTools(root: HTMLElement, app: TransportApp): void
 export async function initSectorApplication(app: TransportApp): Promise<void> {
   const root = document.querySelector<HTMLElement>(".sector-app");
   if (!root) return;
+  const entries = storyEntries(app);
   const galleryKicker = root.querySelector<HTMLElement>(".gallery-intro > span");
   if (galleryKicker) galleryKicker.textContent = app.language === "en" ? "Data & Application Hub" : "مركز البيانات والتطبيقات";
   // Gallery navigation is qualitative: related-app and feature totals are
@@ -775,6 +811,24 @@ export async function initSectorApplication(app: TransportApp): Promise<void> {
   // summary so the documented image comparison remains fully usable even
   // when map data is unavailable or slow to arrive.
   document.querySelectorAll<HTMLElement>(".story-compare").forEach((compare) => {
+    // Fit the frame to the actual plate, including when a sector/pair changes.
+    // A fixed landscape ratio leaves dark side gutters on narrower layouts.
+    let fittedSource = "";
+    const fitPlate = () => {
+      const background = compare.style.getPropertyValue("--compare-before");
+      const source = background.match(/url\(['"]?(.*?)['"]?\)/)?.[1] || compare.dataset.compareBefore || "";
+      if (!source || source === fittedSource) return;
+      fittedSource = source;
+      const plate = new Image();
+      plate.onload = () => {
+        if (source === fittedSource && plate.naturalWidth && plate.naturalHeight) {
+          compare.style.aspectRatio = `${plate.naturalWidth} / ${plate.naturalHeight}`;
+        }
+      };
+      plate.src = source;
+    };
+    new MutationObserver(fitPlate).observe(compare, { attributes: true, attributeFilter: ["style", "data-compare-before"] });
+    fitPlate();
     const range = compare.querySelector<HTMLInputElement>("input[type='range']");
     const overlay = compare.querySelector<HTMLElement>(".compare-after");
     const handle = compare.querySelector<HTMLElement>(":scope > i");
@@ -826,11 +880,41 @@ export async function initSectorApplication(app: TransportApp): Promise<void> {
   // The application hub is a launch surface. It intentionally has no map,
   // layer controls, or data fetch dependency after its library is rendered.
   if (root.matches(".gallery-runtime")) return;
+  // The atlas selection is usable before optional GIS data finishes loading.
+  let storyControlsReady = false;
+  const openAtlasSector = (key: string) => {
+    const button = root.querySelector<HTMLButtonElement>(`[data-story-key="${key}"]`);
+    if (!button) return;
+    root.classList.remove("coastal-at-opening");
+    if (storyControlsReady) { button.click(); return; }
+    root.dataset.activeStory = key;
+    root.querySelectorAll<HTMLButtonElement>("[data-story-key]").forEach(item => item.classList.toggle("active", item === button));
+    const title = root.querySelector<HTMLElement>("#story-active-title");
+    if (title) title.textContent = button.dataset.storyTitle || "";
+    const chromeTitle = root.querySelector<HTMLElement>("#story-chrome-title");
+    if (chromeTitle) chromeTitle.textContent = button.dataset.storyTitle || "";
+    root.querySelector<HTMLElement>("#story-intro")?.style.setProperty("--story-image", `url('${button.dataset.storyHero || ""}')`);
+    root.querySelectorAll<HTMLElement>("[data-story-detail]").forEach(chapter => chapter.classList.toggle("active", chapter.dataset.storyDetail === key));
+    root.querySelectorAll<HTMLElement>("[data-story-comparison-set]").forEach(chapter => chapter.classList.toggle("active", chapter.dataset.storyComparisonSet === key));
+    const compare = root.querySelector<HTMLElement>("#story-compare");
+    if (compare) {
+      compare.style.setProperty("--compare-before", `url('${button.dataset.storyCompareBefore || ""}')`);
+      compare.style.setProperty("--compare-after", `url('${button.dataset.storyCompareAfter || ""}')`);
+    }
+    const url = new URL(window.location.href);
+    url.searchParams.set("sector", key);
+    window.history.replaceState({}, "", url);
+    root.querySelector("#story-intro")?.scrollIntoView({ block: "start" });
+  };
+  root.querySelectorAll<HTMLButtonElement>("[data-coastal-open]").forEach(card => card.addEventListener("click", () => openAtlasSector(card.dataset.coastalOpen || "")));
+  root.querySelectorAll<HTMLButtonElement>("[data-story-key]").forEach(button => button.addEventListener("click", () => { if (!storyControlsReady) openAtlasSector(button.dataset.storyKey || ""); }));
+  const earlySector = new URLSearchParams(window.location.search).get("sector");
+  if (root.matches(".coastal-story") && earlySector) openAtlasSector(earlySector);
   const group = root.dataset.sectorGroup || dashboardGroup(app);
   const response = await fetch(`../../data/dashboard/${group}/summary.json`);
   if (!response.ok) {
     const status = root.querySelector<HTMLElement>(".map-status-text");
-    if (status) status.textContent = app.language === "en" ? "Local map data is not available for this corridor." : "بيانات الخريطة المحلية غير متاحة لهذا المحور.";
+    if (status) status.textContent = app.language === "en" ? "Map data is currently unavailable." : "بيانات الخريطة غير متاحة حاليًا.";
     root.classList.add("runtime-data-error");
     return;
   }
@@ -856,6 +940,7 @@ export async function initSectorApplication(app: TransportApp): Promise<void> {
   setupViewerMeasurementTools(root, app);
 
   const activateStory = (button: HTMLButtonElement) => {
+    root.dataset.activeStory = button.dataset.storyKey || "";
     document.querySelectorAll<HTMLButtonElement>("[data-story-key]").forEach((item) => item.classList.toggle("active", item === button));
     const title = button.dataset.storyTitle || app.title;
     const hero = button.dataset.storyHero || "";
@@ -869,14 +954,42 @@ export async function initSectorApplication(app: TransportApp): Promise<void> {
     const chromeTitle = document.querySelector<HTMLElement>("#story-chrome-title");
     const compareBox = document.querySelector<HTMLElement>("#story-compare");
     const compareMissing = document.querySelector<HTMLElement>("#story-compare-missing");
-    const dataNote = document.querySelector<HTMLElement>("#story-data-note");
+    const isCoastal = dashboardGroup(app) === "international-coastal-road";
+    const corridorName = isCoastal ? "الطريق الساحلي الدولي" : "طريق الصعيد الصحراوي الغربي";
+    const corridorNameEn = isCoastal ? "the International Coastal Road" : "the Western Desert Road";
     if (activeTitle) activeTitle.textContent = title;
-    if (activeSubtitle) activeSubtitle.textContent = app.language === "en" ? `Land development along the Western Desert Road (${title})` : `تطور الأراضي المحيطة بطريق الصعيد الصحراوي الغربي (${title})`;
+    if (activeSubtitle) activeSubtitle.textContent = app.language === "en" ? `Land development along ${corridorNameEn} (${title})` : `تطور الأراضي المحيطة ب${corridorName} (${title})`;
     if (chromeTitle) chromeTitle.textContent = app.language === "en" ? `Land development · ${title}` : `تطور الأراضي · ${title}`;
     if (heroSection && hero) heroSection.style.setProperty("--story-image", `url('${hero}')`);
     if (compareBox) {
       compareBox.style.setProperty("--compare-before", `url('${compareBefore}')`);
       compareBox.style.setProperty("--compare-after", `url('${compareAfter}')`);
+      compareBox.dataset.compareBefore = compareBefore;
+      compareBox.dataset.compareAfter = compareAfter;
+    }
+    const activeEntry = entries.find((e) => e.key === key);
+    const picker = document.querySelector<HTMLSelectElement>("[data-story-comparison-picker]");
+    if (picker && activeEntry) {
+      const pairs = activeEntry.comparisons || [];
+      const swipeTypeLabels: Record<string, { ar: string; en: string }> = {
+        satellite: { ar: "صور القمر الصناعي", en: "Satellite imagery" },
+        "land-cover": { ar: "الغطاء الأرضي", en: "Land cover" },
+        "urban-change": { ar: "التغير العمراني", en: "Urban change" },
+        "services-change": { ar: "تغير الخدمات", en: "Services change" },
+        "agricultural-change": { ar: "التغير الزراعي", en: "Agricultural change" },
+        "industrial-change": { ar: "التغير الصناعي", en: "Industrial change" },
+      };
+      if (pairs.length > 1) {
+        picker.innerHTML = pairs.map((pair, index) => {
+          const localized = swipeTypeLabels[pair.label || ""];
+          const label = pair.title || (localized ? localized[app.language] : (app.language === "en" ? `Change example ${index + 1}` : `مثال تغير ${index + 1}`));
+          return `<option value="${index}" data-before="${esc(pair.before)}" data-after="${esc(pair.after)}">${esc(label)}</option>`;
+        }).join("");
+        picker.selectedIndex = 0;
+        picker.closest<HTMLElement>(".story-comparison-picker")?.removeAttribute("hidden");
+      } else {
+        picker.closest<HTMLElement>(".story-comparison-picker")?.setAttribute("hidden", "true");
+      }
     }
     document.querySelectorAll<HTMLElement>("[data-story-detail]").forEach((chapter) => chapter.classList.toggle("active", chapter.dataset.storyDetail === key));
     document.querySelectorAll<HTMLElement>("[data-story-comparison-set]").forEach((set) => set.classList.toggle("active", set.dataset.storyComparisonSet === key));
@@ -888,8 +1001,26 @@ export async function initSectorApplication(app: TransportApp): Promise<void> {
     compareBox?.toggleAttribute("hidden", !compareBefore);
     compareMissing?.toggleAttribute("hidden", Boolean(compareBefore));
     if (compareMissing && !compareBefore) compareMissing.textContent = app.language === "en" ? "No verified comparison is available." : "لا توجد مقارنة موثقة.";
-    if (dataNote) dataNote.textContent = app.language === "en" ? (sector === "all" ? "All project sectors are displayed from the local database." : `Only verified local data for ${title} is displayed.`) : (sector === "all" ? "يتم عرض جميع قطاعات المشروع من قاعدة البيانات المحلية." : `يتم عرض بيانات ${title} فقط من قاعدة البيانات المحلية.`);
     document.querySelectorAll<HTMLInputElement>(".story-compare input[type='range']").forEach((range) => { range.value = "50"; range.dispatchEvent(new Event("input")); });
+    const storyKpis = document.querySelector<HTMLElement>("#story-kpis");
+    if (storyKpis) {
+      const sectorMetrics = summary.profile?.sectors?.[sector]?.metrics;
+      const values = sectorMetrics ? [
+        sectorMetrics.studyAreaKm2,
+        sectorMetrics.axisLengthKm,
+        sectorMetrics.urbanChangeKm2,
+        sectorMetrics.spatialFeatures || sectorMetrics.featuresCount || 0
+      ] : [
+        summary.metrics.studyAreaKm2,
+        summary.metrics.axisLengthKm,
+        summary.metrics.urbanChangeKm2,
+        (summary.metrics.urbanFeatures || 0) + (summary.metrics.agriculturalFeatures || 0) + (summary.metrics.industrialFeatures || 0)
+      ];
+      storyKpis.querySelectorAll("article").forEach((card, index) => {
+        const strong = card.querySelector("strong");
+        if (strong) strong.textContent = format(Number(values[index] || 0));
+      });
+    }
     document.querySelectorAll<HTMLSelectElement>(".map-sector-select").forEach((sectorSelect) => {
       if (Array.from(sectorSelect.options).some((option) => option.value === sector)) {
         sectorSelect.value = sector;
@@ -907,6 +1038,7 @@ export async function initSectorApplication(app: TransportApp): Promise<void> {
     window.history.replaceState({}, "", url);
   };
   document.querySelectorAll<HTMLButtonElement>("[data-story-key]").forEach((button) => button.addEventListener("click", () => {
+    root.classList.remove("coastal-at-opening");
     activateStory(button);
     document.querySelector<HTMLElement>("#story-intro")?.scrollIntoView({ behavior: "smooth", block: "start" });
   }));
@@ -918,6 +1050,15 @@ export async function initSectorApplication(app: TransportApp): Promise<void> {
   const requestedButton = requestedStory ? document.querySelector<HTMLButtonElement>(`[data-story-key="${requestedStory}"]`) : null;
   const initialStoryButton = requestedButton || document.querySelector<HTMLButtonElement>("[data-story-key].active");
   if (initialStoryButton) activateStory(initialStoryButton);
+  storyControlsReady = true;
+  if (root.matches(".coastal-story")) {
+    if (requestedButton) root.classList.remove("coastal-at-opening");
+    else {
+      const openingUrl = new URL(window.location.href);
+      openingUrl.searchParams.delete("sector");
+      window.history.replaceState({}, "", openingUrl);
+    }
+  }
   document.querySelector<HTMLButtonElement>("[data-story-dashboard]")?.addEventListener("click", (event) => {
     const button = event.currentTarget as HTMLButtonElement;
     document.querySelectorAll<HTMLButtonElement>("[data-story-key]").forEach((item) => item.classList.remove("active"));

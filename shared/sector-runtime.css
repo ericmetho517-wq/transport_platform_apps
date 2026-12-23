@@ -94,6 +94,8 @@ body:has(.sector-app) { margin: 0; background: #f4f2eb; color: #183c31; }
 body.evidence-modal-open { overflow:hidden; }
 .empty-evidence { grid-column: 1/-1; padding: 60px; text-align: center; background: #fff; }
 .story-runtime { background: #fff; color: #173c32; scroll-behavior: smooth; }
+.story-runtime .story-data-note { display:none !important; }
+.story-runtime .map-scale { display:none; }
 .story-app-header { position: sticky; top: 0; z-index: 40; background: #fff; box-shadow: 0 2px 14px #002c2222; }
 .story-identity { min-height: 58px; padding: 8px clamp(16px, 4vw, 68px); display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 1px solid #dbe4e0; }
 .story-identity a { display: grid; color: #123c31; text-decoration: none; }.story-identity a b { color: #006851; font-size: 15px; }.story-identity a span { font-size: 9px; }.story-identity > strong { max-width: 760px; font-size: 13px; text-align: end; }
@@ -106,7 +108,13 @@ body.evidence-modal-open { overflow:hidden; }
 .story-sector-hero div { max-width: 980px; padding: 34px 46px; border: 1px solid #ffffff42; background: #003b2d40; backdrop-filter: blur(2px); }.story-sector-hero span { color: #f4d24d; font-weight: 900; }.story-sector-hero h1 { margin: 16px 0; font-size: clamp(38px, 6vw, 78px); text-shadow: 0 4px 22px #0009; }.story-sector-hero p { font-size: 20px; text-shadow: 0 2px 8px #000; }.story-sector-hero button { margin-top: 20px; padding: 11px 20px; border: 1px solid #fff; background: #003e31a8; color: #fff; cursor: pointer; }
 .story-collection { padding: 72px clamp(20px, 6vw, 90px); background: #003f34; color: #fff; }.story-collection .section-heading span,.story-compare-section .section-heading > span,.story-evidence-section .section-heading > span { color: #f2cf46; font-weight: 900; }.story-collection .section-heading p { color: #c5dcd4; }
 .story-sector-cards { max-width: 1280px; margin: 28px auto 0; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }.story-sector-cards button { position: relative; min-height: 220px; padding: 28px; display: flex; flex-direction: column; align-items: center; justify-content: end; overflow: hidden; border: 1px solid #ffffff28; background: linear-gradient(#00281f28,#001f18d9), var(--card-image), linear-gradient(135deg,#145f4b,#0c3129); background-size: cover; background-position: center; color: #fff; cursor: pointer; }.story-sector-cards button::after { content: ""; position: absolute; inset: 0; border: 0 solid #f2ce45; transition: .18s ease; }.story-sector-cards button:hover::after { border-width: 3px; }.story-sector-cards button span,.story-sector-cards button small { position: relative; z-index: 1; }.story-sector-cards button span { font-size: 26px; font-weight: 900; text-shadow: 0 2px 8px #000; }.story-sector-cards button small { margin-top: 7px; color: #e1eee9; }.story-sector-cards button.data-only { background: linear-gradient(135deg,#075d49,#032e25); }
-.story-chapter { max-width: 1500px; margin: auto; padding: 86px clamp(20px, 5vw, 70px); display: grid; grid-template-columns: minmax(260px,.7fr) minmax(0,1.8fr); gap: 42px; align-items: center; }.story-chapter b { color: #d5a310; font-size: 34px; }.story-chapter h2 { margin: 10px 0; font-size: clamp(30px,3vw,44px); }.story-chapter p { line-height: 1.9; }.story-chapter .gis-map { height: 570px; min-width: 0; border: 5px solid #fff; border-radius: 7px; box-shadow: 0 18px 50px #003f3125; touch-action: pan-y; }.story-data-note { margin-top: 18px; padding: 12px 14px; border-inline-start: 4px solid #e3bd31; background: #edf5f1; color: #365a50; font-size: 12px; }
+.story-chapter { max-width: 1500px; margin: auto; padding: 86px clamp(20px, 5vw, 70px); display: grid; grid-template-columns: minmax(260px,.7fr) minmax(0,1.8fr); gap: 42px; align-items: center; }.story-chapter > div:first-child > b { color: #d5a310; font-size: 34px; }.story-chapter h2 { margin: 10px 0; font-size: clamp(30px,3vw,44px); }.story-chapter p { line-height: 1.9; }.story-chapter .gis-map { height: 570px; min-width: 0; border: 5px solid #fff; border-radius: 7px; box-shadow: 0 18px 50px #003f3125; touch-action: pan-y; }.story-data-note { margin-top: 18px; padding: 12px 14px; border-inline-start: 4px solid #e3bd31; background: #edf5f1; color: #365a50; font-size: 12px; }
+.story-chapter .gis-map b, .story-runtime .gis-map b { font-size: 11px !important; color: #fff; }
+.story-chapter .gis-map .map-key-section > b, .story-runtime .gis-map .map-key-section > b { font-size: 11px !important; color: #f4d889 !important; white-space: nowrap !important; }
+.story-chapter .gis-map .map-key-panel, .story-runtime .gis-map .map-key-panel { scrollbar-width: none !important; -ms-overflow-style: none !important; }
+.story-chapter .gis-map .map-key-panel::-webkit-scrollbar, .story-runtime .gis-map .map-key-panel::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+.story-chapter .gis-map .feature-popup, .story-runtime .gis-map .feature-popup { scrollbar-width: none !important; -ms-overflow-style: none !important; }
+.story-chapter .gis-map .feature-popup::-webkit-scrollbar, .story-runtime .gis-map .feature-popup::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
 .story-kpis { margin-top: 22px; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }.story-kpis article { padding: 13px 11px; border: 1px solid #d7e4df; border-radius: 6px; background: #fff; box-shadow: 0 6px 18px #003f3110; }.story-kpis span { display:block; color:#658077; font-size:10px; }.story-kpis strong { display:block; margin-top:5px; color:#006851; font-size:23px; }.story-kpis small { color:#9aaba5; font-size:9px; }
 .story-compare-section, .story-evidence-section { padding: 78px clamp(20px, 7vw, 100px); background: #004d3c; color: #fff; scroll-margin-top: 170px; }.story-evidence-section { background: #f5f6f2; color: #173c32; }.story-compare-section .section-heading,.story-evidence-section .section-heading { max-width: 1100px; margin-inline: auto; }.story-compare-section .section-heading p { color: #d4e4de; }.story-evidence-section .section-heading p { color: #657970; }
 .story-compare { position:relative; width:100%; max-width:1034px; aspect-ratio:1034/642; margin:24px auto 0; overflow:hidden; border:4px solid #fff; background:#173b30; box-shadow:0 18px 45px #00251d80; image-rendering:auto; }.story-compare[hidden] { display:none; }.story-compare .compare-before { position:absolute; inset:0; background-image:var(--compare-before); background-size:contain; background-position:center; background-repeat:no-repeat; }.story-compare .compare-after { position:absolute; inset:0 auto 0 0; width:50%; overflow:hidden; border-inline-end:3px solid #00654d; }.compare-after-image { position:absolute; inset:0 auto 0 0; height:100%; background-image:var(--compare-after); background-size:contain; background-position:center; background-repeat:no-repeat; }.story-compare .compare-before > span,.story-compare .compare-after > span { position:absolute; top:14px; z-index:2; padding:7px 12px; border-radius:3px; background:#001f19e8; color:#fff; font-weight:900; }.story-compare .compare-before > span { inset-inline-end:14px; }.story-compare .compare-after > span { inset-inline-start:14px; }.story-compare > i { position:absolute; left:50%; top:50%; translate:-50% -50%; z-index:3; display:grid; place-items:center; width:50px; height:50px; border:4px solid #fff; border-radius:50%; background:#00654d; color:#fff; box-shadow:0 5px 16px #0007; font-style:normal; }.story-compare input { position:absolute; inset:0; z-index:4; width:100%; height:100%; opacity:0; cursor:ew-resize; }.story-compare-missing { max-width:900px; margin:24px auto 0; padding:44px; border:1px dashed #d8c763; background:#003a2e; color:#f3eecb; text-align:center; line-height:1.8; }.story-compare-missing[hidden] { display:none; }
@@ -130,6 +138,17 @@ body.evidence-modal-open { overflow:hidden; }
 .story-detailed-compare-card { min-width:0; }
 .story-detailed-compare-card h3 { max-width:1034px; margin:0 auto 14px; color:#fff; font-size:clamp(17px,2vw,24px); }
 .story-report-swipe { margin-top:0; background:#092d25; }
+.coastal-opening{display:none;min-height:calc(100svh - 70px);padding:clamp(28px,6vw,90px);background:#eef3ed;color:#123f36;grid-template-columns:minmax(0,1fr) minmax(320px,1fr);gap:clamp(30px,6vw,90px);align-items:center}
+.coastal-opening-copy>span{color:#647b5e;font-weight:800;letter-spacing:.08em}.coastal-opening h1{font-size:clamp(36px,5vw,72px);line-height:1.3;margin:18px 0}.coastal-opening p{font-size:18px;line-height:1.9;max-width:540px}.coastal-opening a{display:inline-block;color:#075f49;font-weight:800;padding-block:18px;text-underline-offset:8px}
+.coastal-sector-list{display:grid;gap:0;border-block:1px solid #b8cbbc}.coastal-sector-list button{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:16px;padding:22px 12px;border:0;border-bottom:1px solid #cbd8cc;background:transparent;text-align:start;color:#163e33;cursor:pointer;font:inherit;transition:background .2s, padding .2s}.coastal-sector-list button:last-child{border-bottom:0}.coastal-sector-list button>span{color:#71846b;font-size:12px}.coastal-sector-list strong{font-size:21px}.coastal-sector-list small{color:#426b5a}.coastal-sector-list button:hover,.coastal-sector-list button:focus-visible{background:#dce8dc;padding-inline:20px;outline:2px solid #26775b;outline-offset:-2px}
+.coastal-opening{display:none;grid-template-columns:1fr;gap:32px;align-content:start;background:linear-gradient(135deg,#072d37,#063d36);padding:clamp(28px,4vw,64px) clamp(20px,5vw,80px);color:#fff}
+.coastal-opening-copy{max-width:950px;border-inline-start:3px solid #d0b55a;padding-inline-start:26px}.coastal-opening-copy>span{color:#dbc985;letter-spacing:.04em}.coastal-opening h1{font-size:clamp(32px,3.8vw,58px);margin:10px 0 14px;line-height:1.25}.coastal-opening p{font-size:17px;max-width:800px;color:#d1e3df;margin:0;line-height:1.8}
+.coastal-sector-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;border:0}.coastal-sector-list button{position:relative;min-height:205px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:9px;padding:24px;border:1px solid #ffffff32!important;background-image:linear-gradient(0deg,#032a2bf5,#032a2b18),var(--sector-cover);background-size:cover;background-position:center;isolation:isolate;color:#fff;box-shadow:0 8px 22px #001c2926;overflow:hidden;transition:transform .2s,border-color .2s}.coastal-sector-list button>span{color:#e2d6ac;font-size:11px;letter-spacing:.09em;margin-bottom:auto}.coastal-sector-list strong{font-size:27px;line-height:1.3}.coastal-sector-list small{color:#e2ece7;font-size:12px}.coastal-sector-list button:hover,.coastal-sector-list button:focus-visible{background-image:linear-gradient(0deg,#032a2bf5,#032a2b44),var(--sector-cover);background-color:#063d36;padding:24px;transform:translateY(-4px);outline:2px solid #d5be70;outline-offset:3px}
+@media(max-width:1100px){.coastal-sector-list{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:760px){.coastal-opening{gap:26px}.coastal-opening-copy{padding-inline-start:18px}.coastal-opening h1{font-size:34px}.coastal-sector-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.coastal-sector-list button,.coastal-sector-list button:hover,.coastal-sector-list button:focus-visible{padding:17px;min-height:185px;gap:8px}.coastal-sector-list strong{font-size:23px}.coastal-sector-list small{font-size:11px}}@media(max-width:380px){.coastal-sector-list{grid-template-columns:1fr}}
+.coastal-sector-list{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch}.coastal-sector-list button{flex:0 0 calc((100% - 54px)/4);min-width:0;box-sizing:border-box}
+@media(max-width:1100px){.coastal-sector-list button{flex-basis:calc((100% - 36px)/3)}}@media(max-width:760px){.coastal-sector-list button{flex-basis:calc((100% - 12px)/2)}}@media(max-width:380px){.coastal-sector-list button{flex-basis:100%}}
+.coastal-at-opening .coastal-opening{display:grid}.coastal-at-opening .story-content,.coastal-at-opening .story-dashboard-view,.coastal-at-opening .story-sector-tabs,.coastal-at-opening .story-chapter-tabs{display:none!important}
+.story-compare.story-report-swipe { border:0; box-shadow:none; }
 .story-report-swipe .compare-before,.story-report-swipe .compare-after-image { background-color:#092d25; }
 .story-stacked-comparisons { width:min(1120px,100%); margin:44px auto 0; display:grid; gap:64px; }
 .story-stacked-comparison { min-width:0; padding-bottom:58px; border-bottom:1px solid #ffffff30; }
@@ -241,9 +260,12 @@ body.evidence-modal-open { overflow:hidden; }
 .story-media-grid figure{grid-template-rows:minmax(0,1fr) auto}
 .story-media-grid figcaption{width:100%;box-sizing:border-box;justify-content:center;text-align:center}
 .arcgis-reference-story .story-route-overview{border-top:1px solid #ffffff33}
-.story-runtime .story-map-layer-panel{position:absolute;z-index:7;top:52px;inset-inline-end:10px;width:min(260px,calc(100% - 20px));border:1px solid #ffffff44;border-radius:9px;background:#082b3eed;color:#fff;box-shadow:0 8px 24px #001e2b55;overflow:hidden}
+details.story-map-layer-panel:not([open]){overflow:hidden!important}
+.story-runtime .story-map-layer-panel{position:absolute;z-index:7;top:52px;inset-inline-end:10px;width:min(260px,calc(100% - 20px));border:1px solid #ffffff44;border-radius:9px;background:#082b3eed;color:#fff;box-shadow:0 8px 24px #001e2b55;overflow:hidden;scrollbar-width:none!important;-ms-overflow-style:none!important}
+.story-runtime .story-map-layer-panel::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
 .story-runtime .story-map-layer-panel summary{padding:9px 13px;cursor:pointer;font-size:12px;font-weight:700;list-style-position:inside}
-.story-runtime .story-map-layer-panel .map-layer-toggles{position:static;display:grid;max-width:none;max-height:min(52vh,360px);overflow:auto;padding:7px;box-shadow:none}
+.story-runtime .story-map-layer-panel .map-layer-toggles{position:static;display:grid;max-width:none;max-height:min(52vh,360px);overflow-y:auto;overflow-x:hidden;padding:7px;box-shadow:none;scrollbar-width:none!important;-ms-overflow-style:none!important}
+.story-runtime .story-map-layer-panel .map-layer-toggles::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
 .story-runtime .story-map-layer-panel .map-layer-toggles button{font-size:11px;min-height:28px}
 .story-runtime .gis-map .map-study path{fill:#ffd15029;stroke:#efcb49;stroke-width:2.4;filter:drop-shadow(0 0 2px #003d30)}
 .story-map-compare .story-map-layer-panel{display:none}
@@ -327,3 +349,218 @@ body.evidence-modal-open { overflow:hidden; }
 /* Portal cards are centered as a library collection; text inside each card
    still follows the active Arabic/English writing direction. */
 .gallery-runtime .application-gallery-grid--single{justify-content:center!important;margin-inline:auto!important}.gallery-runtime[dir="rtl"] .application-gallery-grid--single{justify-content:center!important;margin-inline:auto!important}.gallery-runtime .application-library-group:has(.application-gallery-grid--single) .application-gallery-grid{justify-content:center!important;margin-inline:auto!important}
+
+/* International Coastal Road - Vertical stacking of maps matching Ismailia StoryMap */
+.story-runtime[data-sector-group="international-coastal-road"] .story-details {
+  background: #f6f7f3 !important;
+  color: #173c32 !important;
+}
+.story-runtime[data-sector-group="international-coastal-road"] .story-place {
+  background: transparent !important;
+  color: #173c32 !important;
+}
+.story-runtime[data-sector-group="international-coastal-road"] .story-place-copy h3 {
+  color: #17483a !important;
+}
+.story-runtime[data-sector-group="international-coastal-road"] .story-place-copy p {
+  color: #5b756c !important;
+}
+.story-runtime[data-sector-group="international-coastal-road"] .story-media-category h4 {
+  position: sticky !important;
+  top: 164px !important;
+  z-index: 5 !important;
+  min-width: 170px !important;
+  width: max-content !important;
+  max-width: min(360px, 80%) !important;
+  margin: 0 0 18px auto !important;
+  padding: 12px 18px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  direction: rtl !important;
+  border-bottom: 2px solid #078874 !important;
+  border-radius: 0 0 8px 8px !important;
+  background: #f6f7f3ee !important;
+  backdrop-filter: blur(12px) !important;
+  color: #17483a !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+}
+.story-runtime[data-sector-group="international-coastal-road"] .story-media-category h4 span {
+  min-width: 30px !important;
+  padding: 4px 9px !important;
+  border-radius: 999px !important;
+  background: #078874 !important;
+  color: #fff !important;
+  font-size: 11px !important;
+  text-align: center !important;
+}
+.story-runtime[data-sector-group="international-coastal-road"] .story-media-grid,
+.story-runtime[data-sector-group="international-coastal-road"] .story-media-category .story-media-grid,
+.story-runtime[data-sector-group="international-coastal-road"] .story-media-category[data-media-kind="map"] .story-media-grid,
+.story-runtime[data-sector-group="international-coastal-road"] .story-media-category[data-media-kind="dashboard"] .story-media-grid,
+.story-runtime[data-sector-group="international-coastal-road"] .story-media-category[data-media-kind="evidence"] .story-media-grid {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  max-width: 1140px !important;
+  margin: auto !important;
+  gap: 8vh !important;
+}
+.story-runtime[data-sector-group="international-coastal-road"] .story-media-grid figure {
+  position: relative !important;
+  min-height: min(78vh, 780px) !important;
+  margin: 0 0 40px 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  overflow: hidden !important;
+  border: 1px solid #d4ded9 !important;
+  border-radius: 16px !important;
+  background: #e8eeeb !important;
+  box-shadow: 0 18px 52px rgba(0, 63, 49, 0.12) !important;
+  opacity: 1 !important;
+  transform: none !important;
+  scroll-margin-top: 220px !important;
+}
+.story-runtime[data-sector-group="international-coastal-road"] .story-media-grid a {
+  width: 100% !important;
+  height: 100% !important;
+  display: grid !important;
+  place-items: center !important;
+  position: relative !important;
+  background: #e9efec !important;
+  cursor: zoom-in !important;
+}
+.story-runtime[data-sector-group="international-coastal-road"] .story-media-grid a::after {
+  content: "⌕" !important;
+  position: absolute !important;
+  inset: auto auto 14px 14px !important;
+  width: 38px !important;
+  height: 38px !important;
+  display: grid !important;
+  place-items: center !important;
+  border-radius: 50% !important;
+  background: #003b30dd !important;
+  color: #fff !important;
+  font-size: 21px !important;
+}
+.story-runtime[data-sector-group="international-coastal-road"] .story-media-grid img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 78vh !important;
+  object-fit: contain !important;
+}
+.story-runtime[data-sector-group="international-coastal-road"] .story-media-grid figcaption {
+  padding: 14px 16px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  gap: 14px !important;
+  color: #627970 !important;
+  font-size: 11px !important;
+}
+.story-runtime[data-sector-group="international-coastal-road"] .story-media-grid figcaption b {
+  color: #17483a !important;
+}
+
+/* Sector navigation reads as a set of destinations, not small utility links. */
+.story-runtime .story-kpis {
+  gap: 14px;
+  margin-top: 26px;
+}
+.story-runtime .story-kpis article {
+  container-type: inline-size;
+  min-width: 0;
+  padding: 20px 18px 18px;
+  border: 1px solid #d0dfd7;
+  border-top: 3px solid #b7cbbd;
+  border-radius: 8px;
+  text-align: start;
+}
+.story-runtime .story-kpis span {
+  color: #38594f;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.story-runtime .story-kpis strong {
+  display: block;
+  margin: 12px 0 6px;
+  color: #064c3c;
+  font-size: clamp(22px, 14cqi, 40px);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+  letter-spacing: 0;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  unicode-bidi: isolate;
+}
+.story-runtime .story-kpis small {
+  display: block;
+  color: #48665b;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+@media(max-width:620px) {
+  .story-runtime .story-kpis { gap: 10px; }
+  .story-runtime .story-kpis article { padding: 17px 13px; }
+  .story-runtime .story-kpis strong { font-size: clamp(22px, 14cqi, 36px); }
+}
+@media(max-width:420px) {
+  .story-runtime .story-kpis { grid-template-columns: 1fr; }
+  .story-runtime .story-kpis strong { font-size: clamp(30px, 12cqi, 38px); }
+}
+.coastal-story .story-sector-tabs {
+  min-width: 0;
+  min-height: 78px;
+  padding: 12px 20px;
+  gap: 10px;
+  justify-content: safe center;
+  flex-wrap: nowrap;
+  background: #f4f7f3;
+  border-bottom: 1px solid #d9e3dc;
+  scroll-padding-inline: 20px;
+  scrollbar-color: #9bb8a9 transparent;
+}
+.coastal-story .story-sector-tabs button {
+  position: relative;
+  flex: 0 0 auto;
+  min-height: 50px;
+  min-width: 96px;
+  padding: 11px 23px;
+  border: 1px solid #cfddd3;
+  border-radius: 8px;
+  background: #fff;
+  color: #284f46;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.4;
+  white-space: nowrap;
+  box-shadow: 0 2px 3px #063e3510;
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+.coastal-story .story-sector-tabs button:hover {
+  color: #064b3c;
+  border-color: #71a28b;
+  background: #e9f1eb;
+}
+.coastal-story .story-sector-tabs button.active {
+  border-color: #073f38;
+  background: #073f38;
+  color: #fff;
+  box-shadow: inset 0 -3px 0 #d4bc70, 0 3px 8px #063e3526;
+}
+.coastal-story .story-sector-tabs button:focus-visible {
+  outline: 3px solid #c5a447;
+  outline-offset: 2px;
+}
+@media(max-width:1050px) {
+  .coastal-story .story-sector-tabs { justify-content: flex-start; }
+}
+@media(max-width:620px) {
+  .coastal-story .story-sector-tabs { min-height: 72px; padding: 10px 14px; gap: 8px; }
+  .coastal-story .story-sector-tabs button { min-height: 48px; min-width: 92px; padding: 10px 19px; font-size: 16px; }
+}
+

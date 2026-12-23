@@ -14,7 +14,7 @@ body:has(.interactive-dashboard) { margin: 0; padding: 0; min-height: 100vh; bac
 .dashboard-sector-filter select { min-width:130px; padding:5px 8px; border:1px solid #9fc9e7; border-radius:5px; background:#fff; color:#123b5e; font-weight:800; }
 .dashboard-landuse-filter { display:flex; align-items:center; gap:8px; min-height:40px; padding:5px 10px; border:1px solid #42a5f5; border-radius:9px; background:linear-gradient(135deg,#064b78,#063052); color:#fff; font-size:12px; font-weight:800; box-shadow:0 0 0 1px #42a5f522, 0 4px 12px #0004; }
 .dashboard-landuse-filter select { min-width:168px; min-height:30px; padding:5px 28px 5px 9px; border:2px solid #8fd3ff; border-radius:6px; background:#fff; color:#123b5e; font-weight:800; }
-.interactive-dashboard:not([data-dashboard-group="western-upper-egypt"]) .dashboard-sector-filter { display:none !important; }
+.interactive-dashboard:not([data-dashboard-group="western-upper-egypt"]):not([data-dashboard-group="international-coastal-road"]) .dashboard-sector-filter { display:none !important; }
 .interactive-dashboard .map-sector-filter { display:none !important; }
 .dash-actions button { padding: 8px 11px; border: 1px solid #555; border-radius: 4px; background: #333; color: #fff; cursor: pointer; }
 .dash-actions button:hover { border-color: #ffc126; color: #ffc126; }
@@ -77,27 +77,26 @@ body:has(.interactive-dashboard) { margin: 0; padding: 0; min-height: 100vh; bac
 .gis-map svg { display: block; width: 100%; height: 100%; min-height: 300px; touch-action: none; cursor: grab; shape-rendering: optimizeSpeed; }
 .gis-map svg:active { cursor: grabbing; }
 .map-viewport { transform-box: view-box; transform-origin: 0 0; will-change: transform; }
-.map-content { contain: paint; }
-.satellite-tile { opacity: 1; filter: saturate(1.12) contrast(1.08) brightness(.92); }
-.map-content path { cursor: pointer; paint-order: stroke fill markers; }
+.map-content { contain: style; }
+.satellite-tile { opacity: 1; }
+.map-content path { cursor: pointer; paint-order: stroke fill markers; stroke-linejoin: round; stroke-linecap: round; }
+.map-content path[data-geometry="Polygon"], .map-content path[data-geometry="MultiPolygon"] { vector-effect:non-scaling-stroke; stroke-linejoin:miter; }
 .map-content path[data-geometry="LineString"], .map-content path[data-geometry="MultiLineString"] { fill:none !important; }
 .gis-map.map-interacting .map-content {
-  /* Keep every feature visible while panning. Disabling hit-testing on the
-     parent group is cheap and prevents hover/popup work during a real drag. */
   pointer-events:none !important;
 }
-/* During a drag, strip the costly visual effects until the pointer is
-   released. The geometry stays visible; the temporary preview in the runtime
-   is used for dense maps, while this keeps the initial few drag frames light. */
-.gis-map.map-interacting .satellite-tile,
-.gis-map.map-interacting .map-study path,
-.gis-map.map-interacting .map-axis path,
-.gis-map.map-interacting .map-content path.change-match { filter:none !important; }
-.gis-map.map-interacting .map-content path { shape-rendering:optimizeSpeed; }
+.gis-map.map-interacting * {
+  animation:none !important;
+}
+.gis-map.map-interacting path,
+.gis-map.map-interacting .satellite-tile {
+  filter:none !important;
+  shape-rendering:optimizeSpeed !important;
+}
 .map-drag-preview { pointer-events:none; image-rendering:auto; }
 .map-content path[hidden] { display: none; }
 .map-content .change-hidden { display: none; }
-.map-content path.change-match { opacity:1; stroke-width:2.4!important; filter:brightness(1.18) drop-shadow(0 0 2px #fff7); }
+.map-content path.change-match { opacity:1; }
 .map-content path:not([data-aggregate="true"]):hover,.map-content path:not([data-aggregate="true"]):focus { filter: brightness(1.35) drop-shadow(0 0 3px #fff); opacity: 1; outline:none; }
 .map-content path.feature-selected { stroke: #fff200 !important; stroke-width: 2.5px !important; stroke-opacity: 1 !important; filter: brightness(1.4) drop-shadow(0 0 6px #fff200) !important; vector-effect: non-scaling-stroke; }
 .map-content path.map-feature-hover { display:block; fill:#fff2002e !important; stroke:#fff200 !important; stroke-width:2px !important; stroke-opacity:1 !important; filter:brightness(1.18) drop-shadow(0 0 4px #fff200) !important; pointer-events:none !important; }
@@ -105,8 +104,8 @@ body:has(.interactive-dashboard) { margin: 0; padding: 0; min-height: 100vh; bac
 .map-content path.map-feature-hover[hidden] { display:none; }
 .map-content path.map-feature-selection { display:block; fill:#fff20038 !important; stroke:#fff200 !important; stroke-width:3px !important; stroke-opacity:1 !important; filter:drop-shadow(0 0 5px #fff200) !important; pointer-events:none !important; }
 .map-content path.map-feature-selection[hidden] { display:none; }
-.map-study path { fill: #00c8ff18; stroke: #fff; stroke-width: 4; filter: drop-shadow(0 0 3px #007acb); }
-.map-axis path { fill: none; stroke: #e60000; stroke-width: 5.5; stroke-linecap: round; stroke-linejoin:round; filter: drop-shadow(0 0 2px #fff8); }
+.map-study path { fill: #00c8ff18; stroke: #fff; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.map-axis path { fill: none; stroke: #e60000; stroke-width: 3.5px; stroke-linecap: round; stroke-linejoin:round; vector-effect: non-scaling-stroke; }
 .map-urban path { fill: #f6a900e8; stroke: #ffe47d; stroke-width: .75; }
 .map-agricultural path { fill: #16c51be8; stroke: #d9ff9b; stroke-width: .75; }
 .map-industrial path { fill: #9800c7e8; stroke: #f2c7ff; stroke-width: .75; }
@@ -147,26 +146,36 @@ body:has(.interactive-dashboard) { margin: 0; padding: 0; min-height: 100vh; bac
 .map-change-filter select { min-width:120px; padding:5px 24px 5px 8px; border:1px solid #ffffff55; border-radius:5px; background:#fff; color:#082d4f; font-weight:700; }
 .interactive-dashboard .map-status, .interactive-dashboard .map-scale, .interactive-dashboard .map-wheel-hint,
 .interactive-dashboard .temporal-map .map-status,
-.interactive-dashboard .map-layer-toggles { display:none !important; }
+.interactive-dashboard .gis-map > .map-layer-toggles { display:none !important; }
 /* Compact map key: closed by default and expanded only when the reader asks. */
-.map-key-panel { position:absolute; z-index:8; bottom:8px; width:min(190px,calc(50% - 14px)); max-height:52%; overflow:auto; border:1px solid #ffffff44; border-radius:7px; background:#061b2bf2; color:#fff; box-shadow:0 4px 13px #0008; font-size:9px; direction:rtl; scrollbar-width:thin; }
+details.map-key-panel:not([open]) { overflow: hidden !important; max-height: none !important; }
+details.map-key-panel[open] { overflow-y: auto !important; max-height: 80% !important; }
+.map-key-panel { position:absolute; z-index:25; bottom:8px; width:min(230px,calc(50% - 14px)); max-height:80%; overflow-y:auto; overflow-x:hidden; border:1px solid #ffffff44; border-radius:7px; background:#061b2bf5; color:#fff; box-shadow:0 4px 15px #000a; font-size:10px; direction:rtl; scrollbar-width:thin; }
+.map-key-panel::-webkit-scrollbar { width:4px; }
+.map-key-panel::-webkit-scrollbar-thumb { background:#ffffff33; border-radius:2px; }
 .map-key-layers { inset-inline-end:8px; }
 .map-key-categories { inset-inline-start:8px; }
-.map-key-panel summary { padding:5px 7px; cursor:pointer; font-size:11px; font-weight:800; line-height:1.15; list-style-position:inside; }
+.map-key-panel summary { padding:6px 10px; cursor:pointer; font-size:11px; font-weight:800; line-height:1.2; list-style-position:inside; user-select:none; }
 .map-key-panel[open] summary { border-bottom:1px solid #ffffff22; }
-.interactive-dashboard .map-key-panel .map-layer-toggles { position:static; display:grid !important; max-width:none; padding:4px; gap:2px; }
-.map-key-panel .map-layer-toggles button { grid-template-columns:12px minmax(0,1fr); gap:6px; min-height:25px; padding:3px 6px; font-size:10px; line-height:1.1; box-shadow:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.map-key-panel .map-layer-toggles,
+.interactive-dashboard .map-key-panel .map-layer-toggles,
+.temporal-map .map-key-panel .map-layer-toggles { position:static !important; display:grid !important; max-width:none !important; padding:4px !important; gap:2px !important; visibility:visible !important; opacity:1 !important; }
+.map-key-panel .map-layer-toggles button { grid-template-columns:12px minmax(0,1fr) auto; gap:6px; min-height:25px; padding:3px 6px; font-size:10px; line-height:1.1; box-shadow:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; cursor:pointer; background:#0f293e; border:1px solid #ffffff25; border-radius:4px; color:#fff; }
+.map-key-panel .map-layer-toggles button:hover { background:#163b58; border-color:#ffffff55; }
 .map-key-panel .map-layer-toggles button::after { content:"✓"; display:grid; place-items:center; width:14px; height:14px; border-radius:3px; background:#f1ae62; color:#07223a; font-size:10px; font-weight:900; }
+.map-key-panel .map-layer-toggles button:not(.active) { opacity:.5; text-decoration:line-through; background:#07141f; }
 .map-key-panel .map-layer-toggles button:not(.active)::after { content:""; opacity:.35; }
 .map-key-panel .map-layer-toggles button i { width:11px; height:4px; border-radius:99px; }
 .map-key-panel .map-layer-toggles button b { display:none; }
-.map-key-section { padding:4px; border-top:1px solid #ffffff22; }
-.map-key-section > b { display:block; margin-bottom:2px; color:#f4d889; font-size:8px; }
-.map-key-landuse,.map-key-statuses { display:flex; flex-wrap:wrap; gap:3px 4px; }
-.map-key-landuse span,.map-key-status { display:inline-flex; align-items:center; gap:3px; max-width:100%; padding:2px 3px; border:1px solid #ffffff25; border-radius:99px; color:#f5f5f5; font-size:7px; line-height:1.1; white-space:nowrap; }
-.map-key-landuse span::before { content:""; width:6px; height:6px; flex:0 0 auto; border:1px solid #fff9; border-radius:2px; background:var(--swatch); }
-.map-key-status::before { content:""; width:6px; height:6px; border-radius:50%; background:#ff9d00; }
-.map-key-status.unchanged::before { background:#aeb7be; }
+.map-key-section { padding:6px 5px; border-top:1px solid #ffffff22; }
+.map-key-section > b { display:block !important; margin-bottom:4px !important; color:#f4d889 !important; font-size:11px !important; font-weight:800 !important; line-height:1.25 !important; white-space:nowrap !important; }
+.map-key-landuse,.map-key-statuses { display:flex; flex-wrap:wrap; gap:4px 5px; }
+.map-key-landuse .category-pill,.map-key-statuses .category-pill { display:inline-flex !important; align-items:center !important; gap:4px !important; max-width:100% !important; padding:3px 7px !important; border:1px solid #ffffff25 !important; border-radius:99px !important; background:#0f293e !important; color:#f5f5f5 !important; font-size:10px !important; line-height:1.15 !important; white-space:nowrap !important; cursor:pointer !important; transition:all .15s ease !important; }
+.map-key-landuse .category-pill:hover,.map-key-statuses .category-pill:hover { background:#194060 !important; border-color:#ffffff66 !important; }
+.map-key-landuse .category-pill:not(.active),.map-key-statuses .category-pill:not(.active) { opacity:.45 !important; text-decoration:line-through !important; background:#07141f !important; }
+.map-key-landuse .category-pill i { width:8px; height:8px; flex:0 0 auto; border:1px solid #fff9; border-radius:2px; background:var(--swatch); }
+.map-key-statuses .category-pill i { width:8px; height:8px; border-radius:50%; background:#ff9d00; flex:0 0 auto; }
+.map-key-statuses .category-pill.unchanged i { background:#aeb7be; }
 .map-layer-toggles[hidden] { display:none !important; }
 .interactive-dashboard[data-dashboard-group="ismailia"] .map-layer-toggles {
   display:grid !important; position:absolute; z-index:5; top:10px; inset-inline-end:10px;
@@ -286,14 +295,15 @@ body:has(.interactive-dashboard) { margin: 0; padding: 0; min-height: 100vh; bac
 .map-controls button:hover { background: #168de2; color: #fff; }
 .map-wheel-hint { position: absolute; z-index: 3; top: 10px; left: 50%; translate: -50% 0; padding: 6px 10px; border: 1px solid #ffffff38; border-radius: 5px; background: #061b2bd9; color: #fff; font-size: 9px; pointer-events: none; opacity: .86; }
 .map-scale { position: absolute; z-index: 3; bottom: 7px; inset-inline-start: 8px; padding: 5px 8px; border-radius:5px; background: #061b2bd9; color: #fff; font-size: 9px; }
-.feature-popup { position: absolute; z-index: 99; width: min(210px, calc(100% - 16px)); max-height: 170px; overflow: auto; padding: 7px 10px; border: 1px solid #ffc126; border-radius: 8px; background: rgba(7, 25, 40, 0.96); backdrop-filter: blur(6px); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 10px rgba(255, 193, 38, 0.25); color: #fff; font-size: 11px; }
-.feature-popup > button { display: block; position: absolute; inset: 4px 5px auto auto; width: 18px; height: 18px; padding: 0; border: 0; border-radius: 50%; background: #ffc126; color: #122235; font-weight: 900; line-height: 18px; cursor: pointer; }
+.feature-popup { position: absolute; z-index: 99; width: min(260px, calc(100% - 16px)); max-height: 240px; overflow-y: auto; overflow-x: hidden; scrollbar-width: none !important; -ms-overflow-style: none !important; padding: 8px 12px; border: 1px solid #ffc126; border-radius: 8px; background: rgba(7, 25, 40, 0.96); backdrop-filter: blur(6px); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 10px rgba(255, 193, 38, 0.25); color: #fff; font-size: 11px !important; direction: rtl; }
+.feature-popup::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+.feature-popup > button { display: block; position: absolute; inset: 5px 6px auto auto; width: 18px; height: 18px; padding: 0; border: 0; border-radius: 50%; background: #ffc126; color: #122235; font-weight: 900; line-height: 18px; cursor: pointer; }
 .feature-popup > button:hover { color: #fff; }
-.feature-popup strong { display: block; margin-bottom: 4px; padding: 0 22px 3px 0; color: #ffc126; font-size: 12px; border-bottom: 1px dashed #ffc12666; }
-.feature-popup p { margin: 0; padding: 4px 0; display: grid; grid-template-columns: minmax(72px,.85fr) 1.15fr; gap: 6px; border-top: 1px solid #ffffff24; font-size: 10px; }
-.feature-popup p span { color: #b0c4de; font-weight: 700; }
-.feature-popup p b { color: #ffffff; font-weight: 800; overflow-wrap: anywhere; }
-.feature-popup .popup-layer { display: block; color: #45c51a; border: 0; font-size: 11px; font-weight: 800; }
+.feature-popup strong { display: block; margin-bottom: 4px; padding: 0 22px 3px 0; color: #ffc126; font-size: 12px !important; font-weight: 800; border-bottom: 1px dashed #ffc12666; }
+.feature-popup p { margin: 0; padding: 4px 0; display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: baseline; border-top: 1px solid #ffffff24; font-size: 11px !important; }
+.feature-popup p span { color: #b0c4de; font-weight: 700; white-space: nowrap; font-size: 11px !important; }
+.feature-popup p b { color: #ffffff !important; font-size: 11px !important; font-weight: 800 !important; word-break: normal !important; overflow-wrap: break-word !important; white-space: normal !important; line-height: 1.35 !important; }
+.feature-popup .popup-layer { display: block; color: #45c51a; border: 0; font-size: 11px !important; font-weight: 800; padding: 0 0 4px 0; }
 .english-ui { direction:ltr; }
 .english-ui .price-column,.english-ui .price-workspace,.english-ui .land-left,.english-ui .land-center,.english-ui .land-right,.english-ui .agriculture-side,.english-ui .agriculture-center,.english-ui .agriculture-right { direction:ltr; }
 .english-ui .interactive-head,.english-ui .dashboard-kpis,.english-ui .card-title,.english-ui .feature-popup { text-align:left; }
@@ -360,15 +370,14 @@ body:has(.interactive-dashboard) { margin: 0; padding: 0; min-height: 100vh; bac
 .temporal-map .temporal-year small { padding:3px 7px; border-radius:10px; background:#0d68ad; color:#dff3ff; font-size:8px; font-weight:700; }
 .temporal-map .map-wheel-hint { display: none !important; }
 .temporal-map .map-status { display:flex!important; top:auto; bottom:8px; inset-inline-end:8px; max-width:45%; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
-.temporal-map .map-layer-toggles { display:grid!important; top:94px; inset-inline-end:8px; max-width:180px; }
-.temporal-map .map-layer-toggles button { padding:4px 6px; font-size:8px; }
-.temporal-map .map-key-panel { width:min(196px,calc(50% - 14px)); }
-.temporal-map .map-key-panel .map-layer-toggles { padding:2px; gap:1px; }
+.temporal-map .gis-map > .map-layer-toggles { display:none !important; }
+.temporal-map .map-key-panel { width:min(220px,calc(50% - 14px)); max-height:80%; }
+.temporal-map .map-key-panel .map-layer-toggles { padding:2px; gap:1px; display:grid !important; }
 .temporal-map .map-key-panel .map-layer-toggles button { min-height:24px; grid-template-columns:12px minmax(0,1fr); padding:3px 6px; font-size:9px; line-height:1.1; }
 .temporal-map .map-key-panel .map-layer-toggles button i { width:11px; height:4px; border-radius:99px; }
 .interactive-dashboard[data-dashboard-group="ismailia"] .temporal-map .map-layer-toggles { display:grid !important; width:min(285px,calc(100% - 20px)); max-width:none; top:10px; inset-inline-end:10px; padding:9px; gap:5px; }
 .interactive-dashboard[data-dashboard-group="ismailia"] .temporal-map .map-layer-toggles button { min-height:28px; padding:6px 8px; font-size:11px; }
-.interactive-dashboard .map-layer-toggles { display:none !important; }
+.interactive-dashboard .gis-map > .map-layer-toggles { display:none !important; }
 .ismailia-temporal-map-pair .landuse-legend { display:none !important; }
 .ismailia-temporal-map-pair .gis-map { min-height: 320px; overflow:hidden; }
 .interactive-dashboard[data-dashboard-group="ismailia"] .temporal-map-pair .landuse-legend { display:none !important; }
@@ -390,20 +399,17 @@ body:has(.interactive-dashboard) { margin: 0; padding: 0; min-height: 100vh; bac
 .comparison-row i:hover, .comparison-row i.active { filter:brightness(1.16); box-shadow:inset 0 0 0 2px #fff; }
 /* Unified orange visual identity for dashboard controls and map symbology. */
 .interactive-dashboard .dashboard-kpis article.blue { background:#f28a00; color:#111; }
-.interactive-dashboard .map-study path { stroke:#ffb21a; filter:drop-shadow(0 0 3px #f28a00); }
-.interactive-dashboard[data-dashboard-group="ismailia"] .map-study path { fill:transparent; stroke:#303030; stroke-width:1.2; filter:none; }
+.interactive-dashboard .map-study path { stroke:#ffb21a; stroke-width:1.5px; vector-effect:non-scaling-stroke; filter:none; }
+.interactive-dashboard[data-dashboard-group="ismailia"] .map-study path { fill:transparent; stroke:#303030; stroke-width:1.2px; vector-effect:non-scaling-stroke; filter:none; }
 .interactive-dashboard .map-study path.sector-highlight {
-  stroke:#fff200;
-  stroke-width:7;
-  vector-effect:non-scaling-stroke;
-  animation:sector-boundary-pulse 1.15s ease-in-out infinite;
-}
-@keyframes sector-boundary-pulse {
-  0%,100% { opacity:1; filter:drop-shadow(0 0 3px #ffd000); }
-  50% { opacity:.76; filter:drop-shadow(0 0 10px #fff200) drop-shadow(0 0 18px #f28a00); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .interactive-dashboard .map-study path.sector-highlight { animation:none; }
+  stroke:#fff200 !important;
+  stroke-width:2px !important;
+  stroke-linejoin:round;
+  stroke-linecap:round;
+  vector-effect:non-scaling-stroke !important;
+  fill:rgba(255, 242, 0, 0.05) !important;
+  filter:none !important;
+  animation:none !important;
 }
 .interactive-dashboard .map-industrial path { fill:#f28a00d4; stroke:#ffe0a3; }
 .interactive-dashboard .map-controls button { background:#b85e00ed; }
@@ -510,7 +516,7 @@ body:has(.interactive-dashboard) { margin: 0; padding: 0; min-height: 100vh; bac
 .general-agriculture-side > section { border-bottom:1px solid #414141; }
 .general-agriculture-side .gauge-card[hidden] { display:none; }
 .general-agriculture-kpis article[hidden],.western-agriculture-kpis article[hidden] { display:none; }
-.western-agriculture-side { display:grid; grid-template-rows:1fr 1fr; height:100%; min-height:0; background:#252525; }
+.western-agriculture-side { display:grid; grid-template-rows:1fr 1fr; height:100%; min-height:0; background:#252525; border-inline-end:2px solid #3d3d3d; }
 .western-agriculture-center { display:grid; grid-template-rows:minmax(0,1.5fr) minmax(0,1fr); height:100%; min-height:0; }
 .western-agriculture-center > .gis-map, .western-agriculture-center > .temporal-map-pair { min-height:0 !important; height:100%; }
 .western-agriculture-right { display:grid; grid-template-rows:1fr 1fr; height:100%; min-height:0; background:#252525; }

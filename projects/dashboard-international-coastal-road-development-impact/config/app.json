@@ -1,0 +1,28 @@
+{
+  "id": "dashboard-international-coastal-road-development-impact",
+  "slug": "dashboard-international-coastal-road-development-impact",
+  "title": "لوحة الأثر الاقتصادي والتنموي – الطريق الساحلي الدولي",
+  "alternateTitles": [
+    "Economic and Development Impact Dashboard – International Coastal Road"
+  ],
+  "category": "تطبيقات الطريق الساحلي الدولي",
+  "type": "Dashboard",
+  "language": "ar",
+  "direction": "rtl",
+  "sourceUrl": "",
+  "status": "audited-executive-impact",
+  "reportReferenceGroup": "international-coastal-road",
+  "reportReferences": [
+    {
+      "imagePath": "../../references/story-media/international-coastal-road-port-said-hero.jpg",
+      "reportName": "التغيرات المكانية واستخدامات الأراضي _بورسعيد.docx",
+      "page": 1,
+      "sourceUrls": [],
+      "sourceItemIds": [],
+      "projectGroup": "international-coastal-road",
+      "referenceKind": "impact-dashboard",
+      "caption": "دراسة الأثر الاقتصادي والتنموي الشامل لتطوير الطريق الساحلي الدولي 2016-2026",
+      "matchType": "project-and-application-type"
+    }
+  ]
+}

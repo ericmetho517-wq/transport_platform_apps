@@ -11,6 +11,7 @@ const registry = (apps as TransportApp[]).filter((app) =>
   && app.slug !== "dashboard-c1e29f0123",
 );
 const baseAxisOptions = [
+  ["international-coastal-road", "الطريق الساحلي الدولي"],
   ["ismailia", "طريق القاهرة–الإسماعيلية"],
   ["kafr-dawood-sadat", "خط سكة حديد كفر داود–السادات"],
   ["metro-third-line", "خط المترو الثالث"],
@@ -79,6 +80,7 @@ const englishAxisLabels: Record<string, string> = {
   "dabaa-axis": "El Dabaa Axis",
   "metro-third-line": "Metro Line 3",
   "kafr-dawood-sadat": "Kafr Dawood–Sadat Railway Line",
+  "international-coastal-road": "International Coastal Road",
 };
 const displayTitle = (app: TransportApp) => localizedAppTitle(app, platformLanguage);
 const t = (arabic: string, english: string) => platformLanguage === "en" ? english : arabic;

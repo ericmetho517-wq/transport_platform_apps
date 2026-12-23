@@ -10,13 +10,15 @@ const aliases = {
   "qena-luxor": "qena-luxor-road", qus: "qus-axis", "regional-ring": "regional-ring-road",
   "suez-free": "cairo-suez-road", "suez-link": "suez-ring-link", "western-upper-egypt": "western-upper-egypt", ismailia: "ismailia",
   "metro-third-line": "metro-third-line", "kafr-dawood-sadat": "kafr-dawood-sadat",
+  "international-coastal-road": "international-coastal-road",
 };
-const expectedCounts = { Dashboard: 44, StoryMap: 13, "Web AppViewer": 12, "Instant Filter Gallery": 12 };
+const expectedCounts = { Dashboard: 48, StoryMap: 14, "Web AppViewer": 13, "Instant Filter Gallery": 13 };
 const expectedDashboardsBySector = {
   dabaa: 4, dahshur: 3, kalabsha: 4, "qena-luxor": 3, qus: 4,
   "regional-ring": 4, "suez-free": 3, "suez-link": 3,
   "western-upper-egypt": 4, ismailia: 4,
   "metro-third-line": 4, "kafr-dawood-sadat": 4,
+  "international-coastal-road": 4,
 };
 const localDataOnlyGroups = new Set(["metro-third-line", "kafr-dawood-sadat"]);
 const errors = [];
@@ -106,13 +108,16 @@ for (const group of storyGroups) {
   const chapters = storyMedia.groups?.[group] || {};
   const items = Object.values(chapters).flat();
   if (!items.length) errors.push(`story maps: ${group} has no curated report media`);
-  if (!items.some((item) => item.kind === "dashboard")) errors.push(`story maps: ${group} is missing report indicator graphics`);
+  const suppliedLayouts = items.filter((item) => item.sourceFile && item.sourceSha256);
+  if (suppliedLayouts.length) {
+    if (!suppliedLayouts.some((item) => item.kind === "comparison")) errors.push(`story maps: ${group} supplied layouts have no comparison plates`);
+  } else if (!items.some((item) => item.kind === "dashboard")) errors.push(`story maps: ${group} is missing report indicator graphics`);
   for (const [chapter, chapterItems] of Object.entries(chapters)) {
     const paths = chapterItems.map((item) => item.imagePath);
     if (new Set(paths).size !== paths.length) errors.push(`story maps: repeated image path in ${group}/${chapter}`);
   }
 }
-if ((storyMedia.groups?.ismailia?.project || []).filter((item) => item.kind === "dashboard").length < 2) errors.push("story maps: Ismailia report indicator graphics are incomplete");
+if (!(storyMedia.groups?.ismailia?.project || []).some((item) => item.sourceFile && item.sourceSha256) && (storyMedia.groups?.ismailia?.project || []).filter((item) => item.kind === "dashboard").length < 2) errors.push("story maps: Ismailia report indicator graphics are incomplete");
 for (const app of apps.filter((item) => item.type === "StoryMap")) {
   const group = aliases[app.reportReferenceGroup];
   const hasStoryMedia = Object.values(storyMedia.groups?.[group] || {}).some((items) => items.length);

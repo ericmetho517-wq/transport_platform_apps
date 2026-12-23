@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-10-29T07:52:09.621Z",
-  "applications": 81,
+  "generatedAt": "2026-12-23T11:01:52.437Z",
+  "applications": 88,
   "counts": {
-    "Dashboard": 44,
-    "StoryMap": 13,
-    "Instant Filter Gallery": 12,
-    "Web AppViewer": 12
+    "Dashboard": 48,
+    "StoryMap": 14,
+    "Instant Filter Gallery": 13,
+    "Web AppViewer": 13
   },
   "sectors": {
     "western-upper-egypt": 7,
@@ -17,17 +17,18 @@
     "suez-free": 6,
     "qus": 7,
     "dabaa": 7,
+    "international-coastal-road": 7,
     "ismailia": 7,
     "metro-third-line": 7,
     "kafr-dawood-sadat": 7
   },
   "checks": {
-    "projectEntrypoints": 81,
-    "sectorSummaries": 12,
-    "reportProfiles": 10,
+    "projectEntrypoints": 88,
+    "sectorSummaries": 13,
+    "reportProfiles": 11,
     "crossSectorReferences": 0,
-    "storyReportImages": 296,
-    "documentedSwipePairs": 42
+    "storyReportImages": 469,
+    "documentedSwipePairs": 100
   },
   "errors": [],
   "warnings": [

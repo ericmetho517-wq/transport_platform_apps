@@ -174,5 +174,18 @@
       "landcover-start",
       "landcover-end"
     ]
+  },
+  "international-coastal-road": {
+    "summary": "data/dashboard/international-coastal-road/summary.json",
+    "layers": [
+      "axis",
+      "study",
+      "urban",
+      "agricultural",
+      "industrial",
+      "water",
+      "landcover-start",
+      "landcover-end"
+    ]
   }
 }

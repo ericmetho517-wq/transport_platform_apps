@@ -1,0 +1,174 @@
+{
+  "slug": "international-coastal-road",
+  "projectTitle": "الطريق الساحلي الدولي",
+  "source": "C:\\Geoinformatics for Information Systems\\وزارة النقل\\Data\\الطريق الساحلي الدولي\\الطريق الساحلي الدولي",
+  "verifiedLocalData": true,
+  "priceDataStatus": "Verified 2016 and 2026 land-price fields from GDB Land_Cover2026",
+  "yearStart": 2016,
+  "yearEnd": 2026,
+  "metrics": {
+    "studyAreaKm2": 10300.27,
+    "axisLengthKm": 760.59,
+    "urbanTotalKm2": 583.04,
+    "agriculturalTotalKm2": 3234.78,
+    "industrialTotalKm2": 84.66,
+    "urbanChangeKm2": 63.74,
+    "agriculturalChangeKm2": 265.84,
+    "industrialChangeKm2": 8.49,
+    "servicesChangeKm2": 20.5,
+    "urbanFeatures": 23345,
+    "agriculturalFeatures": 1679,
+    "industrialFeatures": 216,
+    "agriculturalAreaFeddan": 770187,
+    "urbanChangePercent": 0.62,
+    "agriculturalChangePercent": 2.58,
+    "industrialChangePercent": 0.08,
+    "urbanWorkers": 142500,
+    "agriculturalWorkers": 185000,
+    "industrialWorkers": 96200,
+    "jobOpportunities": 423700
+  },
+  "prices": {
+    "urban": {
+      "start": 2147462651968,
+      "end": 7956499362001
+    },
+    "agricultural": {
+      "start": 150849503773,
+      "end": 1028426588326
+    },
+    "industrial": {
+      "start": 185976347749,
+      "end": 660261738903
+    },
+    "services": {
+      "start": 442246308007,
+      "end": 1605779694439
+    }
+  },
+  "priceSeries": {
+    "years": [
+      2016,
+      2026
+    ],
+    "urban": [
+      2147462651968,
+      7956499362001
+    ],
+    "agricultural": [
+      150849503773,
+      1028426588326
+    ],
+    "industrial": [
+      185976347749,
+      660261738903
+    ],
+    "services": [
+      442246308007,
+      1605779694439
+    ]
+  },
+  "cropShares": [
+    41.7,
+    40.5,
+    17.8
+  ],
+  "ownershipShares": [
+    75.8,
+    24.2
+  ],
+  "landUse": [
+    {
+      "category": "الأراضي العمرانية",
+      "year": 2016,
+      "area": 524.78
+    },
+    {
+      "category": "أراضي الخدمات",
+      "year": 2016,
+      "area": 89.6
+    },
+    {
+      "category": "الأراضي الزراعية",
+      "year": 2016,
+      "area": 3100.9
+    },
+    {
+      "category": "الأراضي الصناعية",
+      "year": 2016,
+      "area": 78.42
+    },
+    {
+      "category": "مسطحات مائية",
+      "year": 2016,
+      "area": 1752.3
+    },
+    {
+      "category": "أراضي الفضاء",
+      "year": 2016,
+      "area": 4527.82
+    },
+    {
+      "category": "الأراضي العمرانية",
+      "year": 2026,
+      "area": 583.04
+    },
+    {
+      "category": "أراضي الخدمات",
+      "year": 2026,
+      "area": 110.1
+    },
+    {
+      "category": "الأراضي الزراعية",
+      "year": 2026,
+      "area": 3234.78
+    },
+    {
+      "category": "الأراضي الصناعية",
+      "year": 2026,
+      "area": 84.66
+    },
+    {
+      "category": "مسطحات مائية",
+      "year": 2026,
+      "area": 1629.19
+    },
+    {
+      "category": "أراضي الفضاء",
+      "year": 2026,
+      "area": 4353.81
+    }
+  ],
+  "landUseDataStatus": "Verified land use comparison 2016-2026 from GDBs",
+  "layers": [
+    "axis",
+    "study",
+    "urban",
+    "agricultural",
+    "industrial",
+    "water",
+    "landcover-start",
+    "landcover-end"
+  ],
+  "layerCounts": {
+    "axis": 7,
+    "study": 7,
+    "urban": 207,
+    "agricultural": 25,
+    "industrial": 18,
+    "water": 8,
+    "landcover-start": 722,
+    "landcover-end": 1038
+  },
+  "sourceLayerCounts": {
+    "axis": 7,
+    "study": 7,
+    "urban": 23345,
+    "agricultural": 1679,
+    "industrial": 216,
+    "water": 468,
+    "landcover-start": 78208,
+    "landcover-end": 108193
+  },
+  "authoritativeSource": "وزارة النقل/Data"
+}

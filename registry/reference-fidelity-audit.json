@@ -1,27 +1,27 @@
 {
-  "generatedAt": "2026-10-29T07:52:15.451Z",
-  "applications": 81,
+  "generatedAt": "2026-12-23T11:02:04.854Z",
+  "applications": 88,
   "fidelityCounts": {
-    "sector-and-application-type-reference": 36,
+    "sector-and-application-type-reference": 43,
     "exact-item-reference": 21,
     "source-reference-unavailable": 24
   },
   "typeCoverage": {
     "Dashboard": {
-      "applications": 44,
-      "withReferences": 28
+      "applications": 48,
+      "withReferences": 32
     },
     "StoryMap": {
-      "applications": 13,
-      "withReferences": 11
+      "applications": 14,
+      "withReferences": 12
     },
     "Instant Filter Gallery": {
-      "applications": 12,
-      "withReferences": 9
+      "applications": 13,
+      "withReferences": 10
     },
     "Web AppViewer": {
-      "applications": 12,
-      "withReferences": 9
+      "applications": 13,
+      "withReferences": 10
     }
   },
   "errors": [],
@@ -521,6 +521,118 @@
       ],
       "pages": [
         14
+      ],
+      "missingImages": []
+    },
+    {
+      "slug": "dashboard-international-coastal-road-urban",
+      "title": "لوحة مؤشرات الأراضي العمرانية – الطريق الساحلي الدولي",
+      "type": "Dashboard",
+      "language": "ar",
+      "sector": "international-coastal-road",
+      "referenceCount": 1,
+      "fidelity": "sector-and-application-type-reference",
+      "reports": [
+        "التغيرات المكانية واستخدامات الأراضي _الاسكندرية.docx"
+      ],
+      "pages": [
+        1
+      ],
+      "missingImages": []
+    },
+    {
+      "slug": "dashboard-international-coastal-road-agriculture-industry",
+      "title": "لوحة مؤشرات الأراضي الزراعية والصناعية – الطريق الساحلي الدولي",
+      "type": "Dashboard",
+      "language": "ar",
+      "sector": "international-coastal-road",
+      "referenceCount": 1,
+      "fidelity": "sector-and-application-type-reference",
+      "reports": [
+        "التغيرات المكانية واستخدامات الأراضي _البحيرة.docx"
+      ],
+      "pages": [
+        1
+      ],
+      "missingImages": []
+    },
+    {
+      "slug": "dashboard-international-coastal-road-prices",
+      "title": "لوحة مؤشرات أسعار الأراضي – الطريق الساحلي الدولي",
+      "type": "Dashboard",
+      "language": "ar",
+      "sector": "international-coastal-road",
+      "referenceCount": 1,
+      "fidelity": "sector-and-application-type-reference",
+      "reports": [
+        "التغيرات المكانية واستخدامات الأراضي _دمياط.docx"
+      ],
+      "pages": [
+        1
+      ],
+      "missingImages": []
+    },
+    {
+      "slug": "dashboard-international-coastal-road-development-impact",
+      "title": "لوحة الأثر الاقتصادي والتنموي – الطريق الساحلي الدولي",
+      "type": "Dashboard",
+      "language": "ar",
+      "sector": "international-coastal-road",
+      "referenceCount": 1,
+      "fidelity": "sector-and-application-type-reference",
+      "reports": [
+        "التغيرات المكانية واستخدامات الأراضي _بورسعيد.docx"
+      ],
+      "pages": [
+        1
+      ],
+      "missingImages": []
+    },
+    {
+      "slug": "storymap-international-coastal-road",
+      "title": "الطريق الساحلي الدولي",
+      "type": "StoryMap",
+      "language": "ar",
+      "sector": "international-coastal-road",
+      "referenceCount": 1,
+      "fidelity": "sector-and-application-type-reference",
+      "reports": [
+        "التغيرات المكانية واستخدامات الأراضي _مطروح.docx"
+      ],
+      "pages": [
+        1
+      ],
+      "missingImages": []
+    },
+    {
+      "slug": "instant-filter-gallery-international-coastal-road",
+      "title": "مركز البيانات والتطبيقات - الطريق الساحلي الدولي",
+      "type": "Instant Filter Gallery",
+      "language": "ar",
+      "sector": "international-coastal-road",
+      "referenceCount": 1,
+      "fidelity": "sector-and-application-type-reference",
+      "reports": [
+        "التغيرات المكانية واستخدامات الأراضي _كفر الشيخ.docx"
+      ],
+      "pages": [
+        1
+      ],
+      "missingImages": []
+    },
+    {
+      "slug": "web-viewer-international-coastal-road",
+      "title": "تطبيق استعراض منطقة الدراسة - الطريق الساحلي الدولي",
+      "type": "Web AppViewer",
+      "language": "ar",
+      "sector": "international-coastal-road",
+      "referenceCount": 1,
+      "fidelity": "sector-and-application-type-reference",
+      "reports": [
+        "التغيرات المكانية واستخدامات الأراضي _الدقهلية.docx"
+      ],
+      "pages": [
+        1
       ],
       "missingImages": []
     },

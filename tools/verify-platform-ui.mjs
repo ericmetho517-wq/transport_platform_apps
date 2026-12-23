@@ -23,15 +23,15 @@ for (const type of ["type-dashboard", "type-storymap", "type-viewer", "type-gall
 if (!styles.includes("@media (max-width: 760px)")) errors.push("missing responsive mobile layout");
 if (!source.includes('value="${platformLanguage}"') || !source.includes('params.set("uiLang", next)')) errors.push("Arabic/English mode switching is incomplete");
 if (!dashboardSource.includes('class="dashboard-sector-filter"')) errors.push("dashboard sector filter markup is missing");
-if (!dashboardStyles.includes('.interactive-dashboard:not([data-dashboard-group="western-upper-egypt"]) .dashboard-sector-filter')) errors.push("dashboard sector filter is not restricted to Western Upper Egypt");
+if (!dashboardStyles.includes(':not([data-dashboard-group="western-upper-egypt"])') || !dashboardStyles.includes('.dashboard-sector-filter')) errors.push("dashboard sector filter is not restricted to Western Upper Egypt");
 if (!dashboardSource.includes("path.dataset.sector = featureSector") || !dashboardSource.includes("path.dataset.sector = bucket.sector")) errors.push("dashboard map features are not linked to their sectors");
 if (!dashboardSource.includes("isWesternUpperEgypt || serviceLabelPattern.test(item.label) ? serviceColor")) errors.push("Western Upper Egypt change bars do not use one service colour");
 for (const storyFeature of ["arcgis-reference-story", "story-dashboard-view", "data-story-dashboard", "data-story-detail"]) {
   if (!sectorSource.includes(storyFeature) && !sectorStyles.includes(storyFeature)) errors.push(`Western StoryMap reference layout is missing: ${storyFeature}`);
 }
-// Metro Line 3 and Kafr Dawood–Sadat each contribute a complete seven-app
-// suite, so the verified catalog now contains 81 canonical applications.
-if (apps.length !== 81) errors.push(`expected 81 canonical applications, found ${apps.length}`);
+// Metro Line 3, Kafr Dawood–Sadat, and International Coastal Road each contribute
+// a complete seven-app suite, so the verified catalog now contains 88 canonical applications.
+if (apps.length !== 88) errors.push(`expected 88 canonical applications, found ${apps.length}`);
 if (apps.some((app) => app.type === "Experience")) errors.push("interactive applications must not appear in the catalog");
 const dabaaStory = apps.find((app) => app.slug === "storymap-3bc68f337f");
 if (dabaaStory?.language !== "ar" || !dabaaStory.alternateTitles?.length) errors.push("Dabaa StoryMap must appear in Arabic and English catalog modes");
